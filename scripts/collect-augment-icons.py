@@ -55,16 +55,27 @@ def main():
         for item in patch["items"]
         if item.get("apiName") in set_ids and isinstance(item.get("icon"), str)
     }
+    known_paths = defaultdict(set)
+    for item in patch["items"]:
+        path = item.get("icon")
+        if isinstance(path, str) and identifier_path(path):
+            basename = Path(path.lower()).stem
+            known_paths[basename].add(identifier_path(path))
     by_name = defaultdict(list)
     for item in set_augments:
         icon = icons_by_id.get(item["apiName"])
         url = identifier_path(icon) if icon else None
         alias = item.get("icon")
-        fallback = None
+        urls = [url] if url else []
         if isinstance(alias, str) and re.fullmatch(r"[a-zA-Z0-9_-]+", alias):
-            fallback = f"https://cdn.metatft.com/file/metatft/items/{alias.lower()}.png"
-        if isinstance(item.get("name"), str) and (url or fallback):
-            by_name[normalized(item["name"])].append((url, fallback))
+            key = alias.lower()
+            paths = known_paths[key]
+            if len(paths) == 1:
+                urls.extend(paths)
+            urls.extend(f"https://cdn.metatft.com/file/metatft/{folder}/{key}.{extension}"
+                        for folder in ("augments", "items") for extension in ("png", "webp"))
+        if isinstance(item.get("name"), str) and urls:
+            by_name[normalized(item["name"])].append(tuple(dict.fromkeys(urls)))
 
     def collect(entry):
         matches = by_name.get(normalized(entry.get("englishName", entry["name"])), [])
