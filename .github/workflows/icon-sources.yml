@@ -11,6 +11,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Read Set 19 Vietnamese trait labels
+        shell: bash
+        run: |
+          curl -fsSL --max-time 35 https://data.metatft.com/lookups/TFTSet19_latest_en_us.json -o /tmp/nexus-en.json
+          curl -fsSL --max-time 35 https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json -o /tmp/nexus-vi.json
+          python - <<'PYTHON'
+          import json
+          en = json.load(open('/tmp/nexus-en.json'))['traits']
+          vi = {x['apiName']: x['name'] for x in json.load(open('/tmp/nexus-vi.json'))['traits']}
+          print('::notice title=Set 19 trait labels::' + json.dumps({x['name']: vi.get(x['apiName']) for x in en}, ensure_ascii=False))
+          PYTHON
       - name: Collect verified icons
         run: |
           if ! python -m pip install Pillow==12.2.0 > /tmp/icon-install.log 2>&1; then
