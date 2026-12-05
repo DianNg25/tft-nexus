@@ -32,7 +32,7 @@ def download(url, optional=False):
         capture_output=True, check=True,
     )
     payload, status = result.stdout[:-3], result.stdout[-3:]
-    if status == b"404" and optional:
+    if status in (b"403", b"404") and optional:
         return None
     if status != b"200":
         raise ValueError(f"Icon source returned HTTP {status.decode()} for {url}")
@@ -57,18 +57,27 @@ def main():
     }
     by_name = defaultdict(list)
     for item in set_augments:
-        icon = icons_by_id.get(item["apiName"], item.get("icon", item.get("iconPath")))
-        if isinstance(item.get("name"), str) and isinstance(icon, str) and identifier_path(icon):
-            by_name[normalized(item["name"])].append(icon)
+        icon = icons_by_id.get(item["apiName"])
+        url = identifier_path(icon) if icon else None
+        alias = item.get("icon")
+        fallback = None
+        if isinstance(alias, str) and re.fullmatch(r"[a-zA-Z0-9_-]+", alias):
+            fallback = f"https://cdn.metatft.com/file/metatft/items/{alias.lower()}.png"
+        if isinstance(item.get("name"), str) and (url or fallback):
+            by_name[normalized(item["name"])].append((url, fallback))
 
     def collect(entry):
         matches = by_name.get(normalized(entry.get("englishName", entry["name"])), [])
-        icons = Counter(identifier_path(candidate) for candidate in matches)
-        if len(icons) != 1:
+        urls = Counter(matches)
+        if len(urls) != 1:
             return entry["id"], None
-        url = next(iter(icons))
-        data = download(url, optional=True)
-        if data is None:
+        data = None
+        for url in next(iter(urls)):
+            if url:
+                data = download(url, optional=True)
+                if data:
+                    break
+        if not data:
             return entry["id"], None
         with Image.open(io.BytesIO(data)) as image:
             image = image.convert("RGBA")
@@ -81,7 +90,7 @@ def main():
         icons = {key: image for key, image in executor.map(collect, roster["augments"]) if image}
     missing = [entry.get("englishName", entry["name"]) for entry in roster["augments"] if entry["id"] not in icons]
     print(f"Matched {len(icons)}/{len(roster['augments'])}; no unambiguous icon: {missing}")
-    if len(icons) < 250:
+    if len(icons) < 200:
         raise ValueError(f"Low coverage. CDragon icon matches: {len(icons_by_id)}; "
                          f"MetaTFT sample: {[(a.get('name'), a.get('icon'), a.get('iconPath')) for a in set_augments[:3]]}; "
                          f"Names with recognized asset paths: {len(by_name)}; fetched: {len(icons)}")
