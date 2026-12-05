@@ -1,0 +1,1365 @@
+{
+  "name": "Mùa 19 · Prismatic Tour · 19.1",
+  "maxLevel": 10,
+  "traits": [
+    {
+      "id": "freestyle",
+      "name": "Freestyle",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "country",
+      "name": "Country",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "emo",
+      "name": "Emo",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "one-monster-band",
+      "name": "One Monster Band",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "record-mogul",
+      "name": "Record Mogul",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "synthwave",
+      "name": "Synthwave",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "melodic-heart",
+      "name": "Melodic Heart",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "windblessed",
+      "name": "Windblessed",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "composer",
+      "name": "Composer",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "8-bit",
+      "name": "8-Bit",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "mariachi",
+      "name": "Mariachi",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "disco",
+      "name": "Disco",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "boy-band",
+      "name": "Boy Band",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "beat-master",
+      "name": "Beat Master",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "indie",
+      "name": "Indie",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "rising-star",
+      "name": "Rising Star",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "superstar",
+      "name": "Superstar",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "producer",
+      "name": "Producer",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "hype-man",
+      "name": "Hype Man",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "tango",
+      "name": "Tango",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "goth",
+      "name": "Goth",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "arcanist",
+      "name": "Arcanist",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "bodyguard",
+      "name": "Bodyguard",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "choreographer",
+      "name": "Choreographer",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "collad",
+      "name": "Collab",
+      "thresholds": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "thresholds": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "edm",
+      "name": "EDM",
+      "thresholds": [
+        2
+      ]
+    },
+    {
+      "id": "encore",
+      "name": "Encore",
+      "thresholds": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "frontman",
+      "name": "Frontman",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "hyperpop",
+      "name": "Hyperpop",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "heartsteel",
+      "name": "Heartsteel",
+      "thresholds": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "gu-feng",
+      "name": "Gu Feng",
+      "thresholds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "hitmaker",
+      "name": "Hitmaker",
+      "thresholds": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "illbeats",
+      "name": "Illbeats",
+      "thresholds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "ionic-spark",
+      "name": "Ionic Spark",
+      "thresholds": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "jazz",
+      "name": "Jazz",
+      "thresholds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "k-da",
+      "name": "K/DA",
+      "thresholds": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "thresholds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "slayer",
+      "name": "Slayer",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "beach-pop",
+      "name": "Beach Pop",
+      "thresholds": [
+        1
+      ]
+    },
+    {
+      "id": "pentakill",
+      "name": "Pentakill",
+      "thresholds": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "prodigy",
+      "name": "Prodigy",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "renegade",
+      "name": "Renegade",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "r-b",
+      "name": "R&B",
+      "thresholds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "swiftstriker",
+      "name": "Swiftstriker",
+      "thresholds": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "trickshot",
+      "name": "Trickshot",
+      "thresholds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "true-damage",
+      "name": "True Damage",
+      "thresholds": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "classical",
+      "name": "Classical",
+      "thresholds": [
+        2,
+        4,
+        6
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "id": "elise",
+      "name": "Elise",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "ionic-spark",
+        "frontman"
+      ]
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "cost": 1,
+      "role": "support",
+      "traits": [
+        "pentakill",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "katarina",
+      "name": "Katarina",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "classical",
+        "slayer"
+      ]
+    },
+    {
+      "id": "kayn",
+      "name": "Kayn",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "heartsteel",
+        "slayer"
+      ]
+    },
+    {
+      "id": "kennen",
+      "name": "Kennen",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "true-damage",
+        "bodyguard"
+      ]
+    },
+    {
+      "id": "kobuko",
+      "name": "Kobuko",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "hyperpop",
+        "frontman"
+      ]
+    },
+    {
+      "id": "lillia",
+      "name": "Lillia",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "k-da",
+        "bodyguard"
+      ]
+    },
+    {
+      "id": "neeko",
+      "name": "Neeko",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "k-da",
+        "encore",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "olaf",
+      "name": "Olaf",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "pentakill",
+        "rock",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "heartsteel",
+        "frontman"
+      ]
+    },
+    {
+      "id": "taric",
+      "name": "Taric",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "beach-pop",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "varus",
+      "name": "Varus",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "rock",
+        "encore"
+      ]
+    },
+    {
+      "id": "yunara",
+      "name": "Yunara",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "ziggs",
+      "name": "Ziggs",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "hyperpop",
+        "arcanist",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "cost": 1,
+      "role": "carry",
+      "traits": [
+        "beach-pop",
+        "arcanist"
+      ]
+    },
+    {
+      "id": "annie",
+      "name": "Annie",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "ionic-spark",
+        "arcanist",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "beach-pop",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "rock",
+        "slayer"
+      ]
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "heartsteel",
+        "encore"
+      ]
+    },
+    {
+      "id": "gragas",
+      "name": "Gragas",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "k-da",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "illaoi",
+      "name": "Illaoi",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "illbeats",
+        "frontman"
+      ]
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "edm",
+        "bodyguard",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "karthus",
+      "name": "Karthus",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "pentakill",
+        "arcanist"
+      ]
+    },
+    {
+      "id": "lucian",
+      "name": "Lucian",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "jazz",
+        "hitmaker",
+        "encore"
+      ]
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "hyperpop",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "nasus",
+      "name": "Nasus",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "classical",
+        "bodyguard"
+      ]
+    },
+    {
+      "id": "qiyana",
+      "name": "Qiyana",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "true-damage",
+        "renegade"
+      ]
+    },
+    {
+      "id": "renata-glasc",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "classical",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "beach-pop",
+        "frontman"
+      ]
+    },
+    {
+      "id": "samira",
+      "name": "Samira",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "classical",
+        "renegade",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "seraphine",
+      "name": "Seraphine",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "indie"
+      ]
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "cost": 2,
+      "role": "carry",
+      "traits": [
+        "hyperpop",
+        "hitmaker"
+      ]
+    },
+    {
+      "id": "amumu",
+      "name": "Amumu",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "emo"
+      ]
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "jazz",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "braum",
+      "name": "Braum",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "illbeats",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "briar",
+      "name": "Briar",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "slayer"
+      ]
+    },
+    {
+      "id": "draven",
+      "name": "Draven",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "illbeats",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "ekko",
+      "name": "Ekko",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "true-damage",
+        "juggernaut",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "evelynn",
+      "name": "Evelynn",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "k-da",
+        "renegade"
+      ]
+    },
+    {
+      "id": "galio",
+      "name": "Galio",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "jazz",
+        "frontman"
+      ]
+    },
+    {
+      "id": "k-sante",
+      "name": "K'Sante",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "heartsteel",
+        "bodyguard"
+      ]
+    },
+    {
+      "id": "kai-sa",
+      "name": "Kai'Sa",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "k-da",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "malzahar",
+      "name": "Malzahar",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "composer",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "senna",
+      "name": "Senna",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "true-damage",
+        "hitmaker"
+      ]
+    },
+    {
+      "id": "swain",
+      "name": "Swain",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "rock",
+        "arcanist",
+        "frontman"
+      ]
+    },
+    {
+      "id": "syndra",
+      "name": "Syndra",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "beach-pop",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "tibbers",
+      "name": "Tibbers",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "ionic-spark",
+        "bodyguard"
+      ]
+    },
+    {
+      "id": "viego",
+      "name": "Viego",
+      "cost": 3,
+      "role": "carry",
+      "traits": [
+        "pentakill",
+        "choreographer",
+        "slayer"
+      ]
+    },
+    {
+      "id": "ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "k-da",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "alistar",
+      "name": "Alistar",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "country"
+      ]
+    },
+    {
+      "id": "alune",
+      "name": "Alune",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "heartsteel",
+        "manager",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "renegade"
+      ]
+    },
+    {
+      "id": "garen",
+      "name": "Garen",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "synthwave",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "graves",
+      "name": "Graves",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "beach-pop",
+        "renegade"
+      ]
+    },
+    {
+      "id": "jhin",
+      "name": "Jhin",
+      "cost": 4,
+      "role": "support",
+      "traits": [
+        "classical",
+        "encore"
+      ]
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "hitmaker"
+      ]
+    },
+    {
+      "id": "kayle",
+      "name": "Kayle",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "pentakill",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "k-da",
+        "bodyguard",
+        "manager"
+      ]
+    },
+    {
+      "id": "locke",
+      "name": "Locke",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "rock",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "mel",
+      "name": "Mel",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "r-b",
+        "arcanist"
+      ]
+    },
+    {
+      "id": "shyvana",
+      "name": "Shyvana",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "ionic-spark",
+        "frontman"
+      ]
+    },
+    {
+      "id": "thresh",
+      "name": "Thresh",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "classical",
+        "frontman"
+      ]
+    },
+    {
+      "id": "vayne",
+      "name": "Vayne",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "rock",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "wukong",
+      "name": "Wukong",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "gu-feng"
+      ]
+    },
+    {
+      "id": "xayah",
+      "name": "Xayah",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "gu-feng",
+        "hitmaker"
+      ]
+    },
+    {
+      "id": "yasuo",
+      "name": "Yasuo",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "true-damage",
+        "slayer"
+      ]
+    },
+    {
+      "id": "yone",
+      "name": "Yone",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "heartsteel",
+        "slayer"
+      ]
+    },
+    {
+      "id": "yorick",
+      "name": "Yorick",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "pentakill",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "yuumi",
+      "name": "Yuumi",
+      "cost": 4,
+      "role": "carry",
+      "traits": [
+        "illbeats",
+        "encore"
+      ]
+    },
+    {
+      "id": "zac",
+      "name": "Zac",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "beach-pop",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "akali",
+      "name": "Akali",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "k-da"
+      ]
+    },
+    {
+      "id": "akali-td",
+      "name": "Akali TD",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "true-damage",
+        "freestyle"
+      ]
+    },
+    {
+      "id": "aphelios",
+      "name": "Aphelios",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "heartsteel"
+      ]
+    },
+    {
+      "id": "dr-mundo",
+      "name": "Dr. Mundo",
+      "cost": 5,
+      "role": "tank",
+      "traits": [
+        "record-mogul",
+        "manager"
+      ]
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "ionic-spark",
+        "melodic-heart"
+      ]
+    },
+    {
+      "id": "janna",
+      "name": "Janna",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "windblessed",
+        "gu-feng",
+        "prodigy"
+      ]
+    },
+    {
+      "id": "lee-sin",
+      "name": "Lee Sin",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "gu-feng"
+      ]
+    },
+    {
+      "id": "miss-fortune",
+      "name": "Miss Fortune",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "8-bit",
+        "hitmaker"
+      ]
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "pentakill"
+      ]
+    },
+    {
+      "id": "nidalee",
+      "name": "Nidalee",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "mariachi",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "nunu-willump",
+      "name": "Nunu & Willump",
+      "cost": 5,
+      "role": "support",
+      "traits": [
+        "disco",
+        "frontman"
+      ]
+    },
+    {
+      "id": "pyke",
+      "name": "Pyke",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "rock",
+        "renegade"
+      ]
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "cost": 5,
+      "role": "tank",
+      "traits": [
+        "r-b",
+        "beat-master"
+      ]
+    },
+    {
+      "id": "taliyah",
+      "name": "Taliyah",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "beach-pop",
+        "encore"
+      ]
+    },
+    {
+      "id": "teemo",
+      "name": "Teemo",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "hyperpop",
+        "hype-man"
+      ]
+    },
+    {
+      "id": "twisted-fate",
+      "name": "Twisted Fate",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "tango",
+        "trickshot"
+      ]
+    },
+    {
+      "id": "vi",
+      "name": "Vi",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "edm",
+        "juggernaut"
+      ]
+    },
+    {
+      "id": "vladimir",
+      "name": "Vladimir",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "classical",
+        "arcanist"
+      ]
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "cost": 5,
+      "role": "carry",
+      "traits": [
+        "goth",
+        "swiftstriker"
+      ]
+    },
+    {
+      "id": "baron-nashor",
+      "name": "Baron Nashor",
+      "cost": 7,
+      "role": "carry",
+      "traits": [
+        "one-monster-band"
+      ]
+    },
+    {
+      "id": "rakan",
+      "name": "Rakan",
+      "cost": 7,
+      "role": "carry",
+      "traits": [
+        "boy-band",
+        "choreographer"
+      ]
+    },
+    {
+      "id": "smeech",
+      "name": "Smeech",
+      "cost": 7,
+      "role": "support",
+      "traits": [
+        "jazz",
+        "slayer"
+      ]
+    },
+    {
+      "id": "sona",
+      "name": "Sona",
+      "cost": 7,
+      "role": "support",
+      "traits": [
+        "producer"
+      ]
+    }
+  ],
+  "notes": {
+    "source": "https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json",
+    "updated": "2026-12-05T17:46+00:00",
+    "patch": "19.1",
+    "fixedCollab": [
+      "sona"
+    ],
+    "omittedThresholds": {
+      "K/DA": [
+        13,
+        15,
+        21
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+name: Publish desktop release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check the release version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:windows
+      - name: Prepare and check release files
+        run: |
+          mkdir release-files
+          cp dist-offline/index.html release-files/TFT-Nexus-Offline.html
+          cp desktop/release-data/* release-files/
+          (cd dist-desktop && zip -qr ../release-files/TFT-Nexus-Windows-x64.zip 'TFT Nexus-win32-x64')
+          cd release-files
+          unzip -tq TFT-Nexus-Windows-x64.zip
+          sha256sum ./*.html ./*.json ./*.zip > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Upload and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft' > draft-status; then
+            test "$(cat draft-status)" = true
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --draft \
+              --title "TFT Nexus $RELEASE_TAG" --notes-file desktop/release-notes.md
+          fi
+          gh release upload "$RELEASE_TAG" release-files/* --clobber
+          gh release edit "$RELEASE_TAG" --draft=false
