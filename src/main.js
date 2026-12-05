@@ -1,6 +1,7 @@
 import './styles.css';
 import { demoCollad, demoRoster } from './demo-roster.js';
 import { modes } from './planner.js';
+import PlannerWorker from './planner.worker.js?worker&inline';
 import { colladId, parseRoster, roles } from './roster.js';
 
 const storageKey = 'tft-nexus-v1';
@@ -283,7 +284,7 @@ function generate() {
   }
 
   try {
-    worker = new Worker(new URL('./planner.worker.js', import.meta.url), { type: 'module' });
+    worker = new PlannerWorker();
     renderValidation();
     generateButton.firstChild.textContent = 'Đang tính… ';
     worker.addEventListener('message', ({ data }) => {

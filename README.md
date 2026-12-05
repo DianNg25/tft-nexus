@@ -2,7 +2,17 @@
 
 Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collad của từng trận. Bạn chọn toàn bộ tướng Collad xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
 
-## Chạy trên máy
+## Tải app
+
+Mở [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases) và chọn bản phù hợp:
+
+- **Windows 64-bit** — tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe` trong thư mục đã giải nén.
+- **Windows, macOS hoặc Linux** — tải `TFT-Nexus-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
+- **Dữ liệu mùa 19** — tải `TFT-Nexus-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** để nạp.
+
+Hai bản tải về chạy offline. Bạn có thể dùng `SHA256SUMS.txt` trong bản phát hành để kiểm tra các tệp đã tải.
+
+## Chạy mã nguồn
 
 Cần Node.js 22.12+ (nhánh 22) hoặc Node.js 24 trở lên.
 
@@ -12,6 +22,8 @@ npm run dev
 ```
 
 Mở địa chỉ Vite in trong terminal. Chạy `npm test` để kiểm thử thuật toán và dữ liệu nhập. Chạy `npm run build` để tạo web tĩnh trong `dist/`, sau đó dùng `npm run preview` để kiểm tra bản build.
+
+Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm run package:windows` để tạo thư mục app Windows x64 trong `dist-desktop/`.
 
 ## Sử dụng
 
