@@ -4,11 +4,10 @@ import io
 import json
 import re
 import sys
+import subprocess
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.request import urlopen
 
 from PIL import Image
 
@@ -22,13 +21,26 @@ def normalized(name):
 def identifier_path(icon):
     icon = icon.strip("/").lower()
     if re.fullmatch(r"assets/[a-z0-9_./-]+\.(?:dds|png|tex)", icon) and ".." not in icon:
-        return f"{CDRAGON}/game/{re.sub(r'\.(?:dds|tex)$', '.png', icon)}"
+        path = re.sub(r"\.(?:dds|tex)$", ".png", icon)
+        return f"{CDRAGON}/game/{path}"
     return None
 
 
+def download(url, optional=False):
+    result = subprocess.run(
+        ["curl", "-sSL", "--max-time", "40", "--write-out", "%{http_code}", url],
+        capture_output=True, check=True,
+    )
+    payload, status = result.stdout[:-3], result.stdout[-3:]
+    if status == b"404" and optional:
+        return None
+    if status != b"200":
+        raise ValueError(f"Icon source returned HTTP {status.decode()} for {url}")
+    return payload
+
+
 def load_json(url):
-    with urlopen(url, timeout=40) as response:
-        return json.load(response)
+    return json.loads(download(url))
 
 
 def main():
@@ -55,19 +67,15 @@ def main():
         if len(icons) != 1:
             return entry["id"], None
         url = next(iter(icons))
-        try:
-            with urlopen(url, timeout=20) as response:
-                data = response.read(1_000_000)
-            with Image.open(io.BytesIO(data)) as image:
-                image = image.convert("RGBA")
-                image.thumbnail((64, 64), Image.Resampling.LANCZOS)
-                encoded = io.BytesIO()
-                image.save(encoded, format="WEBP", quality=90, method=4)
-            return entry["id"], "data:image/webp;base64," + base64.b64encode(encoded.getvalue()).decode("ascii")
-        except HTTPError as error:
-            if error.code == 404:
-                return entry["id"], None
-            raise
+        data = download(url, optional=True)
+        if data is None:
+            return entry["id"], None
+        with Image.open(io.BytesIO(data)) as image:
+            image = image.convert("RGBA")
+            image.thumbnail((64, 64), Image.Resampling.LANCZOS)
+            encoded = io.BytesIO()
+            image.save(encoded, format="WEBP", quality=90, method=4)
+        return entry["id"], "data:image/webp;base64," + base64.b64encode(encoded.getvalue()).decode("ascii")
 
     with ThreadPoolExecutor(max_workers=8) as executor:
         icons = {key: image for key, image in executor.map(collect, roster["augments"]) if image}
