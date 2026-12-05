@@ -47,23 +47,23 @@ def main():
     roster = json.loads(Path(sys.argv[1]).read_text())
     output = Path(sys.argv[2])
     patch = load_json(f"{CDRAGON}/cdragon/tft/en_us.json")
-    set_ids = {
-        api_name
-        for set_data in patch["setData"] if set_data["number"] == 19
-        for api_name in set_data["augments"]
+    set_data = load_json("https://data.metatft.com/lookups/TFTSet19_latest_en_us.json")
+    set_augments = set_data["augments"]
+    set_ids = {item["apiName"] for item in set_augments}
+    icons_by_id = {
+        item["apiName"]: item["icon"]
+        for item in patch["items"]
+        if item.get("apiName") in set_ids and isinstance(item.get("icon"), str)
     }
-    if not set_ids:
-        raise ValueError("CommunityDragon has no Set 19 augment data at this path")
     by_name = defaultdict(list)
-    for item in patch["items"]:
-        icon = item.get("icon")
-        if (item.get("isAugment") and item.get("apiName") in set_ids and
-                isinstance(item.get("name"), str) and isinstance(icon, str) and identifier_path(icon)):
-            by_name[normalized(item["name"])].append(item)
+    for item in set_augments:
+        icon = icons_by_id.get(item["apiName"], item.get("icon", item.get("iconPath")))
+        if isinstance(item.get("name"), str) and isinstance(icon, str) and identifier_path(icon):
+            by_name[normalized(item["name"])].append(icon)
 
     def collect(entry):
         matches = by_name.get(normalized(entry.get("englishName", entry["name"])), [])
-        icons = Counter(identifier_path(candidate["icon"]) for candidate in matches)
+        icons = Counter(identifier_path(candidate) for candidate in matches)
         if len(icons) != 1:
             return entry["id"], None
         url = next(iter(icons))
@@ -82,7 +82,9 @@ def main():
     missing = [entry.get("englishName", entry["name"]) for entry in roster["augments"] if entry["id"] not in icons]
     print(f"Matched {len(icons)}/{len(roster['augments'])}; no unambiguous icon: {missing}")
     if len(icons) < 250:
-        raise ValueError("Icon coverage unexpectedly low")
+        raise ValueError(f"Low coverage. CDragon icon matches: {len(icons_by_id)}; "
+                         f"MetaTFT sample: {[(a.get('name'), a.get('icon'), a.get('iconPath')) for a in set_augments[:3]]}; "
+                         f"Names with recognized asset paths: {len(by_name)}; fetched: {len(icons)}")
     output.write_text(json.dumps({"source": CDRAGON, "icons": icons}, separators=(",", ":")) + "\n")
 
 
