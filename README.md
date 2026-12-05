@@ -1,2 +1,47 @@
-# tft-nexus
-Smart TFT companion with dynamic traits, team composition generation, and synergy optimization.
+# TFT Nexus
+
+Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collad của từng trận. Bạn chọn toàn bộ tướng Collad xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
+
+## Chạy trên máy
+
+Cần Node.js 22.12+ (nhánh 22) hoặc Node.js 24 trở lên.
+
+```sh
+npm ci
+npm run dev
+```
+
+Mở địa chỉ Vite in trong terminal. Chạy `npm test` để kiểm thử thuật toán và dữ liệu nhập. Chạy `npm run build` để tạo web tĩnh trong `dist/`, sau đó dùng `npm run preview` để kiểm tra bản build.
+
+## Sử dụng
+
+1. Chọn cấp hiện tại và các tướng Collad của trận.
+2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
+3. Chọn **Cân bằng** hoặc **Ưu tiên Collad**, rồi bấm **Gợi ý đội hình**.
+4. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
+
+App tính mốc Collad bằng số tướng có mặt trong đội hình và thuộc danh sách Collad của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
+
+## Dữ liệu mùa
+
+App mở mặc định với tướng, tên tộc/hệ và mốc minh họa. Để áp dụng cho mùa 19, chọn **Tải JSON mẫu**, cập nhật theo dữ liệu mùa cần dùng, rồi chọn **Nhập dữ liệu mùa**. Tệp được xử lý trên thiết bị. Trình duyệt lưu bộ dữ liệu và lựa chọn trận gần nhất trong local storage.
+
+```json
+{
+  "name": "Mùa tùy chỉnh",
+  "maxLevel": 2,
+  "traits": [
+    { "id": "collad", "name": "Collad", "thresholds": [2] },
+    { "id": "ho-ve", "name": "Hộ Vệ", "thresholds": [2] }
+  ],
+  "champions": [
+    { "id": "aira", "name": "Aira", "cost": 1, "role": "carry", "traits": ["ho-ve"] },
+    { "id": "borin", "name": "Borin", "cost": 2, "role": "tank", "traits": ["ho-ve"] }
+  ]
+}
+```
+
+- `maxLevel` từ 2 đến 12. Danh sách cần ít nhất `maxLevel` tướng và tối đa 120 tướng.
+- Mỗi id tộc/hệ và id tướng phải duy nhất trong danh sách tương ứng. Dùng chữ thường không dấu, số, dấu gạch ngang hoặc dấu gạch dưới.
+- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ gốc. Collad được gán theo lựa chọn của trận.
+- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collad.

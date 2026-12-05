@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101019">
+    <meta name="description" content="Lên đội hình TFT theo danh sách Collad của từng trận.">
+    <title>TFT Nexus — Công cụ lên đội hình</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>TFT <strong>Nexus</strong></span>
+        </a>
+        <div class="top-actions">
+          <button id="import-roster" class="button outline" type="button">Nhập dữ liệu mùa</button>
+          <input id="roster-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <span class="dataset" id="dataset"></span>
+          <h1 id="page-title">Xây đội hình<br><em>theo trận.</em></h1>
+          <p>Chọn tướng Collad của trận để tìm đội hình, xem mốc tộc/hệ và lên kế hoạch cho cấp tiếp theo.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
+          <span class="crystal crystal-left"></span><span class="crystal crystal-center"></span><span class="crystal crystal-right"></span>
+          <span class="spark spark-one"></span><span class="spark spark-two"></span><span class="spark spark-three"></span>
+        </div>
+      </section>
+      <p id="notice" class="notice" role="status" hidden></p>
+
+      <div class="workspace">
+        <section class="panel setup" aria-labelledby="setup-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="setup-title">Thiết lập trận</h2>
+              <p>Thay đổi danh sách khi bắt đầu trận mới.</p>
+            </div>
+            <button id="reset-match" class="button quiet" type="button">Trận mới</button>
+          </div>
+
+          <div class="field-row">
+            <label>Cấp hiện tại<select id="level"></select></label>
+            <label>Cách xếp hạng<select id="mode">
+              <option value="balanced">Cân bằng</option>
+              <option value="collad">Ưu tiên Collad</option>
+            </select></label>
+          </div>
+
+          <div class="selection">
+            <fieldset class="switcher">
+              <legend class="sr-only">Danh sách tướng đang chỉnh</legend>
+              <label><input type="radio" name="picker" value="collad" checked><span>Collad trong trận <b id="collad-count"></b></span></label>
+              <label><input type="radio" name="picker" value="locked"><span>Tướng muốn giữ <b id="locked-count"></b></span></label>
+            </fieldset>
+            <p class="picker-description" id="picker-description"></p>
+            <div class="picked" id="picked"></div>
+
+            <label class="search-label">
+              <span class="sr-only">Tìm tướng theo tên hoặc tộc/hệ</span>
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="champion-search" type="search" placeholder="Tìm tướng hoặc tộc/hệ…">
+            </label>
+            <div class="roster" id="roster" aria-label="Danh sách tướng"></div>
+          </div>
+
+          <div class="generate">
+            <p id="match-validation" class="error" role="status" hidden></p>
+            <button id="generate" class="button primary" type="button">Gợi ý đội hình <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="results-title">Đội hình đề xuất</h2>
+              <p id="results-caption">Các phương án cho trận hiện tại.</p>
+            </div>
+          </div>
+          <p id="result-status" class="sr-only" role="status"></p>
+          <div id="suggestions" class="suggestions"></div>
+        </section>
+      </div>
+
+      <footer>
+        <span>TFT Nexus · Công cụ cộng đồng</span>
+        <div>
+          <button id="download-example" type="button" class="button quiet">Tải JSON mẫu</button>
+          <button id="use-demo" type="button" class="button quiet" hidden>Dùng dữ liệu minh họa</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

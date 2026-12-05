@@ -1,0 +1,86 @@
+export const roles = {
+  tank: 'Chống chịu',
+  carry: 'Sát thương',
+  support: 'Hỗ trợ',
+};
+
+export const colladId = 'collad';
+
+function validId(id) {
+  return typeof id === 'string' && /^[a-z0-9][a-z0-9_-]{0,39}$/.test(id);
+}
+
+function label(value, limit = 48) {
+  return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= limit;
+}
+
+function validThresholds(thresholds, maxLevel) {
+  return Array.isArray(thresholds) && thresholds.length > 0 &&
+    thresholds.every((count, index) =>
+      Number.isInteger(count) && count >= 1 && count <= maxLevel &&
+      (index === 0 || count > thresholds[index - 1]),
+    );
+}
+
+export function parseRoster(data) {
+  if (!data || !label(data.name, 64) || !Number.isInteger(data.maxLevel) ||
+      data.maxLevel < 2 || data.maxLevel > 12) {
+    throw new Error('Cần có tên mùa và maxLevel từ 2 đến 12.');
+  }
+
+  if (!Array.isArray(data.traits) || data.traits.length > 80) {
+    throw new Error('Cần có danh sách traits, tối đa 80 tộc/hệ.');
+  }
+
+  const traitIds = new Set();
+  const traits = data.traits.map((trait) => {
+    if (!trait || !validId(trait.id) || traitIds.has(trait.id) || !label(trait.name) ||
+        !validThresholds(trait.thresholds, data.maxLevel)) {
+      throw new Error('Mỗi tộc/hệ cần id riêng, tên và các mốc tăng dần hợp lệ.');
+    }
+
+    traitIds.add(trait.id);
+    return { id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds] };
+  });
+
+  if (!traitIds.has(colladId)) {
+    throw new Error('Cần có một tộc/hệ với id "collad".');
+  }
+
+  if (!Array.isArray(data.champions) || data.champions.length < data.maxLevel ||
+      data.champions.length > 120) {
+    throw new Error('Số tướng phải đủ cho cấp tối đa và không vượt quá 120.');
+  }
+
+  const championIds = new Set();
+  const champions = data.champions.map((champion) => {
+    if (!champion || !validId(champion.id) || championIds.has(champion.id) ||
+        !label(champion.name) || !Number.isInteger(champion.cost) ||
+        champion.cost < 1 || champion.cost > 7 || typeof champion.role !== 'string' ||
+        !Object.hasOwn(roles, champion.role)) {
+      throw new Error('Mỗi tướng cần id riêng, tên, giá 1–7 và vai trò hợp lệ.');
+    }
+
+    if (!Array.isArray(champion.traits) || champion.traits.length > 8 ||
+        !champion.traits.every((id) => id !== colladId && traitIds.has(id)) ||
+        new Set(champion.traits).size !== champion.traits.length) {
+      throw new Error('Tộc/hệ gốc của tướng phải có trong traits. Collad được chọn trong từng trận.');
+    }
+
+    if (champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') {
+      throw new Error('colladEligible phải là true hoặc false.');
+    }
+
+    championIds.add(champion.id);
+    return {
+      id: champion.id,
+      name: champion.name.trim(),
+      cost: champion.cost,
+      role: champion.role,
+      traits: [...champion.traits],
+      colladEligible: champion.colladEligible ?? true,
+    };
+  });
+
+  return { name: data.name.trim(), maxLevel: data.maxLevel, traits, champions };
+}
