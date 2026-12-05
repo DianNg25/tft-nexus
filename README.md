@@ -30,7 +30,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm r
 1. Chọn cấp hiện tại và các tướng Collab của trận.
 2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
 3. Trong **Đã mở khóa**, đánh dấu các tướng mà bạn đã mở khóa trong trận. Khi đánh dấu một tướng ở **Tướng muốn giữ**, app tính tướng đó là đã mở khóa.
-4. Mở **Chọn lõi** và thêm tối đa ba lõi bạn đã lấy. Tìm theo tên hoặc tộc/hệ.
+4. Mở **Chọn lõi** và thêm tối đa ba lõi bạn đã lấy. Tìm bằng tên Việt, tên Anh hoặc tộc/hệ, và lọc theo bậc lõi.
 5. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
 6. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
 
@@ -38,7 +38,7 @@ App tính mốc Collab bằng số tướng có mặt trong đội hình và thu
 
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt là bản dịch của TFT Nexus, còn tên tiếng Anh có thể dùng để đối chiếu với client. Biểu tượng do app hiển thị theo loại và bậc. Lõi riêng của tướng dùng chân dung tướng. Có 73 lõi tác động đến bộ xếp đội hiện tại:
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
@@ -76,4 +76,4 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 
 - `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
 
-- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`) và có thể có `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots`.
+- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`) và có thể có `englishName`, `iconKind` hoặc `portraitChampion` để hiển thị. Các trường `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots` điều khiển xếp đội.

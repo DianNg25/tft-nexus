@@ -25,8 +25,8 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <span class="dataset" id="dataset"></span>
-          <h1 id="page-title">Xây đội hình<br><em>theo trận.</em></h1>
-          <p>Chọn tướng Collab của trận để tìm đội hình, xem mốc tộc/hệ và lên kế hoạch cho cấp tiếp theo.</p>
+          <h1 id="page-title">Xây đội hình <em>theo trận</em></h1>
+          <p>Chọn lõi đã lấy và tướng trong trận để tìm đội hình phù hợp.</p>
         </div>
         <div class="intro-art" aria-hidden="true">
           <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
@@ -41,7 +41,6 @@
           <div class="section-heading">
             <div>
               <h2 id="setup-title">Thiết lập trận</h2>
-              <p>Thay đổi danh sách khi bắt đầu trận mới.</p>
             </div>
             <button id="reset-match" class="button quiet" type="button">Trận mới</button>
           </div>
@@ -61,14 +60,24 @@
             </div>
             <div class="picked" id="picked-augments"></div>
             <details id="augment-picker">
-              <summary>Chọn lõi</summary>
+              <summary class="button outline">Chọn lõi</summary>
               <label class="search-label">
                 <span class="sr-only">Tìm lõi theo tên hoặc tộc/hệ</span>
                 <span class="search-icon" aria-hidden="true"></span>
                 <input id="augment-search" type="search" placeholder="Tìm lõi theo tên hoặc tộc/hệ…">
               </label>
+              <fieldset id="augment-tiers" class="augment-filters">
+                <legend class="sr-only">Bậc lõi</legend>
+                <label><input type="radio" name="augment-tier" value="all" checked><span>Tất cả</span></label>
+                <label><input type="radio" name="augment-tier" value="silver"><span>Bạc</span></label>
+                <label><input type="radio" name="augment-tier" value="gold"><span>Vàng</span></label>
+                <label><input type="radio" name="augment-tier" value="prismatic"><span>Kim Cương</span></label>
+              </fieldset>
               <div id="augment-options" class="augment-options" aria-label="Danh sách lõi"></div>
-              <p id="augment-search-status" class="picker-description" role="status"></p>
+              <div class="augment-pagination">
+                <p id="augment-search-status" role="status"></p>
+                <button id="more-augments" class="button quiet" type="button" hidden>Xem thêm</button>
+              </div>
             </details>
           </section>
 
@@ -92,14 +101,14 @@
 
           <div class="generate">
             <p id="match-validation" class="error" role="status" hidden></p>
-            <button id="generate" class="button primary" type="button">Gợi ý đội hình <span aria-hidden="true">↗</span></button>
+            <button id="generate" class="button primary" type="button">Gợi ý đội hình <span class="button-arrow" aria-hidden="true"></span></button>
           </div>
         </section>
 
         <section class="results" aria-labelledby="results-title">
           <div class="section-heading">
             <div>
-              <h2 id="results-title">Đội hình đề xuất</h2>
+              <h2 id="results-title" tabindex="-1">Đội hình đề xuất</h2>
               <p id="results-caption">Các phương án cho trận hiện tại.</p>
             </div>
           </div>

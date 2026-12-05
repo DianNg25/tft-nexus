@@ -1433,1924 +1433,2662 @@
     "fixedCollab": [
       "sona"
     ],
-    "vietnameseReference": "https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html"
+    "vietnameseReference": "https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html",
+    "augmentLocalization": "TFT Nexus"
   },
   "portraitSet": "tft-set-19",
   "augments": [
     {
       "id": "arcanist-circlet",
-      "name": "Arcanist Circlet",
+      "name": "Vòng Miện Pháp Sư",
       "tier": "prismatic",
-      "emblem": "arcanist"
+      "emblem": "arcanist",
+      "englishName": "Arcanist Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "arcanist-crown",
-      "name": "Arcanist Crown",
+      "name": "Vương Miện Pháp Sư",
       "tier": "prismatic",
-      "emblem": "arcanist"
+      "emblem": "arcanist",
+      "englishName": "Arcanist Crown",
+      "iconKind": "trait"
     },
     {
       "id": "band-of-thieves-ii",
-      "name": "Band of Thieves II",
-      "tier": "prismatic"
+      "name": "Băng Trộm II",
+      "tier": "prismatic",
+      "englishName": "Band of Thieves II",
+      "iconKind": "item"
     },
     {
       "id": "band-of-thieves-ii-plus",
-      "name": "Band of Thieves II+",
-      "tier": "prismatic"
+      "name": "Băng Trộm II+",
+      "tier": "prismatic",
+      "englishName": "Band of Thieves II+",
+      "iconKind": "item"
     },
     {
       "id": "band-of-thieves-ii-plus-plus",
-      "name": "Band of Thieves II++",
-      "tier": "prismatic"
+      "name": "Băng Trộm II++",
+      "tier": "prismatic",
+      "englishName": "Band of Thieves II++",
+      "iconKind": "item"
     },
     {
       "id": "baron-s-lair",
-      "name": "Baron's Lair",
-      "tier": "prismatic"
+      "name": "Hang Ổ Baron",
+      "tier": "prismatic",
+      "englishName": "Baron's Lair",
+      "iconKind": "combat"
     },
     {
       "id": "beach-pop-circlet",
-      "name": "Beach Pop Circlet",
+      "name": "Vòng Miện Pop Bãi Biển",
       "tier": "prismatic",
-      "emblem": "beach-pop"
+      "emblem": "beach-pop",
+      "englishName": "Beach Pop Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "beach-pop-crown",
-      "name": "Beach Pop Crown",
+      "name": "Vương Miện Pop Bãi Biển",
       "tier": "prismatic",
-      "emblem": "beach-pop"
+      "emblem": "beach-pop",
+      "englishName": "Beach Pop Crown",
+      "iconKind": "trait"
     },
     {
       "id": "belt-overflow",
-      "name": "Belt Overflow",
-      "tier": "prismatic"
+      "name": "Tràn Ngập Đai Lưng",
+      "tier": "prismatic",
+      "englishName": "Belt Overflow",
+      "iconKind": "item"
     },
     {
       "id": "birthday-present",
-      "name": "Birthday Present",
-      "tier": "prismatic"
+      "name": "Quà Sinh Nhật",
+      "tier": "prismatic",
+      "englishName": "Birthday Present",
+      "iconKind": "gold"
     },
     {
       "id": "booster-box",
-      "name": "Booster Box",
-      "tier": "prismatic"
+      "name": "Hộp Tiếp Viện",
+      "tier": "prismatic",
+      "englishName": "Booster Box",
+      "iconKind": "gold"
     },
     {
       "id": "bronze-for-life-ii",
-      "name": "Bronze For Life II",
-      "tier": "prismatic"
+      "name": "Đồng Mãi Mãi II",
+      "tier": "prismatic",
+      "englishName": "Bronze For Life II",
+      "iconKind": "combat"
     },
     {
       "id": "build-a-bud",
-      "name": "Build A Bud",
-      "tier": "prismatic"
+      "name": "Tạo Bạn Đồng Hành",
+      "tier": "prismatic",
+      "englishName": "Build A Bud",
+      "iconKind": "utility"
     },
     {
       "id": "buried-treasures-iii",
-      "name": "Buried Treasures III",
-      "tier": "prismatic"
+      "name": "Kho Báu Chôn Giấu III",
+      "tier": "prismatic",
+      "englishName": "Buried Treasures III",
+      "iconKind": "item"
     },
     {
       "id": "call-to-chaos",
-      "name": "Call To Chaos",
-      "tier": "prismatic"
+      "name": "Tiếng Gọi Hỗn Loạn",
+      "tier": "prismatic",
+      "englishName": "Call To Chaos",
+      "iconKind": "utility"
     },
     {
       "id": "celestial-blessing-iii",
-      "name": "Celestial Blessing III",
-      "tier": "prismatic"
+      "name": "Phước Lành Vũ Trụ III",
+      "tier": "prismatic",
+      "englishName": "Celestial Blessing III",
+      "iconKind": "combat"
     },
     {
       "id": "cheat-code-iii",
-      "name": "Cheat Code III",
-      "tier": "prismatic"
+      "name": "Mã Gian Lận III",
+      "tier": "prismatic",
+      "englishName": "Cheat Code III",
+      "iconKind": "utility"
     },
     {
       "id": "choreographer-circlet",
-      "name": "Choreographer Circlet",
+      "name": "Vòng Miện Biên Đạo",
       "tier": "prismatic",
-      "emblem": "choreographer"
+      "emblem": "choreographer",
+      "englishName": "Choreographer Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "choreographer-crown",
-      "name": "Choreographer Crown",
+      "name": "Vương Miện Biên Đạo",
       "tier": "prismatic",
-      "emblem": "choreographer"
+      "emblem": "choreographer",
+      "englishName": "Choreographer Crown",
+      "iconKind": "trait"
     },
     {
       "id": "classical-circlet",
-      "name": "Classical Circlet",
+      "name": "Vòng Miện Cổ Điển",
       "tier": "prismatic",
-      "emblem": "classical"
+      "emblem": "classical",
+      "englishName": "Classical Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "classical-crown",
-      "name": "Classical Crown",
+      "name": "Vương Miện Cổ Điển",
       "tier": "prismatic",
-      "emblem": "classical"
+      "emblem": "classical",
+      "englishName": "Classical Crown",
+      "iconKind": "trait"
     },
     {
       "id": "cloning",
-      "name": "Cloning",
-      "tier": "prismatic"
+      "name": "Nhân Bản",
+      "tier": "prismatic",
+      "englishName": "Cloning",
+      "iconKind": "utility"
     },
     {
       "id": "comeback-story",
-      "name": "Comeback Story",
-      "tier": "prismatic"
+      "name": "Màn Lội Ngược Dòng",
+      "tier": "prismatic",
+      "englishName": "Comeback Story",
+      "iconKind": "combat"
     },
     {
       "id": "commerce-core",
-      "name": "Commerce Core",
-      "tier": "prismatic"
+      "name": "Lõi Thương Mại",
+      "tier": "prismatic",
+      "englishName": "Commerce Core",
+      "iconKind": "gold"
     },
     {
       "id": "component-quest",
-      "name": "Component Quest",
-      "tier": "prismatic"
+      "name": "Nhiệm Vụ Trang Bị Thành Phần",
+      "tier": "prismatic",
+      "englishName": "Component Quest",
+      "iconKind": "utility"
     },
     {
       "id": "cursed-crown",
-      "name": "Cursed Crown",
+      "name": "Vương Miện Nguyền Rủa",
       "tier": "prismatic",
-      "bonusSlots": 2
+      "bonusSlots": 2,
+      "englishName": "Cursed Crown",
+      "iconKind": "item"
     },
     {
       "id": "deadlier-blades",
-      "name": "Deadlier Blades",
-      "tier": "prismatic"
+      "name": "Lưỡi Kiếm Chết Chóc",
+      "tier": "prismatic",
+      "englishName": "Deadlier Blades",
+      "iconKind": "item"
     },
     {
       "id": "deadlier-caps",
-      "name": "Deadlier Caps",
-      "tier": "prismatic"
+      "name": "Mũ Phép Chết Chóc",
+      "tier": "prismatic",
+      "englishName": "Deadlier Caps",
+      "iconKind": "item"
     },
     {
       "id": "duplicator-deal",
-      "name": "Duplicator Deal",
-      "tier": "prismatic"
+      "name": "Thỏa Thuận Nhân Bản",
+      "tier": "prismatic",
+      "englishName": "Duplicator Deal",
+      "iconKind": "utility"
     },
     {
       "id": "expected-unexpectedness",
-      "name": "Expected Unexpectedness",
-      "tier": "prismatic"
+      "name": "Bất Ngờ Đã Tính Trước",
+      "tier": "prismatic",
+      "englishName": "Expected Unexpectedness",
+      "iconKind": "utility"
     },
     {
       "id": "flexible",
-      "name": "Flexible",
-      "tier": "prismatic"
+      "name": "Linh Hoạt",
+      "tier": "prismatic",
+      "englishName": "Flexible",
+      "iconKind": "trait"
     },
     {
       "id": "forged-in-strength",
-      "name": "Forged In Strength",
-      "tier": "prismatic"
+      "name": "Tôi Luyện Sức Mạnh",
+      "tier": "prismatic",
+      "englishName": "Forged In Strength",
+      "iconKind": "item"
     },
     {
       "id": "giant-and-mighty",
-      "name": "Giant and Mighty",
-      "tier": "prismatic"
+      "name": "Khổng Lồ Hùng Mạnh",
+      "tier": "prismatic",
+      "englishName": "Giant and Mighty",
+      "iconKind": "combat"
     },
     {
       "id": "going-long",
-      "name": "Going Long",
-      "tier": "prismatic"
+      "name": "Đường Dài",
+      "tier": "prismatic",
+      "englishName": "Going Long",
+      "iconKind": "gold"
     },
     {
       "id": "golden-gamble",
-      "name": "Golden Gamble",
-      "tier": "prismatic"
+      "name": "Canh Bạc Vàng",
+      "tier": "prismatic",
+      "englishName": "Golden Gamble",
+      "iconKind": "item"
     },
     {
       "id": "golden-gamble-plus",
-      "name": "Golden Gamble+",
-      "tier": "prismatic"
+      "name": "Canh Bạc Vàng+",
+      "tier": "prismatic",
+      "englishName": "Golden Gamble+",
+      "iconKind": "item"
     },
     {
       "id": "golden-gamble-plus-plus",
-      "name": "Golden Gamble++",
-      "tier": "prismatic"
+      "name": "Canh Bạc Vàng++",
+      "tier": "prismatic",
+      "englishName": "Golden Gamble++",
+      "iconKind": "item"
     },
     {
       "id": "heartsteel-circlet",
-      "name": "Heartsteel Circlet",
+      "name": "Vòng Miện Heartsteel",
       "tier": "prismatic",
-      "emblem": "heartsteel"
+      "emblem": "heartsteel",
+      "englishName": "Heartsteel Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "heartsteel-crown",
-      "name": "Heartsteel Crown",
+      "name": "Vương Miện Heartsteel",
       "tier": "prismatic",
-      "emblem": "heartsteel"
+      "emblem": "heartsteel",
+      "englishName": "Heartsteel Crown",
+      "iconKind": "trait"
     },
     {
       "id": "heartsteel-prismatic-tour",
-      "name": "Heartsteel Prismatic Tour",
+      "name": "Lưu Diễn Kim Cương Heartsteel",
       "tier": "prismatic",
-      "focusTrait": "heartsteel"
+      "focusTrait": "heartsteel",
+      "englishName": "Heartsteel Prismatic Tour",
+      "iconKind": "trait"
     },
     {
       "id": "heartsteel-prismatic-tour-plus",
-      "name": "Heartsteel Prismatic Tour+",
+      "name": "Lưu Diễn Kim Cương Heartsteel+",
       "tier": "prismatic",
-      "focusTrait": "heartsteel"
+      "focusTrait": "heartsteel",
+      "englishName": "Heartsteel Prismatic Tour+",
+      "iconKind": "trait"
     },
     {
       "id": "hedge-fund",
-      "name": "Hedge Fund",
-      "tier": "prismatic"
+      "name": "Quỹ Đầu Tư",
+      "tier": "prismatic",
+      "englishName": "Hedge Fund",
+      "iconKind": "gold"
     },
     {
       "id": "hitmaker-circlet",
-      "name": "Hitmaker Circlet",
+      "name": "Vòng Miện Tạo Hit",
       "tier": "prismatic",
-      "emblem": "hitmaker"
+      "emblem": "hitmaker",
+      "englishName": "Hitmaker Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "hitmaker-crown",
-      "name": "Hitmaker Crown",
+      "name": "Vương Miện Tạo Hit",
       "tier": "prismatic",
-      "emblem": "hitmaker"
+      "emblem": "hitmaker",
+      "englishName": "Hitmaker Crown",
+      "iconKind": "trait"
     },
     {
       "id": "hold-the-line",
-      "name": "Hold the Line",
-      "tier": "prismatic"
+      "name": "Giữ Vững Phòng Tuyến",
+      "tier": "prismatic",
+      "englishName": "Hold the Line",
+      "iconKind": "combat"
     },
     {
       "id": "illbeats-circlet",
-      "name": "Illbeats Circlet",
+      "name": "Vòng Miện Illbeats",
       "tier": "prismatic",
-      "emblem": "illbeats"
+      "emblem": "illbeats",
+      "englishName": "Illbeats Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "illbeats-crown",
-      "name": "Illbeats Crown",
+      "name": "Vương Miện Illbeats",
       "tier": "prismatic",
-      "emblem": "illbeats"
+      "emblem": "illbeats",
+      "englishName": "Illbeats Crown",
+      "iconKind": "trait"
     },
     {
       "id": "invested-plus",
-      "name": "Invested+",
-      "tier": "prismatic"
+      "name": "Đã Đầu Tư+",
+      "tier": "prismatic",
+      "englishName": "Invested+",
+      "iconKind": "gold"
     },
     {
       "id": "invested-plus-plus",
-      "name": "Invested++",
-      "tier": "prismatic"
+      "name": "Đã Đầu Tư++",
+      "tier": "prismatic",
+      "englishName": "Invested++",
+      "iconKind": "gold"
     },
     {
       "id": "investment-strategy-ii",
-      "name": "Investment Strategy II",
-      "tier": "prismatic"
+      "name": "Chiến Lược Đầu Tư II",
+      "tier": "prismatic",
+      "englishName": "Investment Strategy II",
+      "iconKind": "reroll"
     },
     {
       "id": "ionic-spark-circlet",
-      "name": "Ionic Spark Circlet",
+      "name": "Vòng Miện Tia Lửa Điện",
       "tier": "prismatic",
-      "emblem": "ionic-spark"
+      "emblem": "ionic-spark",
+      "englishName": "Ionic Spark Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "ionic-spark-crown",
-      "name": "Ionic Spark Crown",
+      "name": "Vương Miện Tia Lửa Điện",
       "tier": "prismatic",
-      "emblem": "ionic-spark"
+      "emblem": "ionic-spark",
+      "englishName": "Ionic Spark Crown",
+      "iconKind": "trait"
     },
     {
       "id": "ionic-spark-prismatic-tour",
-      "name": "Ionic Spark Prismatic Tour",
+      "name": "Lưu Diễn Kim Cương Tia Lửa Điện",
       "tier": "prismatic",
-      "focusTrait": "ionic-spark"
+      "focusTrait": "ionic-spark",
+      "englishName": "Ionic Spark Prismatic Tour",
+      "iconKind": "trait"
     },
     {
       "id": "ionic-spark-prismatic-tour-plus",
-      "name": "Ionic Spark Prismatic Tour+",
+      "name": "Lưu Diễn Kim Cương Tia Lửa Điện+",
       "tier": "prismatic",
-      "focusTrait": "ionic-spark"
+      "focusTrait": "ionic-spark",
+      "englishName": "Ionic Spark Prismatic Tour+",
+      "iconKind": "trait"
     },
     {
       "id": "jazz-circlet",
-      "name": "Jazz Circlet",
+      "name": "Vòng Miện Nhạc Jazz",
       "tier": "prismatic",
-      "emblem": "jazz"
+      "emblem": "jazz",
+      "englishName": "Jazz Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "jazz-crown",
-      "name": "Jazz Crown",
+      "name": "Vương Miện Nhạc Jazz",
       "tier": "prismatic",
-      "emblem": "jazz"
+      "emblem": "jazz",
+      "englishName": "Jazz Crown",
+      "iconKind": "trait"
     },
     {
       "id": "jeweled-lotus-ii",
-      "name": "Jeweled Lotus II",
-      "tier": "prismatic"
+      "name": "Khảm Bảo Thạch II",
+      "tier": "prismatic",
+      "englishName": "Jeweled Lotus II",
+      "iconKind": "combat"
     },
     {
       "id": "k-da-circlet",
-      "name": "K/DA Circlet",
+      "name": "Vòng Miện K/DA",
       "tier": "prismatic",
-      "emblem": "k-da"
+      "emblem": "k-da",
+      "englishName": "K/DA Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "k-da-crown",
-      "name": "K/DA Crown",
+      "name": "Vương Miện K/DA",
       "tier": "prismatic",
-      "emblem": "k-da"
+      "emblem": "k-da",
+      "englishName": "K/DA Crown",
+      "iconKind": "trait"
     },
     {
       "id": "k-da-prismatic-tour",
-      "name": "K/DA Prismatic Tour",
+      "name": "Lưu Diễn Kim Cương K/DA",
       "tier": "prismatic",
-      "focusTrait": "k-da"
+      "focusTrait": "k-da",
+      "englishName": "K/DA Prismatic Tour",
+      "iconKind": "trait"
     },
     {
       "id": "k-da-prismatic-tour-plus",
-      "name": "K/DA Prismatic Tour+",
+      "name": "Lưu Diễn Kim Cương K/DA+",
       "tier": "prismatic",
-      "focusTrait": "k-da"
+      "focusTrait": "k-da",
+      "englishName": "K/DA Prismatic Tour+",
+      "iconKind": "trait"
     },
     {
       "id": "level-up",
-      "name": "Level Up!",
-      "tier": "prismatic"
+      "name": "Lên Cấp!",
+      "tier": "prismatic",
+      "englishName": "Level Up!",
+      "iconKind": "gold"
     },
     {
       "id": "living-forge",
-      "name": "Living Forge",
-      "tier": "prismatic"
+      "name": "Lò Rèn Sống",
+      "tier": "prismatic",
+      "englishName": "Living Forge",
+      "iconKind": "item"
     },
     {
       "id": "lucky-gloves",
-      "name": "Lucky Gloves",
-      "tier": "prismatic"
+      "name": "Găng Bảo Thạch May Mắn",
+      "tier": "prismatic",
+      "englishName": "Lucky Gloves",
+      "iconKind": "item"
     },
     {
       "id": "lucky-gloves-plus",
-      "name": "Lucky Gloves+",
-      "tier": "prismatic"
+      "name": "Găng Bảo Thạch May Mắn+",
+      "tier": "prismatic",
+      "englishName": "Lucky Gloves+",
+      "iconKind": "item"
     },
     {
       "id": "luxury-subscription",
-      "name": "Luxury Subscription",
-      "tier": "prismatic"
+      "name": "Gói Đăng Ký Cao Cấp",
+      "tier": "prismatic",
+      "englishName": "Luxury Subscription",
+      "iconKind": "utility"
     },
     {
       "id": "mad-science",
-      "name": "Mad Science",
-      "tier": "prismatic"
+      "name": "Khoa Học Điên Rồ",
+      "tier": "prismatic",
+      "englishName": "Mad Science",
+      "iconKind": "combat"
     },
     {
       "id": "management-track",
-      "name": "Management Track",
+      "name": "Lộ Trình Quản Lý",
       "tier": "prismatic",
       "emblem": "manager",
-      "focusTrait": "manager"
+      "focusTrait": "manager",
+      "englishName": "Management Track",
+      "iconKind": "trait"
     },
     {
       "id": "management-track-plus",
-      "name": "Management Track+",
+      "name": "Lộ Trình Quản Lý+",
       "tier": "prismatic",
       "emblem": "manager",
-      "focusTrait": "manager"
+      "focusTrait": "manager",
+      "englishName": "Management Track+",
+      "iconKind": "trait"
     },
     {
       "id": "min-max",
-      "name": "Min-Max",
-      "tier": "prismatic"
+      "name": "Tối Ưu Chỉ Số",
+      "tier": "prismatic",
+      "englishName": "Min-Max",
+      "iconKind": "item"
     },
     {
       "id": "money-monsoon",
-      "name": "Money Monsoon",
-      "tier": "prismatic"
+      "name": "Mưa Vàng",
+      "tier": "prismatic",
+      "englishName": "Money Monsoon",
+      "iconKind": "gold"
     },
     {
       "id": "nesting-anvils",
-      "name": "Nesting Anvils",
-      "tier": "prismatic"
+      "name": "Đe Lồng Nhau",
+      "tier": "prismatic",
+      "englishName": "Nesting Anvils",
+      "iconKind": "utility"
     },
     {
       "id": "nesting-anvils-plus",
-      "name": "Nesting Anvils+",
-      "tier": "prismatic"
+      "name": "Đe Lồng Nhau+",
+      "tier": "prismatic",
+      "englishName": "Nesting Anvils+",
+      "iconKind": "utility"
     },
     {
       "id": "one-buff-two-buff",
-      "name": "One Buff Two Buff",
-      "tier": "prismatic"
+      "name": "Một Bùa Hai Bùa",
+      "tier": "prismatic",
+      "englishName": "One Buff Two Buff",
+      "iconKind": "item"
     },
     {
       "id": "pain-into-passion",
-      "name": "Pain into Passion",
+      "name": "Biến Đau Đớn Thành Đam Mê",
       "tier": "prismatic",
-      "focusTrait": "true-damage"
+      "focusTrait": "true-damage",
+      "englishName": "Pain into Passion",
+      "iconKind": "trait"
     },
     {
       "id": "pandora-s-box",
-      "name": "Pandora's Box",
-      "tier": "prismatic"
+      "name": "Hộp Pandora",
+      "tier": "prismatic",
+      "englishName": "Pandora's Box",
+      "iconKind": "random"
     },
     {
       "id": "pandora-s-items-iii",
-      "name": "Pandora's Items III",
-      "tier": "prismatic"
+      "name": "Trang Bị Pandora III",
+      "tier": "prismatic",
+      "englishName": "Pandora's Items III",
+      "iconKind": "item"
     },
     {
       "id": "pentakill-circlet",
-      "name": "Pentakill Circlet",
+      "name": "Vòng Miện Pentakill",
       "tier": "prismatic",
-      "emblem": "pentakill"
+      "emblem": "pentakill",
+      "englishName": "Pentakill Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "pentakill-crown",
-      "name": "Pentakill Crown",
+      "name": "Vương Miện Pentakill",
       "tier": "prismatic",
-      "emblem": "pentakill"
+      "emblem": "pentakill",
+      "englishName": "Pentakill Crown",
+      "iconKind": "trait"
     },
     {
       "id": "pentakill-prismatic-tour",
-      "name": "Pentakill Prismatic Tour",
+      "name": "Lưu Diễn Kim Cương Pentakill",
       "tier": "prismatic",
-      "focusTrait": "pentakill"
+      "focusTrait": "pentakill",
+      "englishName": "Pentakill Prismatic Tour",
+      "iconKind": "trait"
     },
     {
       "id": "pentakill-prismatic-tour-plus",
-      "name": "Pentakill Prismatic Tour+",
+      "name": "Lưu Diễn Kim Cương Pentakill+",
       "tier": "prismatic",
-      "focusTrait": "pentakill"
+      "focusTrait": "pentakill",
+      "englishName": "Pentakill Prismatic Tour+",
+      "iconKind": "trait"
     },
     {
       "id": "prismatic-destiny",
-      "name": "Prismatic Destiny",
-      "tier": "prismatic"
+      "name": "Định Mệnh Kim Cương",
+      "tier": "prismatic",
+      "englishName": "Prismatic Destiny",
+      "iconKind": "random"
     },
     {
       "id": "prismatic-destiny-plus",
-      "name": "Prismatic Destiny+",
-      "tier": "prismatic"
+      "name": "Định Mệnh Kim Cương+",
+      "tier": "prismatic",
+      "englishName": "Prismatic Destiny+",
+      "iconKind": "random"
     },
     {
       "id": "prismatic-ticket",
-      "name": "Prismatic Ticket",
-      "tier": "prismatic"
+      "name": "Vé Kim Cương",
+      "tier": "prismatic",
+      "englishName": "Prismatic Ticket",
+      "iconKind": "gold"
     },
     {
       "id": "pyramid-scheme",
-      "name": "Pyramid Scheme",
-      "tier": "prismatic"
+      "name": "Mô Hình Kim Tự Tháp",
+      "tier": "prismatic",
+      "englishName": "Pyramid Scheme",
+      "iconKind": "gold"
     },
     {
       "id": "radiant-rascal",
-      "name": "Radiant Rascal",
-      "tier": "prismatic"
+      "name": "Kẻ Tinh Nghịch Ánh Sáng",
+      "tier": "prismatic",
+      "englishName": "Radiant Rascal",
+      "iconKind": "item"
     },
     {
       "id": "radiant-relics",
-      "name": "Radiant Relics",
-      "tier": "prismatic"
+      "name": "Di Vật Ánh Sáng",
+      "tier": "prismatic",
+      "englishName": "Radiant Relics",
+      "iconKind": "item"
     },
     {
       "id": "renegade-circlet",
-      "name": "Renegade Circlet",
+      "name": "Vòng Miện Ngoại Đạo",
       "tier": "prismatic",
-      "emblem": "renegade"
+      "emblem": "renegade",
+      "englishName": "Renegade Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "renegade-crown",
-      "name": "Renegade Crown",
+      "name": "Vương Miện Ngoại Đạo",
       "tier": "prismatic",
-      "emblem": "renegade"
+      "emblem": "renegade",
+      "englishName": "Renegade Crown",
+      "iconKind": "trait"
     },
     {
       "id": "retribution",
-      "name": "Retribution",
-      "tier": "prismatic"
+      "name": "Báo Thù",
+      "tier": "prismatic",
+      "englishName": "Retribution",
+      "iconKind": "item"
     },
     {
       "id": "rock-circlet",
-      "name": "Rock Circlet",
+      "name": "Vòng Miện Nhạc Rock",
       "tier": "prismatic",
-      "emblem": "rock"
+      "emblem": "rock",
+      "englishName": "Rock Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "rock-crown",
-      "name": "Rock Crown",
+      "name": "Vương Miện Nhạc Rock",
       "tier": "prismatic",
-      "emblem": "rock"
+      "emblem": "rock",
+      "englishName": "Rock Crown",
+      "iconKind": "trait"
     },
     {
       "id": "royalties",
-      "name": "Royalties",
-      "tier": "prismatic"
+      "name": "Tiền Bản Quyền",
+      "tier": "prismatic",
+      "englishName": "Royalties",
+      "iconKind": "utility"
     },
     {
       "id": "shimmerscale-essence",
-      "name": "Shimmerscale Essence",
-      "tier": "prismatic"
+      "name": "Tinh Túy Kim Long",
+      "tier": "prismatic",
+      "englishName": "Shimmerscale Essence",
+      "iconKind": "item"
     },
     {
       "id": "shopping-spree",
-      "name": "Shopping Spree",
-      "tier": "prismatic"
+      "name": "Mua Sắm Thả Ga",
+      "tier": "prismatic",
+      "englishName": "Shopping Spree",
+      "iconKind": "gold"
     },
     {
       "id": "slayer-circlet",
-      "name": "Slayer Circlet",
+      "name": "Vòng Miện Đồ Tể",
       "tier": "prismatic",
-      "emblem": "slayer"
+      "emblem": "slayer",
+      "englishName": "Slayer Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "slayer-crown",
-      "name": "Slayer Crown",
+      "name": "Vương Miện Đồ Tể",
       "tier": "prismatic",
-      "emblem": "slayer"
+      "emblem": "slayer",
+      "englishName": "Slayer Crown",
+      "iconKind": "trait"
     },
     {
       "id": "soul-awakening",
-      "name": "Soul Awakening",
-      "tier": "prismatic"
+      "name": "Thức Tỉnh Linh Hồn",
+      "tier": "prismatic",
+      "englishName": "Soul Awakening",
+      "iconKind": "combat"
     },
     {
       "id": "star-of-the-show",
-      "name": "Star of the Show",
-      "tier": "prismatic"
+      "name": "Ngôi Sao Sân Khấu",
+      "tier": "prismatic",
+      "englishName": "Star of the Show",
+      "iconKind": "item"
     },
     {
       "id": "strange-duet-iii",
-      "name": "Strange Duet III",
-      "tier": "prismatic"
+      "name": "Song Ca Kỳ Lạ III",
+      "tier": "prismatic",
+      "englishName": "Strange Duet III",
+      "iconKind": "combat"
     },
     {
       "id": "sweet-treats",
-      "name": "Sweet Treats",
-      "tier": "prismatic"
+      "name": "Kẹo Ngọt",
+      "tier": "prismatic",
+      "englishName": "Sweet Treats",
+      "iconKind": "item"
     },
     {
       "id": "swiftstriker-circlet",
-      "name": "Swiftstriker Circlet",
+      "name": "Vòng Miện Tốc Kích",
       "tier": "prismatic",
-      "emblem": "swiftstriker"
+      "emblem": "swiftstriker",
+      "englishName": "Swiftstriker Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "swiftstriker-crown",
-      "name": "Swiftstriker Crown",
+      "name": "Vương Miện Tốc Kích",
       "tier": "prismatic",
-      "emblem": "swiftstriker"
+      "emblem": "swiftstriker",
+      "englishName": "Swiftstriker Crown",
+      "iconKind": "trait"
     },
     {
       "id": "sword-overflow",
-      "name": "Sword Overflow",
-      "tier": "prismatic"
+      "name": "Tràn Ngập Kiếm",
+      "tier": "prismatic",
+      "englishName": "Sword Overflow",
+      "iconKind": "item"
     },
     {
       "id": "tons-of-stats",
-      "name": "TONS of Stats!",
-      "tier": "prismatic"
+      "name": "Cả Tấn Chỉ Số!",
+      "tier": "prismatic",
+      "englishName": "TONS of Stats!",
+      "iconKind": "combat"
     },
     {
       "id": "tactician-s-kitchen",
-      "name": "Tactician's Kitchen",
-      "tier": "prismatic"
+      "name": "Nhà Bếp Chiến Thuật",
+      "tier": "prismatic",
+      "englishName": "Tactician's Kitchen",
+      "iconKind": "item"
     },
     {
       "id": "the-golden-egg",
-      "name": "The Golden Egg",
-      "tier": "prismatic"
+      "name": "Trứng Vàng",
+      "tier": "prismatic",
+      "englishName": "The Golden Egg",
+      "iconKind": "gold"
     },
     {
       "id": "the-immortal-journey",
-      "name": "The Immortal Journey",
+      "name": "Hành Trình Bất Tử",
       "tier": "prismatic",
-      "focusTrait": "gu-feng"
+      "focusTrait": "gu-feng",
+      "englishName": "The Immortal Journey",
+      "iconKind": "trait"
     },
     {
       "id": "the-trait-tree",
-      "name": "The Trait Tree",
-      "tier": "prismatic"
+      "name": "Cây Tộc Hệ",
+      "tier": "prismatic",
+      "englishName": "The Trait Tree",
+      "iconKind": "item"
     },
     {
       "id": "the-trait-tree-plus",
-      "name": "The Trait Tree+",
-      "tier": "prismatic"
+      "name": "Cây Tộc Hệ+",
+      "tier": "prismatic",
+      "englishName": "The Trait Tree+",
+      "iconKind": "item"
     },
     {
       "id": "three-steps-ahead",
-      "name": "Three Steps Ahead",
-      "tier": "prismatic"
+      "name": "Đi Trước Ba Bước",
+      "tier": "prismatic",
+      "englishName": "Three Steps Ahead",
+      "iconKind": "item"
     },
     {
       "id": "trait-ladder",
-      "name": "Trait Ladder",
-      "tier": "prismatic"
+      "name": "Nấc Thang Tộc Hệ",
+      "tier": "prismatic",
+      "englishName": "Trait Ladder",
+      "iconKind": "utility"
     },
     {
       "id": "true-damage-circlet",
-      "name": "True Damage Circlet",
+      "name": "Vòng Miện True Damage",
       "tier": "prismatic",
-      "emblem": "true-damage"
+      "emblem": "true-damage",
+      "englishName": "True Damage Circlet",
+      "iconKind": "trait"
     },
     {
       "id": "true-damage-crown",
-      "name": "True Damage Crown",
+      "name": "Vương Miện True Damage",
       "tier": "prismatic",
-      "emblem": "true-damage"
+      "emblem": "true-damage",
+      "englishName": "True Damage Crown",
+      "iconKind": "trait"
     },
     {
       "id": "true-damage-prismatic-tour",
-      "name": "True Damage Prismatic Tour",
+      "name": "Lưu Diễn Kim Cương True Damage",
       "tier": "prismatic",
-      "focusTrait": "true-damage"
+      "focusTrait": "true-damage",
+      "englishName": "True Damage Prismatic Tour",
+      "iconKind": "trait"
     },
     {
       "id": "unearthed-treasure",
-      "name": "Unearthed Treasure",
+      "name": "Kho Báu Khai Quật",
       "tier": "prismatic",
-      "focusTrait": "beach-pop"
+      "focusTrait": "beach-pop",
+      "englishName": "Unearthed Treasure",
+      "iconKind": "trait"
     },
     {
       "id": "upward-mobility",
-      "name": "Upward Mobility",
-      "tier": "prismatic"
+      "name": "Thăng Tiến",
+      "tier": "prismatic",
+      "englishName": "Upward Mobility",
+      "iconKind": "gold"
     },
     {
       "id": "urf-s-grab-bag",
-      "name": "Urf's Grab Bag",
-      "tier": "prismatic"
+      "name": "Túi Quà Của Urf",
+      "tier": "prismatic",
+      "englishName": "Urf's Grab Bag",
+      "iconKind": "item"
     },
     {
       "id": "verticality-iii",
-      "name": "Verticality III",
-      "tier": "prismatic"
+      "name": "Dồn Tộc Hệ III",
+      "tier": "prismatic",
+      "englishName": "Verticality III",
+      "iconKind": "combat"
     },
     {
       "id": "wand-overflow",
-      "name": "Wand Overflow",
-      "tier": "prismatic"
+      "name": "Tràn Ngập Gậy Phép",
+      "tier": "prismatic",
+      "englishName": "Wand Overflow",
+      "iconKind": "item"
     },
     {
       "id": "we-stick-together",
-      "name": "We Stick Together",
-      "tier": "prismatic"
+      "name": "Đồng Lòng",
+      "tier": "prismatic",
+      "englishName": "We Stick Together",
+      "iconKind": "item"
     },
     {
       "id": "worth-the-wait-ii",
-      "name": "Worth the Wait II",
-      "tier": "prismatic"
+      "name": "Đáng Công Chờ Đợi II",
+      "tier": "prismatic",
+      "englishName": "Worth the Wait II",
+      "iconKind": "utility"
     },
     {
       "id": "advanced-loan",
-      "name": "Advanced Loan",
-      "tier": "gold"
+      "name": "Khoản Vay Trả Trước",
+      "tier": "gold",
+      "englishName": "Advanced Loan",
+      "iconKind": "gold"
     },
     {
       "id": "advanced-loan-plus",
-      "name": "Advanced Loan+",
-      "tier": "gold"
+      "name": "Khoản Vay Trả Trước+",
+      "tier": "gold",
+      "englishName": "Advanced Loan+",
+      "iconKind": "gold"
     },
     {
       "id": "aim-high",
-      "name": "Aim High",
-      "tier": "gold"
+      "name": "Nhắm Xa",
+      "tier": "gold",
+      "englishName": "Aim High",
+      "iconKind": "utility"
     },
     {
       "id": "all-that-shimmers",
-      "name": "All That Shimmers",
-      "tier": "gold"
+      "name": "Mọi Thứ Lấp Lánh",
+      "tier": "gold",
+      "englishName": "All That Shimmers",
+      "iconKind": "utility"
     },
     {
       "id": "all-that-shimmers-plus",
-      "name": "All That Shimmers+",
-      "tier": "gold"
+      "name": "Mọi Thứ Lấp Lánh+",
+      "tier": "gold",
+      "englishName": "All That Shimmers+",
+      "iconKind": "utility"
     },
     {
       "id": "arcane-viktor-y",
-      "name": "Arcane Viktor-y",
-      "tier": "gold"
+      "name": "Chiến Thắng Của Viktor",
+      "tier": "gold",
+      "englishName": "Arcane Viktor-y",
+      "iconKind": "combat"
     },
     {
       "id": "armed-and-generous",
-      "name": "Armed and Generous",
-      "tier": "gold"
+      "name": "Vũ Trang Hào Phóng",
+      "tier": "gold",
+      "englishName": "Armed and Generous",
+      "iconKind": "item"
     },
     {
       "id": "armor-stand",
-      "name": "Armor Stand",
-      "tier": "gold"
+      "name": "Giá Treo Giáp",
+      "tier": "gold",
+      "englishName": "Armor Stand",
+      "iconKind": "combat"
     },
     {
       "id": "ascension",
-      "name": "Ascension",
-      "tier": "gold"
+      "name": "Thăng Hoa",
+      "tier": "gold",
+      "englishName": "Ascension",
+      "iconKind": "combat"
     },
     {
       "id": "backline-blueprint",
-      "name": "Backline Blueprint",
-      "tier": "gold"
+      "name": "Bản Thiết Kế Tuyến Sau",
+      "tier": "gold",
+      "englishName": "Backline Blueprint",
+      "iconKind": "utility"
     },
     {
       "id": "battle-of-the-bands",
-      "name": "Battle of the Bands",
-      "tier": "gold"
+      "name": "Đại Chiến Ban Nhạc",
+      "tier": "gold",
+      "englishName": "Battle of the Bands",
+      "iconKind": "combat"
     },
     {
       "id": "beltsmith-ii",
-      "name": "Beltsmith II",
-      "tier": "gold"
+      "name": "Thợ Rèn Đai Lưng II",
+      "tier": "gold",
+      "englishName": "Beltsmith II",
+      "iconKind": "item"
     },
     {
       "id": "big-grab-bag",
-      "name": "Big Grab Bag",
-      "tier": "gold"
+      "name": "Túi Quà Lớn",
+      "tier": "gold",
+      "englishName": "Big Grab Bag",
+      "iconKind": "item"
     },
     {
       "id": "big-solo",
-      "name": "Big Solo",
+      "name": "Độc Tấu Hoành Tráng",
       "tier": "gold",
-      "focusTrait": "heartsteel"
+      "focusTrait": "heartsteel",
+      "englishName": "Big Solo",
+      "iconKind": "trait"
     },
     {
       "id": "birthday-reunion",
-      "name": "Birthday Reunion",
-      "tier": "gold"
+      "name": "Hội Ngộ Sinh Nhật",
+      "tier": "gold",
+      "englishName": "Birthday Reunion",
+      "iconKind": "utility"
     },
     {
       "id": "blind-box-ii",
-      "name": "Blind Box II",
-      "tier": "gold"
+      "name": "Hộp Mù II",
+      "tier": "gold",
+      "englishName": "Blind Box II",
+      "iconKind": "random"
     },
     {
       "id": "bodyguard-training",
-      "name": "Bodyguard Training",
-      "tier": "gold"
+      "name": "Huấn Luyện Vệ Sĩ",
+      "tier": "gold",
+      "englishName": "Bodyguard Training",
+      "iconKind": "combat"
     },
     {
       "id": "bonus-gifts",
-      "name": "Bonus Gifts",
-      "tier": "gold"
+      "name": "Quà Tặng Thêm",
+      "tier": "gold",
+      "englishName": "Bonus Gifts",
+      "iconKind": "gold"
     },
     {
       "id": "bonus-gifts-plus",
-      "name": "Bonus Gifts+",
-      "tier": "gold"
+      "name": "Quà Tặng Thêm+",
+      "tier": "gold",
+      "englishName": "Bonus Gifts+",
+      "iconKind": "gold"
     },
     {
       "id": "booster-pack",
-      "name": "Booster Pack",
-      "tier": "gold"
+      "name": "Gói Tiếp Viện",
+      "tier": "gold",
+      "englishName": "Booster Pack",
+      "iconKind": "gold"
     },
     {
       "id": "booster-pack-plus",
-      "name": "Booster Pack+",
-      "tier": "gold"
+      "name": "Gói Tiếp Viện+",
+      "tier": "gold",
+      "englishName": "Booster Pack+",
+      "iconKind": "gold"
     },
     {
       "id": "booster-pack-plus-plus",
-      "name": "Booster Pack++",
-      "tier": "gold"
+      "name": "Gói Tiếp Viện++",
+      "tier": "gold",
+      "englishName": "Booster Pack++",
+      "iconKind": "gold"
     },
     {
       "id": "bronze-for-life",
-      "name": "Bronze For Life",
-      "tier": "gold"
+      "name": "Đồng Mãi Mãi",
+      "tier": "gold",
+      "englishName": "Bronze For Life",
+      "iconKind": "combat"
     },
     {
       "id": "bundle-o-shrooms-ii",
-      "name": "Bundle o' Shrooms II",
-      "tier": "gold"
+      "name": "Bó Nấm II",
+      "tier": "gold",
+      "englishName": "Bundle o' Shrooms II",
+      "iconKind": "gold"
     },
     {
       "id": "calculated-loss",
-      "name": "Calculated Loss",
-      "tier": "gold"
+      "name": "Thua Có Tính Toán",
+      "tier": "gold",
+      "englishName": "Calculated Loss",
+      "iconKind": "gold"
     },
     {
       "id": "capital-gains-ii",
-      "name": "Capital Gains II",
-      "tier": "gold"
+      "name": "Lãi Đầu Tư II",
+      "tier": "gold",
+      "englishName": "Capital Gains II",
+      "iconKind": "gold"
     },
     {
       "id": "caretaker-s-favor",
-      "name": "Caretaker's Favor",
-      "tier": "gold"
+      "name": "Ân Huệ Hộ Thần",
+      "tier": "gold",
+      "englishName": "Caretaker's Favor",
+      "iconKind": "item"
     },
     {
       "id": "celestial-blessing-ii",
-      "name": "Celestial Blessing II",
-      "tier": "gold"
+      "name": "Phước Lành Vũ Trụ II",
+      "tier": "gold",
+      "englishName": "Celestial Blessing II",
+      "iconKind": "combat"
     },
     {
       "id": "chalice-of-power",
-      "name": "Chalice of Power",
-      "tier": "gold"
+      "name": "Chén Sức Mạnh",
+      "tier": "gold",
+      "englishName": "Chalice of Power",
+      "iconKind": "item"
     },
     {
       "id": "challenger-s-grace",
-      "name": "Challenger's Grace",
-      "tier": "gold"
+      "name": "Ân Sủng Thách Đấu",
+      "tier": "gold",
+      "englishName": "Challenger's Grace",
+      "iconKind": "combat"
     },
     {
       "id": "champion-airdrop",
-      "name": "Champion Airdrop",
-      "tier": "gold"
+      "name": "Thả Tiếp Tế Tướng",
+      "tier": "gold",
+      "englishName": "Champion Airdrop",
+      "iconKind": "utility"
     },
     {
       "id": "cheat-code-ii",
-      "name": "Cheat Code II",
-      "tier": "gold"
+      "name": "Mã Gian Lận II",
+      "tier": "gold",
+      "englishName": "Cheat Code II",
+      "iconKind": "utility"
     },
     {
       "id": "clear-mind",
-      "name": "Clear Mind",
-      "tier": "gold"
+      "name": "Tâm Trí Minh Mẫn",
+      "tier": "gold",
+      "englishName": "Clear Mind",
+      "iconKind": "gold"
     },
     {
       "id": "clockwork-accelerator",
-      "name": "Clockwork Accelerator",
-      "tier": "gold"
+      "name": "Bộ Tăng Tốc Đồng Hồ",
+      "tier": "gold",
+      "englishName": "Clockwork Accelerator",
+      "iconKind": "combat"
     },
     {
       "id": "cluttered-mind",
-      "name": "Cluttered Mind",
-      "tier": "gold"
+      "name": "Tâm Trí Rối Bời",
+      "tier": "gold",
+      "englishName": "Cluttered Mind",
+      "iconKind": "gold"
     },
     {
       "id": "cognitive-overload",
-      "name": "Cognitive Overload",
-      "tier": "gold"
+      "name": "Quá Tải Tư Duy",
+      "tier": "gold",
+      "englishName": "Cognitive Overload",
+      "iconKind": "gold"
     },
     {
       "id": "construct-a-companion",
-      "name": "Construct a Companion",
-      "tier": "gold"
+      "name": "Chế Tạo Bạn Đồng Hành",
+      "tier": "gold",
+      "englishName": "Construct a Companion",
+      "iconKind": "utility"
     },
     {
       "id": "cooking-pot",
-      "name": "Cooking Pot",
-      "tier": "gold"
+      "name": "Nồi Nấu Ăn",
+      "tier": "gold",
+      "englishName": "Cooking Pot",
+      "iconKind": "item"
     },
     {
       "id": "cry-me-a-river",
-      "name": "Cry Me A River",
-      "tier": "gold"
+      "name": "Nước Mắt Thành Sông",
+      "tier": "gold",
+      "englishName": "Cry Me A River",
+      "iconKind": "item"
     },
     {
       "id": "cybernetic-implants",
-      "name": "Cybernetic Implants",
-      "tier": "gold"
+      "name": "Cấy Ghép Siêu Công Nghệ",
+      "tier": "gold",
+      "englishName": "Cybernetic Implants",
+      "iconKind": "combat"
     },
     {
       "id": "cybernetic-uplink",
-      "name": "Cybernetic Uplink",
-      "tier": "gold"
+      "name": "Kết Nối Siêu Công Nghệ",
+      "tier": "gold",
+      "englishName": "Cybernetic Uplink",
+      "iconKind": "combat"
     },
     {
       "id": "dance-party",
-      "name": "Dance Party",
+      "name": "Tiệc Khiêu Vũ",
       "tier": "gold",
-      "focusTrait": "choreographer"
+      "focusTrait": "choreographer",
+      "englishName": "Dance Party",
+      "iconKind": "trait"
     },
     {
       "id": "death-by-a-thousand-cuts",
-      "name": "Death by a Thousand Cuts",
+      "name": "Ngàn Nhát Cắt",
       "tier": "gold",
-      "focusTrait": "swiftstriker"
+      "focusTrait": "swiftstriker",
+      "englishName": "Death by a Thousand Cuts",
+      "iconKind": "trait"
     },
     {
       "id": "deathbringer",
-      "name": "Deathbringer",
+      "name": "Kẻ Mang Cái Chết",
       "tier": "gold",
-      "focusTrait": "rock"
+      "focusTrait": "rock",
+      "englishName": "Deathbringer",
+      "iconKind": "trait"
     },
     {
       "id": "dig-on-this",
-      "name": "Dig on This",
+      "name": "Thưởng Thức Đi Nào",
       "tier": "gold",
-      "focusTrait": "jazz"
+      "focusTrait": "jazz",
+      "englishName": "Dig on This",
+      "iconKind": "trait"
     },
     {
       "id": "double-trouble",
-      "name": "Double Trouble",
-      "tier": "gold"
+      "name": "Rắc Rối Gấp Đôi",
+      "tier": "gold",
+      "englishName": "Double Trouble",
+      "iconKind": "reroll"
     },
     {
       "id": "duo-queue",
-      "name": "Duo Queue",
-      "tier": "gold"
+      "name": "Hàng Chờ Đôi",
+      "tier": "gold",
+      "englishName": "Duo Queue",
+      "iconKind": "utility"
     },
     {
       "id": "early-learnings",
-      "name": "Early Learnings",
+      "name": "Bài Học Đầu Đời",
       "tier": "gold",
-      "focusCost": 1
+      "focusCost": 1,
+      "englishName": "Early Learnings",
+      "iconKind": "reroll"
     },
     {
       "id": "electrocharge-ii",
-      "name": "Electrocharge II",
-      "tier": "gold"
+      "name": "Tích Điện II",
+      "tier": "gold",
+      "englishName": "Electrocharge II",
+      "iconKind": "combat"
     },
     {
       "id": "epic-rolldown",
-      "name": "Epic Rolldown",
-      "tier": "gold"
+      "name": "Xả Vàng Tìm Tướng",
+      "tier": "gold",
+      "englishName": "Epic Rolldown",
+      "iconKind": "gold"
     },
     {
       "id": "epoch",
-      "name": "Epoch",
-      "tier": "gold"
+      "name": "Kỷ Nguyên",
+      "tier": "gold",
+      "englishName": "Epoch",
+      "iconKind": "gold"
     },
     {
       "id": "epoch-plus",
-      "name": "Epoch+",
-      "tier": "gold"
+      "name": "Kỷ Nguyên+",
+      "tier": "gold",
+      "englishName": "Epoch+",
+      "iconKind": "gold"
     },
     {
       "id": "espresso",
-      "name": "Espresso",
-      "tier": "gold"
+      "name": "Cà Phê Đậm Đặc",
+      "tier": "gold",
+      "englishName": "Espresso",
+      "iconKind": "item"
     },
     {
       "id": "exclusive-customization",
-      "name": "Exclusive Customization",
-      "tier": "gold"
+      "name": "Tùy Chỉnh Độc Quyền",
+      "tier": "gold",
+      "englishName": "Exclusive Customization",
+      "iconKind": "item"
     },
     {
       "id": "explosive-growth",
-      "name": "Explosive Growth",
-      "tier": "gold"
+      "name": "Tăng Trưởng Bùng Nổ",
+      "tier": "gold",
+      "englishName": "Explosive Growth",
+      "iconKind": "gold"
     },
     {
       "id": "explosive-growth-plus",
-      "name": "Explosive Growth+",
-      "tier": "gold"
+      "name": "Tăng Trưởng Bùng Nổ+",
+      "tier": "gold",
+      "englishName": "Explosive Growth+",
+      "iconKind": "gold"
     },
     {
       "id": "fourcing",
-      "name": "FOURcing",
-      "tier": "gold"
+      "name": "Ép Bài 4 Vàng",
+      "tier": "gold",
+      "englishName": "FOURcing",
+      "iconKind": "combat"
     },
     {
       "id": "fighter-flight-ii",
-      "name": "Fighter Flight II",
-      "tier": "gold"
+      "name": "Đấu Sĩ Xung Phong II",
+      "tier": "gold",
+      "englishName": "Fighter Flight II",
+      "iconKind": "combat"
     },
     {
       "id": "forever-burning-brighter",
-      "name": "Forever Burning Brighter",
+      "name": "Bùng Cháy Mãi Mãi",
       "tier": "gold",
-      "focusTrait": "ionic-spark"
+      "focusTrait": "ionic-spark",
+      "englishName": "Forever Burning Brighter",
+      "iconKind": "trait"
     },
     {
       "id": "frontline-foundation",
-      "name": "Frontline Foundation",
-      "tier": "gold"
+      "name": "Nền Móng Tuyến Trước",
+      "tier": "gold",
+      "englishName": "Frontline Foundation",
+      "iconKind": "utility"
     },
     {
       "id": "gain-21-gold",
-      "name": "Gain 21 Gold",
-      "tier": "gold"
+      "name": "Nhận 21 Vàng",
+      "tier": "gold",
+      "englishName": "Gain 21 Gold",
+      "iconKind": "gold"
     },
     {
       "id": "gain-28-gold",
-      "name": "Gain 28 Gold",
-      "tier": "gold"
+      "name": "Nhận 28 Vàng",
+      "tier": "gold",
+      "englishName": "Gain 28 Gold",
+      "iconKind": "gold"
     },
     {
       "id": "gathering-storm",
-      "name": "Gathering Storm",
+      "name": "Bão Tích Tụ",
       "tier": "gold",
-      "focusTrait": "pentakill"
+      "focusTrait": "pentakill",
+      "englishName": "Gathering Storm",
+      "iconKind": "trait"
     },
     {
       "id": "gilded-steel",
-      "name": "Gilded Steel",
-      "tier": "gold"
+      "name": "Thép Mạ Vàng",
+      "tier": "gold",
+      "englishName": "Gilded Steel",
+      "iconKind": "combat"
     },
     {
       "id": "glass-cannon-ii",
-      "name": "Glass Cannon II",
-      "tier": "gold"
+      "name": "Pháo Thủy Tinh II",
+      "tier": "gold",
+      "englishName": "Glass Cannon II",
+      "iconKind": "combat"
     },
     {
       "id": "gold-destiny",
-      "name": "Gold Destiny",
-      "tier": "gold"
+      "name": "Định Mệnh Vàng",
+      "tier": "gold",
+      "englishName": "Gold Destiny",
+      "iconKind": "random"
     },
     {
       "id": "gold-destiny-plus",
-      "name": "Gold Destiny+",
-      "tier": "gold"
+      "name": "Định Mệnh Vàng+",
+      "tier": "gold",
+      "englishName": "Gold Destiny+",
+      "iconKind": "random"
     },
     {
       "id": "good-fourtune",
-      "name": "Good FOURtune",
-      "tier": "gold"
+      "name": "Vận May 4 Vàng",
+      "tier": "gold",
+      "englishName": "Good FOURtune",
+      "iconKind": "gold"
     },
     {
       "id": "group-hug-ii",
-      "name": "Group Hug II",
-      "tier": "gold"
+      "name": "Cái Ôm Tập Thể II",
+      "tier": "gold",
+      "englishName": "Group Hug II",
+      "iconKind": "combat"
     },
     {
       "id": "hard-bargain",
-      "name": "Hard Bargain",
-      "tier": "gold"
+      "name": "Thương Lượng Cứng Rắn",
+      "tier": "gold",
+      "englishName": "Hard Bargain",
+      "iconKind": "gold"
     },
     {
       "id": "healing-orbs-ii",
-      "name": "Healing Orbs II",
-      "tier": "gold"
+      "name": "Quả Cầu Hồi Phục II",
+      "tier": "gold",
+      "englishName": "Healing Orbs II",
+      "iconKind": "combat"
     },
     {
       "id": "heart-of-steel",
-      "name": "Heart of Steel",
-      "tier": "gold"
+      "name": "Trái Tim Thép",
+      "tier": "gold",
+      "englishName": "Heart of Steel",
+      "iconKind": "item"
     },
     {
       "id": "heroic-grab-bag",
-      "name": "Heroic Grab Bag",
-      "tier": "gold"
+      "name": "Túi Quà Anh Hùng",
+      "tier": "gold",
+      "englishName": "Heroic Grab Bag",
+      "iconKind": "reroll"
     },
     {
       "id": "heroic-grab-bag-plus",
-      "name": "Heroic Grab Bag+",
-      "tier": "gold"
+      "name": "Túi Quà Anh Hùng+",
+      "tier": "gold",
+      "englishName": "Heroic Grab Bag+",
+      "iconKind": "utility"
     },
     {
       "id": "heroic-grab-bag-plus-plus",
-      "name": "Heroic Grab Bag++",
-      "tier": "gold"
+      "name": "Túi Quà Anh Hùng++",
+      "tier": "gold",
+      "englishName": "Heroic Grab Bag++",
+      "iconKind": "reroll"
     },
     {
       "id": "high-rolling",
-      "name": "High Rolling",
+      "name": "Đổ Xúc Xắc Lớn",
       "tier": "gold",
-      "focusTrait": "renegade"
+      "focusTrait": "renegade",
+      "englishName": "High Rolling",
+      "iconKind": "trait"
     },
     {
       "id": "hustler",
-      "name": "Hustler",
-      "tier": "gold"
+      "name": "Kiếm Tiền Nhanh",
+      "tier": "gold",
+      "englishName": "Hustler",
+      "iconKind": "gold"
     },
     {
       "id": "immortalized-in-theater",
-      "name": "Immortalized in Theater",
+      "name": "Bất Tử Trên Sân Khấu",
       "tier": "gold",
-      "focusTrait": "classical"
+      "focusTrait": "classical",
+      "englishName": "Immortalized in Theater",
+      "iconKind": "trait"
     },
     {
       "id": "infinity-protection",
-      "name": "Infinity Protection",
-      "tier": "gold"
+      "name": "Che Chở Vô Cực",
+      "tier": "gold",
+      "englishName": "Infinity Protection",
+      "iconKind": "item"
     },
     {
       "id": "investment-strategy",
-      "name": "Investment Strategy",
-      "tier": "gold"
+      "name": "Chiến Lược Đầu Tư",
+      "tier": "gold",
+      "englishName": "Investment Strategy",
+      "iconKind": "reroll"
     },
     {
       "id": "it-s-me-baby",
-      "name": "It's Me, Baby",
-      "tier": "gold"
+      "name": "Chính Là Tôi Đây",
+      "tier": "gold",
+      "englishName": "It's Me, Baby",
+      "iconKind": "combat"
     },
     {
       "id": "jeweled-lotus",
-      "name": "Jeweled Lotus",
-      "tier": "gold"
+      "name": "Khảm Bảo Thạch",
+      "tier": "gold",
+      "englishName": "Jeweled Lotus",
+      "iconKind": "combat"
     },
     {
       "id": "know-your-enemy",
-      "name": "Know Your Enemy",
-      "tier": "gold"
+      "name": "Hiểu Rõ Kẻ Địch",
+      "tier": "gold",
+      "englishName": "Know Your Enemy",
+      "iconKind": "combat"
     },
     {
       "id": "knowledge-download-ii",
-      "name": "Knowledge Download II",
-      "tier": "gold"
+      "name": "Tải Xuống Tri Thức II",
+      "tier": "gold",
+      "englishName": "Knowledge Download II",
+      "iconKind": "gold"
     },
     {
       "id": "late-game-scaling",
-      "name": "Late Game Scaling",
+      "name": "Tăng Tiến Cuối Trận",
       "tier": "gold",
-      "focusCost": 5
+      "focusCost": 5,
+      "englishName": "Late Game Scaling",
+      "iconKind": "gold"
     },
     {
       "id": "legion-of-threes",
-      "name": "Legion Of Threes",
+      "name": "Quân Đoàn 3 Vàng",
       "tier": "gold",
-      "focusCost": 3
+      "focusCost": 3,
+      "englishName": "Legion Of Threes",
+      "iconKind": "item"
     },
     {
       "id": "lifeguard-on-duty",
-      "name": "Lifeguard on Duty",
+      "name": "Nhân Viên Cứu Hộ",
       "tier": "gold",
-      "focusChampion": "renekton"
+      "focusChampion": "renekton",
+      "englishName": "Lifeguard on Duty",
+      "iconKind": "utility"
     },
     {
       "id": "light-up-the-sky",
-      "name": "Light up the Sky",
+      "name": "Thắp Sáng Bầu Trời",
       "tier": "gold",
-      "focusTrait": "ionic-spark"
+      "focusTrait": "ionic-spark",
+      "englishName": "Light up the Sky",
+      "iconKind": "trait"
     },
     {
       "id": "magic-roll",
-      "name": "Magic Roll",
-      "tier": "gold"
+      "name": "Xúc Xắc Ma Thuật",
+      "tier": "gold",
+      "englishName": "Magic Roll",
+      "iconKind": "utility"
     },
     {
       "id": "makeshift-armor-ii",
-      "name": "Makeshift Armor II",
-      "tier": "gold"
+      "name": "Giáp Tự Chế II",
+      "tier": "gold",
+      "englishName": "Makeshift Armor II",
+      "iconKind": "combat"
     },
     {
       "id": "malicious-monetization",
-      "name": "Malicious Monetization",
-      "tier": "gold"
+      "name": "Kiếm Vàng Hiểm Độc",
+      "tier": "gold",
+      "englishName": "Malicious Monetization",
+      "iconKind": "gold"
     },
     {
       "id": "max-build",
-      "name": "Max Build",
-      "tier": "gold"
+      "name": "Đội Hình Tối Đa",
+      "tier": "gold",
+      "englishName": "Max Build",
+      "iconKind": "utility"
     },
     {
       "id": "money-hungry",
-      "name": "Money Hungry",
-      "tier": "gold"
+      "name": "Khát Vàng",
+      "tier": "gold",
+      "englishName": "Money Hungry",
+      "iconKind": "gold"
     },
     {
       "id": "money-hungry-plus",
-      "name": "Money Hungry+",
-      "tier": "gold"
+      "name": "Khát Vàng+",
+      "tier": "gold",
+      "englishName": "Money Hungry+",
+      "iconKind": "gold"
     },
     {
       "id": "no-scout-no-pivot",
-      "name": "NO SCOUT NO PIVOT",
-      "tier": "gold"
+      "name": "Không Soi Bài, Không Xoay Bài",
+      "tier": "gold",
+      "englishName": "NO SCOUT NO PIVOT",
+      "iconKind": "reroll"
     },
     {
       "id": "our-hearts-aligned",
-      "name": "Our Hearts Aligned",
+      "name": "Chung Nhịp Tim",
       "tier": "gold",
-      "focusTrait": "ionic-spark"
+      "focusTrait": "ionic-spark",
+      "englishName": "Our Hearts Aligned",
+      "iconKind": "trait"
     },
     {
       "id": "pandora-s-items-ii",
-      "name": "Pandora's Items II",
-      "tier": "gold"
+      "name": "Trang Bị Pandora II",
+      "tier": "gold",
+      "englishName": "Pandora's Items II",
+      "iconKind": "item"
     },
     {
       "id": "pandora-s-items-ii-plus",
-      "name": "Pandora's Items II+",
-      "tier": "gold"
+      "name": "Trang Bị Pandora II+",
+      "tier": "gold",
+      "englishName": "Pandora's Items II+",
+      "iconKind": "item"
     },
     {
       "id": "pandora-s-items-ii-plus-plus",
-      "name": "Pandora's Items II++",
-      "tier": "gold"
+      "name": "Trang Bị Pandora II++",
+      "tier": "gold",
+      "englishName": "Pandora's Items II++",
+      "iconKind": "item"
     },
     {
       "id": "patient-study",
-      "name": "Patient Study",
-      "tier": "gold"
+      "name": "Kiên Trì Học Tập",
+      "tier": "gold",
+      "englishName": "Patient Study",
+      "iconKind": "gold"
     },
     {
       "id": "pilfer",
-      "name": "Pilfer",
-      "tier": "gold"
+      "name": "Trộm Vặt",
+      "tier": "gold",
+      "englishName": "Pilfer",
+      "iconKind": "gold"
     },
     {
       "id": "pi-ata",
-      "name": "Piñata",
-      "tier": "gold"
+      "name": "Đập Hộp Quà",
+      "tier": "gold",
+      "englishName": "Piñata",
+      "iconKind": "utility"
     },
     {
       "id": "plot-armor",
-      "name": "Plot Armor",
-      "tier": "gold"
+      "name": "Giáp Nhân Vật Chính",
+      "tier": "gold",
+      "englishName": "Plot Armor",
+      "iconKind": "combat"
     },
     {
       "id": "portable-forge",
-      "name": "Portable Forge",
-      "tier": "gold"
+      "name": "Lò Rèn Di Động",
+      "tier": "gold",
+      "englishName": "Portable Forge",
+      "iconKind": "item"
     },
     {
       "id": "promised-protection",
-      "name": "Promised Protection",
-      "tier": "gold"
+      "name": "Lời Hứa Che Chở",
+      "tier": "gold",
+      "englishName": "Promised Protection",
+      "iconKind": "item"
     },
     {
       "id": "randuin-s-omen",
-      "name": "Randuin's Omen",
-      "tier": "gold"
+      "name": "Khiên Băng Randuin",
+      "tier": "gold",
+      "englishName": "Randuin's Omen",
+      "iconKind": "item"
     },
     {
       "id": "rare-collection",
-      "name": "Rare Collection",
-      "tier": "gold"
+      "name": "Bộ Sưu Tập Hiếm",
+      "tier": "gold",
+      "englishName": "Rare Collection",
+      "iconKind": "combat"
     },
     {
       "id": "replication",
-      "name": "Replication",
-      "tier": "gold"
+      "name": "Sao Chép",
+      "tier": "gold",
+      "englishName": "Replication",
+      "iconKind": "item"
     },
     {
       "id": "reunion-show-ii",
-      "name": "Reunion Show II",
-      "tier": "gold"
+      "name": "Buổi Diễn Hội Ngộ II",
+      "tier": "gold",
+      "englishName": "Reunion Show II",
+      "iconKind": "utility"
     },
     {
       "id": "rock-all-nite",
-      "name": "Rock All Nite",
+      "name": "Rock Suốt Đêm",
       "tier": "gold",
-      "focusTrait": "rock"
+      "focusTrait": "rock",
+      "englishName": "Rock All Nite",
+      "iconKind": "trait"
     },
     {
       "id": "running-wild",
-      "name": "Running Wild",
+      "name": "Tung Hoành",
       "tier": "gold",
-      "focusTrait": "k-da"
+      "focusTrait": "k-da",
+      "englishName": "Running Wild",
+      "iconKind": "trait"
     },
     {
       "id": "sacrificial-dummy",
-      "name": "Sacrificial Dummy",
-      "tier": "gold"
+      "name": "Hình Nhân Hiến Tế",
+      "tier": "gold",
+      "englishName": "Sacrificial Dummy",
+      "iconKind": "combat"
     },
     {
       "id": "salvage-bin",
-      "name": "Salvage Bin",
-      "tier": "gold"
+      "name": "Thùng Tái Chế",
+      "tier": "gold",
+      "englishName": "Salvage Bin",
+      "iconKind": "item"
     },
     {
       "id": "salvage-bin-plus",
-      "name": "Salvage Bin+",
-      "tier": "gold"
+      "name": "Thùng Tái Chế+",
+      "tier": "gold",
+      "englishName": "Salvage Bin+",
+      "iconKind": "item"
     },
     {
       "id": "seraphim-s-staff",
-      "name": "Seraphim's Staff",
-      "tier": "gold"
+      "name": "Trượng Thiên Sứ",
+      "tier": "gold",
+      "englishName": "Seraphim's Staff",
+      "iconKind": "item"
     },
     {
       "id": "slammin",
-      "name": "Slammin'",
-      "tier": "gold"
+      "name": "Ghép Đồ Ngay",
+      "tier": "gold",
+      "englishName": "Slammin'",
+      "iconKind": "item"
     },
     {
       "id": "slammin-plus",
-      "name": "Slammin'+",
-      "tier": "gold"
+      "name": "Ghép Đồ Ngay+",
+      "tier": "gold",
+      "englishName": "Slammin'+",
+      "iconKind": "item"
     },
     {
       "id": "small-squad",
-      "name": "Small Squad",
-      "tier": "gold"
+      "name": "Biệt Đội Nhỏ",
+      "tier": "gold",
+      "englishName": "Small Squad",
+      "iconKind": "combat"
     },
     {
       "id": "solo-leveling",
-      "name": "Solo Leveling",
-      "tier": "gold"
+      "name": "Thăng Cấp Đơn Độc",
+      "tier": "gold",
+      "englishName": "Solo Leveling",
+      "iconKind": "combat"
     },
     {
       "id": "solo-plate",
-      "name": "Solo Plate",
-      "tier": "gold"
+      "name": "Giáp Đơn Độc",
+      "tier": "gold",
+      "englishName": "Solo Plate",
+      "iconKind": "item"
     },
     {
       "id": "speedy-double-kill",
-      "name": "Speedy Double Kill",
-      "tier": "gold"
+      "name": "Hạ Gục Kép Chớp Nhoáng",
+      "tier": "gold",
+      "englishName": "Speedy Double Kill",
+      "iconKind": "item"
     },
     {
       "id": "spirit-of-redemption",
-      "name": "Spirit Of Redemption",
-      "tier": "gold"
+      "name": "Linh Hồn Cứu Chuộc",
+      "tier": "gold",
+      "englishName": "Spirit Of Redemption",
+      "iconKind": "item"
     },
     {
       "id": "spreading-roots",
-      "name": "Spreading Roots",
-      "tier": "gold"
+      "name": "Bén Rễ",
+      "tier": "gold",
+      "englishName": "Spreading Roots",
+      "iconKind": "item"
     },
     {
       "id": "spreading-roots-plus",
-      "name": "Spreading Roots+",
-      "tier": "gold"
+      "name": "Bén Rễ+",
+      "tier": "gold",
+      "englishName": "Spreading Roots+",
+      "iconKind": "item"
     },
     {
       "id": "staffsmith-ii",
-      "name": "Staffsmith II",
-      "tier": "gold"
+      "name": "Thợ Rèn Trượng II",
+      "tier": "gold",
+      "englishName": "Staffsmith II",
+      "iconKind": "item"
     },
     {
       "id": "stakeholder-management",
-      "name": "Stakeholder Management",
+      "name": "Quản Lý Đối Tác",
       "tier": "gold",
-      "focusTrait": "manager"
+      "focusTrait": "manager",
+      "englishName": "Stakeholder Management",
+      "iconKind": "trait"
     },
     {
       "id": "stakeholder-management-plus",
-      "name": "Stakeholder Management+",
+      "name": "Quản Lý Đối Tác+",
       "tier": "gold",
-      "focusTrait": "manager"
+      "focusTrait": "manager",
+      "englishName": "Stakeholder Management+",
+      "iconKind": "trait"
     },
     {
       "id": "star-power",
-      "name": "Star Power",
+      "name": "Sức Mạnh Ngôi Sao",
       "tier": "gold",
-      "focusTrait": "k-da"
+      "focusTrait": "k-da",
+      "englishName": "Star Power",
+      "iconKind": "trait"
     },
     {
       "id": "stats-on-stats-ii",
-      "name": "Stats On Stats II",
-      "tier": "gold"
+      "name": "Chồng Chất Chỉ Số II",
+      "tier": "gold",
+      "englishName": "Stats On Stats II",
+      "iconKind": "combat"
     },
     {
       "id": "strange-duet-ii",
-      "name": "Strange Duet II",
-      "tier": "gold"
+      "name": "Song Ca Kỳ Lạ II",
+      "tier": "gold",
+      "englishName": "Strange Duet II",
+      "iconKind": "combat"
     },
     {
       "id": "submit-to-the-pit",
-      "name": "Submit to the Pit",
-      "tier": "gold"
+      "name": "Lao Vào Hố Đấu",
+      "tier": "gold",
+      "englishName": "Submit to the Pit",
+      "iconKind": "combat"
     },
     {
       "id": "swordsmith-ii",
-      "name": "Swordsmith II",
-      "tier": "gold"
+      "name": "Thợ Rèn Kiếm II",
+      "tier": "gold",
+      "englishName": "Swordsmith II",
+      "iconKind": "item"
     },
     {
       "id": "the-drop-ii",
-      "name": "The Drop II",
-      "tier": "gold"
+      "name": "Cao Trào II",
+      "tier": "gold",
+      "englishName": "The Drop II",
+      "iconKind": "combat"
     },
     {
       "id": "the-golden-dragon",
-      "name": "The Golden Dragon",
-      "tier": "gold"
+      "name": "Rồng Vàng",
+      "tier": "gold",
+      "englishName": "The Golden Dragon",
+      "iconKind": "item"
     },
     {
       "id": "tibbers-i-can-t-see-the-stage",
-      "name": "Tibbers! I Can't See the Stage",
-      "tier": "gold"
+      "name": "Tibbers! Tớ Không Thấy Sân Khấu",
+      "tier": "gold",
+      "englishName": "Tibbers! I Can't See the Stage",
+      "iconKind": "utility",
+      "portraitChampion": "annie"
     },
     {
       "id": "time-skip",
-      "name": "Time Skip",
-      "tier": "gold"
+      "name": "Nhảy Qua Thời Gian",
+      "tier": "gold",
+      "englishName": "Time Skip",
+      "iconKind": "gold"
     },
     {
       "id": "trade-sector",
-      "name": "Trade Sector",
-      "tier": "gold"
+      "name": "Khu Giao Dịch",
+      "tier": "gold",
+      "englishName": "Trade Sector",
+      "iconKind": "gold"
     },
     {
       "id": "trade-sector-plus",
-      "name": "Trade Sector+",
-      "tier": "gold"
+      "name": "Khu Giao Dịch+",
+      "tier": "gold",
+      "englishName": "Trade Sector+",
+      "iconKind": "gold"
     },
     {
       "id": "u-r-f",
       "name": "U.R.F",
-      "tier": "gold"
+      "tier": "gold",
+      "englishName": "U.R.F",
+      "iconKind": "item"
     },
     {
       "id": "verticality-ii",
-      "name": "Verticality II",
-      "tier": "gold"
+      "name": "Dồn Tộc Hệ II",
+      "tier": "gold",
+      "englishName": "Verticality II",
+      "iconKind": "combat"
     },
     {
       "id": "warpath",
-      "name": "Warpath",
-      "tier": "gold"
+      "name": "Con Đường Chiến Đấu",
+      "tier": "gold",
+      "englishName": "Warpath",
+      "iconKind": "utility"
     },
     {
       "id": "weight-the-worth",
-      "name": "Weight The Worth",
-      "tier": "gold"
+      "name": "Cân Đo Giá Trị",
+      "tier": "gold",
+      "englishName": "Weight The Worth",
+      "iconKind": "reroll"
     },
     {
       "id": "worth-the-wait",
-      "name": "Worth the Wait",
-      "tier": "gold"
+      "name": "Đáng Công Chờ Đợi",
+      "tier": "gold",
+      "englishName": "Worth the Wait",
+      "iconKind": "utility"
     },
     {
       "id": "woven-magic",
-      "name": "Woven Magic",
-      "tier": "gold"
+      "name": "Dệt Phép",
+      "tier": "gold",
+      "englishName": "Woven Magic",
+      "iconKind": "item"
     },
     {
       "id": "zeke-s-herald",
-      "name": "Zeke's Herald",
-      "tier": "gold"
+      "name": "Cờ Lệnh Zeke",
+      "tier": "gold",
+      "englishName": "Zeke's Herald",
+      "iconKind": "item"
     },
     {
       "id": "zz-rot-portal",
-      "name": "Zz'Rot Portal",
-      "tier": "gold"
+      "name": "Thông Đạo Zz'Rot",
+      "tier": "gold",
+      "englishName": "Zz'Rot Portal",
+      "iconKind": "item"
     },
     {
       "id": "reroll-exe",
-      "name": "reroll.exe",
+      "name": "làm_mới.exe",
       "tier": "gold",
-      "focusTrait": "hyperpop"
+      "focusTrait": "hyperpop",
+      "englishName": "reroll.exe",
+      "iconKind": "trait"
     },
     {
       "id": "3-4-time",
-      "name": "3/4 Time",
-      "tier": "silver"
+      "name": "Nhịp 3/4",
+      "tier": "silver",
+      "englishName": "3/4 Time",
+      "iconKind": "utility"
     },
     {
       "id": "4-4-time",
-      "name": "4/4 Time",
-      "tier": "silver"
+      "name": "Nhịp 4/4",
+      "tier": "silver",
+      "englishName": "4/4 Time",
+      "iconKind": "utility"
     },
     {
       "id": "augmented-power",
-      "name": "Augmented Power",
-      "tier": "silver"
+      "name": "Sức Mạnh Nâng Cấp",
+      "tier": "silver",
+      "englishName": "Augmented Power",
+      "iconKind": "utility"
     },
     {
       "id": "axe-crescendo",
-      "name": "Axe Crescendo",
+      "name": "Cao Trào Rìu",
       "tier": "silver",
-      "focusChampion": "olaf"
+      "focusChampion": "olaf",
+      "englishName": "Axe Crescendo",
+      "iconKind": "utility"
     },
     {
       "id": "backup-bows",
-      "name": "Backup Bows",
-      "tier": "silver"
+      "name": "Cung Dự Phòng",
+      "tier": "silver",
+      "englishName": "Backup Bows",
+      "iconKind": "item"
     },
     {
       "id": "band-of-thieves",
-      "name": "Band of Thieves",
-      "tier": "silver"
+      "name": "Băng Trộm",
+      "tier": "silver",
+      "englishName": "Band of Thieves",
+      "iconKind": "item"
     },
     {
       "id": "beltsmith",
-      "name": "Beltsmith",
-      "tier": "silver"
+      "name": "Thợ Rèn Đai Lưng",
+      "tier": "silver",
+      "englishName": "Beltsmith",
+      "iconKind": "item"
     },
     {
       "id": "bite-marks",
-      "name": "Bite Marks",
+      "name": "Dấu Răng",
       "tier": "silver",
-      "focusChampion": "elise"
+      "focusChampion": "elise",
+      "englishName": "Bite Marks",
+      "iconKind": "utility"
     },
     {
       "id": "blind-box",
-      "name": "Blind Box",
-      "tier": "silver"
+      "name": "Hộp Mù",
+      "tier": "silver",
+      "englishName": "Blind Box",
+      "iconKind": "random"
     },
     {
       "id": "boxing-lessons",
-      "name": "Boxing Lessons",
-      "tier": "silver"
+      "name": "Bài Học Quyền Anh",
+      "tier": "silver",
+      "englishName": "Boxing Lessons",
+      "iconKind": "combat"
     },
     {
       "id": "branching-out",
-      "name": "Branching Out",
-      "tier": "silver"
+      "name": "Đâm Chồi",
+      "tier": "silver",
+      "englishName": "Branching Out",
+      "iconKind": "trait"
     },
     {
       "id": "branching-out-plus",
-      "name": "Branching Out+",
-      "tier": "silver"
+      "name": "Đâm Chồi+",
+      "tier": "silver",
+      "englishName": "Branching Out+",
+      "iconKind": "trait"
     },
     {
       "id": "bundle-o-shrooms",
-      "name": "Bundle o' Shrooms",
-      "tier": "silver"
+      "name": "Bó Nấm",
+      "tier": "silver",
+      "englishName": "Bundle o' Shrooms",
+      "iconKind": "gold"
     },
     {
       "id": "called-shot",
-      "name": "Called Shot",
-      "tier": "silver"
+      "name": "Cú Bắn Định Trước",
+      "tier": "silver",
+      "englishName": "Called Shot",
+      "iconKind": "gold"
     },
     {
       "id": "capital-gains",
-      "name": "Capital Gains",
-      "tier": "silver"
+      "name": "Lãi Đầu Tư",
+      "tier": "silver",
+      "englishName": "Capital Gains",
+      "iconKind": "gold"
     },
     {
       "id": "caretaker-s-ally",
-      "name": "Caretaker's Ally",
-      "tier": "silver"
+      "name": "Đồng Minh Hộ Thần",
+      "tier": "silver",
+      "englishName": "Caretaker's Ally",
+      "iconKind": "utility"
     },
     {
       "id": "carve-a-path",
-      "name": "Carve a Path",
-      "tier": "silver"
+      "name": "Mở Lối",
+      "tier": "silver",
+      "englishName": "Carve a Path",
+      "iconKind": "item"
     },
     {
       "id": "caster-apprentice",
-      "name": "Caster Apprentice",
-      "tier": "silver"
+      "name": "Học Việc Pháp Thuật",
+      "tier": "silver",
+      "englishName": "Caster Apprentice",
+      "iconKind": "item"
     },
     {
       "id": "celestial-blessing",
-      "name": "Celestial Blessing",
-      "tier": "silver"
+      "name": "Phước Lành Vũ Trụ",
+      "tier": "silver",
+      "englishName": "Celestial Blessing",
+      "iconKind": "combat"
     },
     {
       "id": "champ-delivery",
-      "name": "Champ Delivery",
-      "tier": "silver"
+      "name": "Giao Tướng Tận Nơi",
+      "tier": "silver",
+      "englishName": "Champ Delivery",
+      "iconKind": "gold"
     },
     {
       "id": "champ-delivery-plus",
-      "name": "Champ Delivery+",
-      "tier": "silver"
+      "name": "Giao Tướng Tận Nơi+",
+      "tier": "silver",
+      "englishName": "Champ Delivery+",
+      "iconKind": "gold"
     },
     {
       "id": "champ-delivery-plus-plus",
-      "name": "Champ Delivery++",
-      "tier": "silver"
+      "name": "Giao Tướng Tận Nơi++",
+      "tier": "silver",
+      "englishName": "Champ Delivery++",
+      "iconKind": "gold"
     },
     {
       "id": "cheat-code",
-      "name": "Cheat Code",
-      "tier": "silver"
+      "name": "Mã Gian Lận",
+      "tier": "silver",
+      "englishName": "Cheat Code",
+      "iconKind": "utility"
     },
     {
       "id": "cognitive-tax",
-      "name": "Cognitive Tax",
-      "tier": "silver"
+      "name": "Thuế Tư Duy",
+      "tier": "silver",
+      "englishName": "Cognitive Tax",
+      "iconKind": "gold"
     },
     {
       "id": "cognitive-tax-plus",
-      "name": "Cognitive Tax+",
-      "tier": "silver"
+      "name": "Thuế Tư Duy+",
+      "tier": "silver",
+      "englishName": "Cognitive Tax+",
+      "iconKind": "gold"
     },
     {
       "id": "component-buffet",
-      "name": "Component Buffet",
-      "tier": "silver"
+      "name": "Tiệc Trang Bị Thành Phần",
+      "tier": "silver",
+      "englishName": "Component Buffet",
+      "iconKind": "item"
     },
     {
       "id": "corrosion",
-      "name": "Corrosion",
-      "tier": "silver"
+      "name": "Ăn Mòn",
+      "tier": "silver",
+      "englishName": "Corrosion",
+      "iconKind": "combat"
     },
     {
       "id": "crafted-crafting",
-      "name": "Crafted Crafting",
-      "tier": "silver"
+      "name": "Chế Tạo Tinh Xảo",
+      "tier": "silver",
+      "englishName": "Crafted Crafting",
+      "iconKind": "gold"
     },
     {
       "id": "crit-rune",
-      "name": "Crit Rune",
-      "tier": "silver"
+      "name": "Ấn Chí Mạng",
+      "tier": "silver",
+      "englishName": "Crit Rune",
+      "iconKind": "gold"
     },
     {
       "id": "crit-rune-plus",
-      "name": "Crit Rune+",
-      "tier": "silver"
+      "name": "Ấn Chí Mạng+",
+      "tier": "silver",
+      "englishName": "Crit Rune+",
+      "iconKind": "gold"
     },
     {
       "id": "dancin-n-prancin",
-      "name": "Dancin' n' Prancin'",
+      "name": "Nhảy Múa Tung Tăng",
       "tier": "silver",
-      "focusChampion": "lillia"
+      "focusChampion": "lillia",
+      "englishName": "Dancin' n' Prancin'",
+      "iconKind": "utility"
     },
     {
       "id": "dummify",
-      "name": "Dummify",
-      "tier": "silver"
+      "name": "Hóa Hình Nhân",
+      "tier": "silver",
+      "englishName": "Dummify",
+      "iconKind": "combat"
     },
     {
       "id": "electrocharge",
-      "name": "Electrocharge",
-      "tier": "silver"
+      "name": "Tích Điện",
+      "tier": "silver",
+      "englishName": "Electrocharge",
+      "iconKind": "combat"
     },
     {
       "id": "expedition",
-      "name": "Expedition",
-      "tier": "silver"
+      "name": "Viễn Chinh",
+      "tier": "silver",
+      "englishName": "Expedition",
+      "iconKind": "utility"
     },
     {
       "id": "extra-buckles",
-      "name": "Extra Buckles",
-      "tier": "silver"
+      "name": "Khóa Đai Dự Phòng",
+      "tier": "silver",
+      "englishName": "Extra Buckles",
+      "iconKind": "item"
     },
     {
       "id": "feeling-lucky",
-      "name": "Feeling Lucky",
-      "tier": "silver"
+      "name": "Cảm Thấy May Mắn",
+      "tier": "silver",
+      "englishName": "Feeling Lucky",
+      "iconKind": "gold"
     },
     {
       "id": "feeling-lucky-plus",
-      "name": "Feeling Lucky+",
-      "tier": "silver"
+      "name": "Cảm Thấy May Mắn+",
+      "tier": "silver",
+      "englishName": "Feeling Lucky+",
+      "iconKind": "gold"
     },
     {
       "id": "fighter-apprentice",
-      "name": "Fighter Apprentice",
-      "tier": "silver"
+      "name": "Đấu Sĩ Học Việc",
+      "tier": "silver",
+      "englishName": "Fighter Apprentice",
+      "iconKind": "item"
     },
     {
       "id": "fighter-flight",
-      "name": "Fighter Flight",
-      "tier": "silver"
+      "name": "Đấu Sĩ Xung Phong",
+      "tier": "silver",
+      "englishName": "Fighter Flight",
+      "iconKind": "combat"
     },
     {
       "id": "find-your-center",
-      "name": "Find Your Center",
-      "tier": "silver"
+      "name": "Tìm Điểm Cân Bằng",
+      "tier": "silver",
+      "englishName": "Find Your Center",
+      "iconKind": "combat"
     },
     {
       "id": "flowing-tears",
-      "name": "Flowing Tears",
-      "tier": "silver"
+      "name": "Dòng Nước Mắt",
+      "tier": "silver",
+      "englishName": "Flowing Tears",
+      "iconKind": "item"
     },
     {
       "id": "focused-fire",
-      "name": "Focused Fire",
-      "tier": "silver"
+      "name": "Tập Trung Hỏa Lực",
+      "tier": "silver",
+      "englishName": "Focused Fire",
+      "iconKind": "combat"
     },
     {
       "id": "forge-a-friend",
-      "name": "Forge A Friend",
-      "tier": "silver"
+      "name": "Rèn Một Người Bạn",
+      "tier": "silver",
+      "englishName": "Forge A Friend",
+      "iconKind": "utility"
     },
     {
       "id": "future-focused",
-      "name": "Future Focused",
-      "tier": "silver"
+      "name": "Hướng Về Tương Lai",
+      "tier": "silver",
+      "englishName": "Future Focused",
+      "iconKind": "gold"
     },
     {
       "id": "glass-cannon",
-      "name": "Glass Cannon",
-      "tier": "silver"
+      "name": "Pháo Thủy Tinh",
+      "tier": "silver",
+      "englishName": "Glass Cannon",
+      "iconKind": "combat"
     },
     {
       "id": "good-for-something",
-      "name": "Good For Something",
-      "tier": "silver"
+      "name": "Có Ích Đấy Chứ",
+      "tier": "silver",
+      "englishName": "Good For Something",
+      "iconKind": "utility"
     },
     {
       "id": "group-hug",
-      "name": "Group Hug",
-      "tier": "silver"
+      "name": "Cái Ôm Tập Thể",
+      "tier": "silver",
+      "englishName": "Group Hug",
+      "iconKind": "combat"
     },
     {
       "id": "he-s-electric",
-      "name": "He's Electric",
+      "name": "Cậu Ấy Tích Điện",
       "tier": "silver",
-      "focusChampion": "kennen"
+      "focusChampion": "kennen",
+      "englishName": "He's Electric",
+      "iconKind": "utility"
     },
     {
       "id": "healing-orbs",
-      "name": "Healing Orbs",
-      "tier": "silver"
+      "name": "Quả Cầu Hồi Phục",
+      "tier": "silver",
+      "englishName": "Healing Orbs",
+      "iconKind": "combat"
     },
     {
       "id": "iron-assets",
-      "name": "Iron Assets",
-      "tier": "silver"
+      "name": "Tài Sản Bằng Sắt",
+      "tier": "silver",
+      "englishName": "Iron Assets",
+      "iconKind": "item"
     },
     {
       "id": "item-grab-bag",
-      "name": "Item Grab Bag",
-      "tier": "silver"
+      "name": "Túi Quà Trang Bị",
+      "tier": "silver",
+      "englishName": "Item Grab Bag",
+      "iconKind": "item"
     },
     {
       "id": "keeping-tempo",
-      "name": "Keeping Tempo",
-      "tier": "silver"
+      "name": "Giữ Nhịp",
+      "tier": "silver",
+      "englishName": "Keeping Tempo",
+      "iconKind": "gold"
     },
     {
       "id": "kick-start",
-      "name": "Kick Start",
-      "tier": "silver"
+      "name": "Khởi Động",
+      "tier": "silver",
+      "englishName": "Kick Start",
+      "iconKind": "gold"
     },
     {
       "id": "kingslayer",
-      "name": "Kingslayer",
-      "tier": "silver"
+      "name": "Sát Vương",
+      "tier": "silver",
+      "englishName": "Kingslayer",
+      "iconKind": "gold"
     },
     {
       "id": "knowledge-download",
-      "name": "Knowledge Download",
-      "tier": "silver"
+      "name": "Tải Xuống Tri Thức",
+      "tier": "silver",
+      "englishName": "Knowledge Download",
+      "iconKind": "gold"
     },
     {
       "id": "late-game-specialist",
-      "name": "Late Game Specialist",
-      "tier": "silver"
+      "name": "Chuyên Gia Cuối Trận",
+      "tier": "silver",
+      "englishName": "Late Game Specialist",
+      "iconKind": "gold"
     },
     {
       "id": "latent-forge",
-      "name": "Latent Forge",
-      "tier": "silver"
+      "name": "Lò Rèn Tiềm Ẩn",
+      "tier": "silver",
+      "englishName": "Latent Forge",
+      "iconKind": "utility"
     },
     {
       "id": "loaded-dice",
-      "name": "Loaded Dice",
-      "tier": "silver"
+      "name": "Xúc Xắc Gian Lận",
+      "tier": "silver",
+      "englishName": "Loaded Dice",
+      "iconKind": "gold"
     },
     {
       "id": "makeshift-armor",
-      "name": "Makeshift Armor",
-      "tier": "silver"
+      "name": "Giáp Tự Chế",
+      "tier": "silver",
+      "englishName": "Makeshift Armor",
+      "iconKind": "combat"
     },
     {
       "id": "marksman-apprentice",
-      "name": "Marksman Apprentice",
-      "tier": "silver"
+      "name": "Xạ Thủ Học Việc",
+      "tier": "silver",
+      "englishName": "Marksman Apprentice",
+      "iconKind": "item"
     },
     {
       "id": "missed-connections",
-      "name": "Missed Connections",
-      "tier": "silver"
+      "name": "Lỡ Nhịp",
+      "tier": "silver",
+      "englishName": "Missed Connections",
+      "iconKind": "utility"
     },
     {
       "id": "one-twos-three",
-      "name": "One Twos Three",
-      "tier": "silver"
+      "name": "Một, Hai, Ba",
+      "tier": "silver",
+      "englishName": "One Twos Three",
+      "iconKind": "utility"
     },
     {
       "id": "one-two-five",
-      "name": "One, Two, Five!",
-      "tier": "silver"
+      "name": "Một, Hai, Năm!",
+      "tier": "silver",
+      "englishName": "One, Two, Five!",
+      "iconKind": "utility"
     },
     {
       "id": "pandora-s-bench",
-      "name": "Pandora's Bench",
-      "tier": "silver"
+      "name": "Hàng Chờ Pandora",
+      "tier": "silver",
+      "englishName": "Pandora's Bench",
+      "iconKind": "utility"
     },
     {
       "id": "pandora-s-items",
-      "name": "Pandora's Items",
-      "tier": "silver"
+      "name": "Trang Bị Pandora",
+      "tier": "silver",
+      "englishName": "Pandora's Items",
+      "iconKind": "item"
     },
     {
       "id": "partial-ascension",
-      "name": "Partial Ascension",
-      "tier": "silver"
+      "name": "Thăng Hoa Một Phần",
+      "tier": "silver",
+      "englishName": "Partial Ascension",
+      "iconKind": "combat"
     },
     {
       "id": "patience-is-a-virtue",
-      "name": "Patience Is A Virtue",
-      "tier": "silver"
+      "name": "Kiên Nhẫn Là Đức Tính",
+      "tier": "silver",
+      "englishName": "Patience Is A Virtue",
+      "iconKind": "gold"
     },
     {
       "id": "punch-line",
-      "name": "Punch Line",
+      "name": "Cú Đấm Chốt Hạ",
       "tier": "silver",
-      "focusChampion": "sett"
+      "focusChampion": "sett",
+      "englishName": "Punch Line",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-2",
-      "name": "Pyramid Scheme, Level 2",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 2",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 2",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-3",
-      "name": "Pyramid Scheme, Level 3",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 3",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 3",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-4",
-      "name": "Pyramid Scheme, Level 4",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 4",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 4",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-5",
-      "name": "Pyramid Scheme, Level 5",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 5",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 5",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-6",
-      "name": "Pyramid Scheme, Level 6",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 6",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 6",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-7",
-      "name": "Pyramid Scheme, Level 7",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 7",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 7",
+      "iconKind": "utility"
     },
     {
       "id": "pyramid-scheme-level-8",
-      "name": "Pyramid Scheme, Level 8",
-      "tier": "silver"
+      "name": "Mô Hình Kim Tự Tháp · Cấp 8",
+      "tier": "silver",
+      "englishName": "Pyramid Scheme, Level 8",
+      "iconKind": "utility"
     },
     {
       "id": "quick-streaks",
-      "name": "Quick Streaks",
-      "tier": "silver"
+      "name": "Chuỗi Nhanh",
+      "tier": "silver",
+      "englishName": "Quick Streaks",
+      "iconKind": "gold"
     },
     {
       "id": "recombobulator",
-      "name": "Recombobulator",
-      "tier": "silver"
+      "name": "Biến Đổi Đội Hình",
+      "tier": "silver",
+      "englishName": "Recombobulator",
+      "iconKind": "utility"
     },
     {
       "id": "reunion-show",
-      "name": "Reunion Show",
-      "tier": "silver"
+      "name": "Buổi Diễn Hội Ngộ",
+      "tier": "silver",
+      "englishName": "Reunion Show",
+      "iconKind": "utility"
     },
     {
       "id": "rolling-for-days",
-      "name": "Rolling For Days",
-      "tier": "silver"
+      "name": "Đổi Cửa Hàng Thả Ga",
+      "tier": "silver",
+      "englishName": "Rolling For Days",
+      "iconKind": "gold"
     },
     {
       "id": "silver-destiny",
-      "name": "Silver Destiny",
-      "tier": "silver"
+      "name": "Định Mệnh Bạc",
+      "tier": "silver",
+      "englishName": "Silver Destiny",
+      "iconKind": "random"
     },
     {
       "id": "silver-destiny-plus",
-      "name": "Silver Destiny+",
-      "tier": "silver"
+      "name": "Định Mệnh Bạc+",
+      "tier": "silver",
+      "englishName": "Silver Destiny+",
+      "iconKind": "random"
     },
     {
       "id": "silver-destiny-plus-plus",
-      "name": "Silver Destiny++",
-      "tier": "silver"
+      "name": "Định Mệnh Bạc++",
+      "tier": "silver",
+      "englishName": "Silver Destiny++",
+      "iconKind": "random"
     },
     {
       "id": "silver-spoon",
-      "name": "Silver Spoon",
-      "tier": "silver"
+      "name": "Thìa Bạc",
+      "tier": "silver",
+      "englishName": "Silver Spoon",
+      "iconKind": "gold"
     },
     {
       "id": "slice-of-life",
-      "name": "Slice of Life",
-      "tier": "silver"
+      "name": "Một Lát Cuộc Sống",
+      "tier": "silver",
+      "englishName": "Slice of Life",
+      "iconKind": "gold"
     },
     {
       "id": "slightly-magic-roll",
-      "name": "Slightly Magic Roll",
-      "tier": "silver"
+      "name": "Xúc Xắc Hơi Ma Thuật",
+      "tier": "silver",
+      "englishName": "Slightly Magic Roll",
+      "iconKind": "utility"
     },
     {
       "id": "small-grab-bag",
-      "name": "Small Grab Bag",
-      "tier": "silver"
+      "name": "Túi Quà Nhỏ",
+      "tier": "silver",
+      "englishName": "Small Grab Bag",
+      "iconKind": "item"
     },
     {
       "id": "staffsmith",
-      "name": "Staffsmith",
-      "tier": "silver"
+      "name": "Thợ Rèn Trượng",
+      "tier": "silver",
+      "englishName": "Staffsmith",
+      "iconKind": "item"
     },
     {
       "id": "stand-united",
-      "name": "Stand United",
-      "tier": "silver"
+      "name": "Đoàn Kết",
+      "tier": "silver",
+      "englishName": "Stand United",
+      "iconKind": "combat"
     },
     {
       "id": "stats-on-stats",
-      "name": "Stats On Stats",
-      "tier": "silver"
+      "name": "Chồng Chất Chỉ Số",
+      "tier": "silver",
+      "englishName": "Stats On Stats",
+      "iconKind": "combat"
     },
     {
       "id": "strange-duet",
-      "name": "Strange Duet",
-      "tier": "silver"
+      "name": "Song Ca Kỳ Lạ",
+      "tier": "silver",
+      "englishName": "Strange Duet",
+      "iconKind": "combat"
     },
     {
       "id": "swordsmith",
-      "name": "Swordsmith",
-      "tier": "silver"
+      "name": "Thợ Rèn Kiếm",
+      "tier": "silver",
+      "englishName": "Swordsmith",
+      "iconKind": "item"
     },
     {
       "id": "tank-apprentice",
-      "name": "Tank Apprentice",
-      "tier": "silver"
+      "name": "Chống Chịu Học Việc",
+      "tier": "silver",
+      "englishName": "Tank Apprentice",
+      "iconKind": "item"
     },
     {
       "id": "team-building",
-      "name": "Team Building",
-      "tier": "silver"
+      "name": "Xây Dựng Đội Hình",
+      "tier": "silver",
+      "englishName": "Team Building",
+      "iconKind": "reroll"
     },
     {
       "id": "the-drop",
-      "name": "The Drop",
-      "tier": "silver"
+      "name": "Cao Trào",
+      "tier": "silver",
+      "englishName": "The Drop",
+      "iconKind": "combat"
     },
     {
       "id": "the-tower",
-      "name": "The Tower",
-      "tier": "silver"
+      "name": "Tòa Tháp",
+      "tier": "silver",
+      "englishName": "The Tower",
+      "iconKind": "combat"
     },
     {
       "id": "twin-guardians",
-      "name": "Twin Guardians",
-      "tier": "silver"
+      "name": "Vệ Binh Song Sinh",
+      "tier": "silver",
+      "englishName": "Twin Guardians",
+      "iconKind": "combat"
     },
     {
       "id": "verticality",
-      "name": "Verticality",
-      "tier": "silver"
+      "name": "Dồn Tộc Hệ",
+      "tier": "silver",
+      "englishName": "Verticality",
+      "iconKind": "combat"
     },
     {
       "id": "world-tour",
-      "name": "World Tour",
-      "tier": "silver"
+      "name": "Lưu Diễn Thế Giới",
+      "tier": "silver",
+      "englishName": "World Tour",
+      "iconKind": "item"
     },
     {
       "id": "young-and-wild-and-free",
-      "name": "Young and Wild and Free",
-      "tier": "silver"
+      "name": "Trẻ, Hoang Dại Và Tự Do",
+      "tier": "silver",
+      "englishName": "Young and Wild and Free",
+      "iconKind": "utility"
     }
   ]
 }

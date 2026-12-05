@@ -1,4 +1,4 @@
-import { augmentTiers } from './augments.js';
+import { augmentIcons, augmentTiers } from './augments.js';
 
 export const roles = {
   tank: 'Chống chịu',
@@ -109,13 +109,17 @@ export function parseRoster(data) {
   const augments = augmentData.map((augment) => {
     if (!augment || !validId(augment.id) || augmentIds.has(augment.id) ||
         !label(augment.name, 80) || typeof augment.tier !== 'string' ||
-        !Object.hasOwn(augmentTiers, augment.tier)) {
+        !Object.hasOwn(augmentTiers, augment.tier) ||
+        (augment.englishName !== undefined && !label(augment.englishName, 80)) ||
+        (augment.iconKind !== undefined &&
+          (typeof augment.iconKind !== 'string' || !Object.hasOwn(augmentIcons, augment.iconKind)))) {
       throw new Error('Mỗi lõi cần id riêng, tên và bậc hợp lệ.');
     }
-    const { emblem, focusTrait, focusChampion, focusCost, bonusSlots } = augment;
+    const { emblem, focusTrait, focusChampion, focusCost, bonusSlots, portraitChampion } = augment;
     if ((emblem !== undefined && !traitIds.has(emblem)) ||
         (focusTrait !== undefined && !traitIds.has(focusTrait)) ||
         (focusChampion !== undefined && !championIds.has(focusChampion)) ||
+        (portraitChampion !== undefined && !championIds.has(portraitChampion)) ||
         (focusCost !== undefined && (!Number.isInteger(focusCost) || focusCost < 1 || focusCost > 7)) ||
         (bonusSlots !== undefined && (!Number.isInteger(bonusSlots) || bonusSlots < 1 || bonusSlots > 2))) {
       throw new Error('Hiệu ứng lõi phải tham chiếu tướng, tộc/hệ hoặc số ô hợp lệ.');
@@ -124,6 +128,9 @@ export function parseRoster(data) {
     return {
       id: augment.id, name: augment.name.trim(), tier: augment.tier,
       emblem, focusTrait, focusChampion, focusCost, bonusSlots,
+      ...(augment.englishName ? { englishName: augment.englishName.trim() } : {}),
+      ...(augment.iconKind ? { iconKind: augment.iconKind } : {}),
+      ...(portraitChampion ? { portraitChampion } : {}),
     };
   });
 

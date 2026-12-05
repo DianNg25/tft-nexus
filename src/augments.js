@@ -1,4 +1,8 @@
 export const maxAugments = 3;
+export const augmentIcons = {
+  combat: '⚔', gold: '●', reroll: '↻', trait: '◈',
+  item: '◆', random: '?', utility: '✦',
+};
 export const augmentTiers = { silver: 'Bạc', gold: 'Vàng', prismatic: 'Kim Cương' };
 
 export function resolveAugments(roster, selectedIds) {
