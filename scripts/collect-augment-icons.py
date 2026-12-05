@@ -79,23 +79,23 @@ def main():
 
     def collect(entry):
         matches = by_name.get(normalized(entry.get("englishName", entry["name"])), [])
-        urls = Counter(matches)
-        if len(urls) != 1:
-            return entry["id"], None
-        data = None
-        for url in next(iter(urls)):
-            if url:
+        images = set()
+        for urls in Counter(matches):
+            data = None
+            for url in urls:
                 data = download(url, optional=True)
                 if data:
                     break
-        if not data:
+            if data:
+                with Image.open(io.BytesIO(data)) as image:
+                    image = image.convert("RGBA")
+                    image.thumbnail((64, 64), Image.Resampling.LANCZOS)
+                    encoded = io.BytesIO()
+                    image.save(encoded, format="WEBP", quality=90, method=4)
+                images.add(encoded.getvalue())
+        if len(images) != 1:
             return entry["id"], None
-        with Image.open(io.BytesIO(data)) as image:
-            image = image.convert("RGBA")
-            image.thumbnail((64, 64), Image.Resampling.LANCZOS)
-            encoded = io.BytesIO()
-            image.save(encoded, format="WEBP", quality=90, method=4)
-        return entry["id"], "data:image/webp;base64," + base64.b64encode(encoded.getvalue()).decode("ascii")
+        return entry["id"], "data:image/webp;base64," + base64.b64encode(next(iter(images))).decode("ascii")
 
     with ThreadPoolExecutor(max_workers=8) as executor:
         icons = {key: image for key, image in executor.map(collect, roster["augments"]) if image}
