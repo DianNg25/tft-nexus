@@ -143,7 +143,7 @@ HRESULT configureBrowser() {
                     return S_OK;
                 }
                 return sender->ExecuteScript(
-                    L"Boolean(document.querySelector('.augment-option') && document.querySelector('.champion-option'))",
+                    L"Boolean(document.querySelector('.augment-option') && document.querySelector('#augment-count').textContent)",
                     Callback<ICoreWebView2ExecuteScriptCompletedHandler>(
                         [](HRESULT result, PCWSTR value) -> HRESULT {
                             const bool loaded = SUCCEEDED(result) && value && std::wstring_view(value) == L"true";

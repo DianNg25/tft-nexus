@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101019">
+    <meta name="theme-color" content="#0c121c">
     <meta name="description" content="Lên đội hình TFT theo danh sách Collab của từng trận.">
     <title>TFT Nexus — Công cụ lên đội hình</title>
   </head>
@@ -23,16 +23,11 @@
 
     <main class="page">
       <section class="intro" aria-labelledby="page-title">
-        <div class="intro-copy">
-          <span class="dataset" id="dataset"></span>
-          <h1 id="page-title">Xây đội hình <em>theo trận</em></h1>
-          <p>Chọn lõi đã lấy và tướng trong trận để tìm đội hình phù hợp.</p>
+        <div>
+          <h1 id="page-title">Xếp đội hình</h1>
+          <p>Bấm một lõi để xem build theo meta.</p>
         </div>
-        <div class="intro-art" aria-hidden="true">
-          <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
-          <span class="crystal crystal-left"></span><span class="crystal crystal-center"></span><span class="crystal crystal-right"></span>
-          <span class="spark spark-one"></span><span class="spark spark-two"></span><span class="spark spark-three"></span>
-        </div>
+        <span class="dataset" id="dataset"></span>
       </section>
       <p id="notice" class="notice" role="status" hidden></p>
 
@@ -40,17 +35,9 @@
         <section class="panel setup" aria-labelledby="setup-title">
           <div class="section-heading">
             <div>
-              <h2 id="setup-title">Thiết lập trận</h2>
+              <h2 id="setup-title">Lõi và trận đấu</h2>
             </div>
             <button id="reset-match" class="button quiet" type="button">Trận mới</button>
-          </div>
-
-          <div class="field-row">
-            <label>Cấp hiện tại<select id="level"></select></label>
-            <label>Cách xếp hạng<select id="mode">
-              <option value="balanced">Cân bằng</option>
-              <option value="collad">Ưu tiên Collab</option>
-            </select></label>
           </div>
 
           <section id="augment-setup" class="augment-setup" aria-labelledby="augments-title" hidden>
@@ -81,23 +68,34 @@
             </details>
           </section>
 
-          <div class="selection">
-            <fieldset class="switcher">
-              <legend class="sr-only">Danh sách tướng đang chỉnh</legend>
-              <label><input type="radio" name="picker" value="collad" checked><span><span id="collad-picker-name">Collab trong trận</span> <b id="collad-count"></b></span></label>
-              <label><input type="radio" name="picker" value="locked"><span>Tướng muốn giữ <b id="locked-count"></b></span></label>
-              <label><input type="radio" name="picker" value="unlocked"><span>Đã mở khóa <b id="unlocked-count"></b></span></label>
-            </fieldset>
-            <p class="picker-description" id="picker-description"></p>
-            <div class="picked" id="picked"></div>
+          <details class="match-filters" id="match-filters">
+            <summary><span>Bộ lọc trận</span><small id="match-level-summary"></small></summary>
+            <div class="field-row">
+              <label>Cấp hiện tại<select id="level"></select></label>
+              <label>Cách xếp hạng<select id="mode">
+                <option value="balanced">Cân bằng</option>
+                <option value="collad">Ưu tiên Collab</option>
+              </select></label>
+            </div>
 
-            <label class="search-label">
-              <span class="sr-only">Tìm tướng theo tên hoặc tộc/hệ</span>
-              <span class="search-icon" aria-hidden="true"></span>
-              <input id="champion-search" type="search" placeholder="Tìm tướng hoặc tộc/hệ…">
-            </label>
-            <div class="roster" id="roster" aria-label="Danh sách tướng"></div>
-          </div>
+            <div class="selection">
+              <fieldset class="switcher">
+                <legend class="sr-only">Danh sách tướng đang chỉnh</legend>
+                <label><input type="radio" name="picker" value="collad" checked><span><span id="collad-picker-name">Collab trong trận</span> <b id="collad-count"></b></span></label>
+                <label><input type="radio" name="picker" value="locked"><span>Tướng muốn giữ <b id="locked-count"></b></span></label>
+                <label><input type="radio" name="picker" value="unlocked"><span>Đã mở khóa <b id="unlocked-count"></b></span></label>
+              </fieldset>
+              <p class="picker-description" id="picker-description"></p>
+              <div class="picked" id="picked"></div>
+
+              <label class="search-label">
+                <span class="sr-only">Tìm tướng theo tên hoặc tộc/hệ</span>
+                <span class="search-icon" aria-hidden="true"></span>
+                <input id="champion-search" type="search" placeholder="Tìm tướng hoặc tộc/hệ…">
+              </label>
+              <div class="roster" id="roster" aria-label="Danh sách tướng"></div>
+            </div>
+          </details>
 
           <div class="generate">
             <p id="match-validation" class="error" role="status" hidden></p>

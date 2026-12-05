@@ -29,7 +29,17 @@ jobs:
         run: test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
       - run: npm ci
       - run: npm test
-      - run: npm run package:windows
+      - name: Build native Windows executable
+        shell: pwsh
+        run: |
+          npm run package:windows *> native-build.log
+          $Result = $LASTEXITCODE
+          Get-Content native-build.log
+          if ($Result -ne 0) {
+            $Errors = Get-Content native-build.log -Tail 22
+            Write-Output ("::error::" + ($Errors -join " "))
+            exit $Result
+          }
       - name: Smoke test the standalone executable
         shell: pwsh
         run: |

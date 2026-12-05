@@ -82,6 +82,7 @@ const rosterList = byId('roster');
 const pickedList = byId('picked');
 const suggestions = byId('suggestions');
 const generateButton = byId('generate');
+const matchFilters = byId('match-filters');
 const rosterFile = byId('roster-file');
 const augmentSearch = byId('augment-search');
 const augmentOptions = byId('augment-options');
@@ -233,6 +234,7 @@ function toggleAugment(id) {
 }
 
 function renderRoster() {
+  if (!matchFilters.open) return;
   const query = normalized(search.value);
   const selected = new Set(selectionIds());
   const matchesPicker = {
@@ -293,6 +295,7 @@ function renderSelection() {
 }
 
 function renderValidation() {
+  byId('match-level-summary').textContent = `Cấp ${match.level}`;
   const message = byId('match-validation');
   const slots = new Set(match.lockedIds.map((id) => championSlot(championsById.get(id))));
   let error = '';
@@ -345,6 +348,8 @@ function toggleChampion(id) {
 
 function renderDataset() {
   roster = imported ?? set19Roster;
+  rosterList.replaceChildren();
+  matchFilters.open = !roster.augments.length;
   meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster) : null;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
@@ -629,6 +634,7 @@ function openAugment(id) {
 byId('meta-size').addEventListener('change', () => renderAugmentBuilds());
 byId('apply-meta-augment').addEventListener('click', () => {
   if (!viewedAugment) return;
+  matchFilters.open = true;
   if (!match.augmentIds.includes(viewedAugment.id)) {
     toggleAugment(viewedAugment.id);
   } else {
@@ -641,6 +647,9 @@ window.setInterval(() => {
   if (viewedAugment && document.visibilityState === 'visible') refreshMeta();
 }, metaInterval);
 
+matchFilters.addEventListener('toggle', () => {
+  if (matchFilters.open) renderRoster();
+});
 document.querySelector('.switcher').addEventListener('change', (event) => {
   picker = event.target.value;
   renderRoster();
