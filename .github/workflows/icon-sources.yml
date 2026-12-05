@@ -1,22 +1,32 @@
-name: Inspect TFT icon sources
+name: Snapshot TFT Set 19 icons
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  sources:
+  icons:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch public patch data
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Collect verified icons
         run: |
-          mkdir tft-icon-sources
-          curl -fsSL --max-time 60 https://raw.communitydragon.org/latest/cdragon/tft/en_us.json -o tft-icon-sources/communitydragon.json
-          curl -fsSL --max-time 60 https://data.metatft.com/lookups/TFTSet19_latest_en_us.json -o tft-icon-sources/metatft.json
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: tft-icon-sources
-          path: tft-icon-sources
-          retention-days: 1
+          python -m pip install Pillow==12.2.0
+          python scripts/collect-augment-icons.py desktop/release-data/TFT-Nexus-Set19-19.1.json /tmp/game-augment-icons.json
+      - name: Publish icon snapshot
+        run: |
+          output_branch=tft-icons-set19
+          if git ls-remote --exit-code --heads origin "$output_branch"; then
+            git fetch origin "$output_branch"
+            git switch -c "$output_branch" FETCH_HEAD
+          else
+            git switch --orphan "$output_branch"
+          fi
+          cp /tmp/game-augment-icons.json game-augment-icons.json
+          git add game-augment-icons.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Snapshot official Set 19 augment icons'
+            git push origin "HEAD:refs/heads/$output_branch"
+          fi
