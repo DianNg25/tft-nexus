@@ -4,15 +4,14 @@
   "traits": [
     {
       "id": "freestyle",
-      "name": "Ứng Biến",
+      "name": "Freestyle",
       "thresholds": [
         1
-      ],
-      "englishName": "Freestyle"
+      ]
     },
     {
       "id": "country",
-      "name": "Nhạc Đồng Quê",
+      "name": "Đồng Quê",
       "thresholds": [
         1
       ],
@@ -20,15 +19,14 @@
     },
     {
       "id": "emo",
-      "name": "Nhạc Emo",
+      "name": "Emo",
       "thresholds": [
         1
-      ],
-      "englishName": "Emo"
+      ]
     },
     {
       "id": "one-monster-band",
-      "name": "Quái Vật Độc Tấu",
+      "name": "Quái Vật Solo",
       "thresholds": [
         1
       ],
@@ -44,11 +42,10 @@
     },
     {
       "id": "synthwave",
-      "name": "Nhạc Synthwave",
+      "name": "Synthwave",
       "thresholds": [
         1
-      ],
-      "englishName": "Synthwave"
+      ]
     },
     {
       "id": "melodic-heart",
@@ -68,7 +65,7 @@
     },
     {
       "id": "composer",
-      "name": "Nhà Soạn Nhạc",
+      "name": "Nhạc Sĩ",
       "thresholds": [
         1
       ],
@@ -83,27 +80,24 @@
     },
     {
       "id": "mariachi",
-      "name": "Nhạc Mariachi",
+      "name": "Mariachi",
       "thresholds": [
         1
-      ],
-      "englishName": "Mariachi"
+      ]
     },
     {
       "id": "disco",
-      "name": "Nhạc Disco",
+      "name": "Disco",
       "thresholds": [
         1
-      ],
-      "englishName": "Disco"
+      ]
     },
     {
       "id": "boy-band",
-      "name": "Ban Nhạc Nam",
+      "name": "Boy Band",
       "thresholds": [
         1
-      ],
-      "englishName": "Boy Band"
+      ]
     },
     {
       "id": "beat-master",
@@ -115,11 +109,10 @@
     },
     {
       "id": "indie",
-      "name": "Ca Sĩ Độc Lập",
+      "name": "Indie",
       "thresholds": [
         1
-      ],
-      "englishName": "Indie"
+      ]
     },
     {
       "id": "rising-star",
@@ -155,19 +148,17 @@
     },
     {
       "id": "tango",
-      "name": "Nhạc Tango",
+      "name": "Tango",
       "thresholds": [
         1
-      ],
-      "englishName": "Tango"
+      ]
     },
     {
       "id": "goth",
-      "name": "Nhạc Goth",
+      "name": "Goth",
       "thresholds": [
         1
-      ],
-      "englishName": "Goth"
+      ]
     },
     {
       "id": "arcanist",
@@ -210,31 +201,28 @@
     },
     {
       "id": "rock",
-      "name": "Nhạc Rock",
+      "name": "Rock",
       "thresholds": [
         3,
         4,
         5,
         7
-      ],
-      "englishName": "Rock"
+      ]
     },
     {
       "id": "edm",
-      "name": "Nhạc Điện Tử",
+      "name": "EDM",
       "thresholds": [
         2
-      ],
-      "englishName": "EDM"
+      ]
     },
     {
       "id": "encore",
-      "name": "Diễn Thêm",
+      "name": "Encore",
       "thresholds": [
         2,
         4
-      ],
-      "englishName": "Encore"
+      ]
     },
     {
       "id": "frontman",
@@ -278,12 +266,11 @@
     },
     {
       "id": "hitmaker",
-      "name": "Tạo Hit",
+      "name": "Hitmaker",
       "thresholds": [
         2,
         4
-      ],
-      "englishName": "Hitmaker"
+      ]
     },
     {
       "id": "illbeats",
@@ -296,24 +283,22 @@
     },
     {
       "id": "ionic-spark",
-      "name": "Tia Lửa Điện",
+      "name": "Ionic Spark",
       "thresholds": [
         3,
         5,
         7,
         10
-      ],
-      "englishName": "Ionic Spark"
+      ]
     },
     {
       "id": "jazz",
-      "name": "Nhạc Jazz",
+      "name": "Jazz",
       "thresholds": [
         2,
         3,
         4
-      ],
-      "englishName": "Jazz"
+      ]
     },
     {
       "id": "juggernaut",
@@ -361,11 +346,10 @@
     },
     {
       "id": "beach-pop",
-      "name": "Pop Bãi Biển",
+      "name": "Beach Pop",
       "thresholds": [
         1
-      ],
-      "englishName": "Beach Pop"
+      ]
     },
     {
       "id": "pentakill",
@@ -1433,7 +1417,7 @@
     "fixedCollab": [
       "sona"
     ],
-    "vietnameseReference": "https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html",
+    "vietnameseReference": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
     "augmentLocalization": "TFT Nexus"
   },
   "portraitSet": "tft-set-19",

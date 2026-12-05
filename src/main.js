@@ -5,7 +5,7 @@ import { championSlot, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
 import { buildsForAugment, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
 import bundledMeta from './meta-snapshot.json';
-import gameAugmentIcons from './game-augment-icons.json';
+import { gameAugmentIcon } from './augment-art.js';
 import PlannerWorker from './planner.worker.js?worker&inline';
 import { collabMembers, colladId, parseRoster, roles } from './roster.js';
 
@@ -121,6 +121,7 @@ function championMark(champion) {
     const image = make('img');
     image.alt = '';
     image.decoding = 'async';
+    image.loading = 'lazy';
     image.src = url;
     image.addEventListener('error', () => image.remove(), { once: true });
     mark.append(image);
@@ -151,11 +152,12 @@ function augmentIcon(augment) {
   const kind = augment.iconKind ?? (augment.emblem || augment.focusTrait ? 'trait' : 'utility');
   const mark = make('span', `augment-icon ${augment.tier}`);
   mark.setAttribute('aria-hidden', 'true');
-  const gameIcon = roster.portraitSet === 'tft-set-19' ? gameAugmentIcons.icons[augment.id] : undefined;
+  const gameIcon = roster.portraitSet === 'tft-set-19' ? gameAugmentIcon(augment.id) : undefined;
   if (gameIcon) {
     const icon = make('img', 'stock-augment-icon');
     icon.alt = '';
     icon.decoding = 'async';
+    icon.loading = 'lazy';
     icon.src = gameIcon;
     mark.append(icon);
   } else if (roster.portraitSet === 'tft-set-19') {

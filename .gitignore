@@ -3,3 +3,4 @@ dist/
 *.local
 dist-offline/
 dist-desktop/
+src/generated/

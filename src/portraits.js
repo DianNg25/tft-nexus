@@ -3,7 +3,7 @@ import { set19Roster } from './set19-roster.js';
 const images = import.meta.glob('./portraits/set19/*.png', {
   eager: true,
   import: 'default',
-  query: '?inline',
+  query: '?url',
 });
 
 const portraits = new Map(set19Roster.champions.map(({ id, name }) => [

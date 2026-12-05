@@ -3,13 +3,14 @@ name: Publish desktop release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     permissions:
       contents: write
     steps:
@@ -21,23 +22,42 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Check the release version
+        if: github.ref_type == 'tag'
+        shell: bash
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
       - run: npm ci
       - run: npm test
       - run: npm run package:windows
+      - name: Smoke test the standalone executable
+        shell: pwsh
+        run: |
+          $Watch = [Diagnostics.Stopwatch]::StartNew()
+          $App = Start-Process "dist-desktop/TFT-Nexus-Windows-x64.exe" -ArgumentList "--smoke-test" -PassThru
+          if (!$App.WaitForExit(35000)) {
+            Stop-Process -Id $App.Id
+            throw "TFT Nexus did not finish the native startup test."
+          }
+          if ($App.ExitCode -ne 0) {
+            throw "Native startup test failed with exit code $($App.ExitCode)."
+          }
+          $Watch.Stop()
+          Write-Output "::notice title=Windows startup check::$($Watch.ElapsedMilliseconds) ms to load the app controls"
+      - run: npm run build:offline
       - name: Prepare and check release files
+        shell: bash
         run: |
           mkdir release-files
           cp dist-offline/index.html release-files/TFT-Nexus-Offline.html
           cp desktop/release-data/* release-files/
-          (cd dist-desktop && zip -qr ../release-files/TFT-Nexus-Windows-x64.zip 'TFT Nexus-win32-x64')
+          cp dist-desktop/TFT-Nexus-Windows-x64.exe release-files/
           cd release-files
-          unzip -tq TFT-Nexus-Windows-x64.zip
-          sha256sum ./*.html ./*.json ./*.zip > SHA256SUMS.txt
+          sha256sum ./*.html ./*.json ./*.exe > SHA256SUMS.txt
           sha256sum --check SHA256SUMS.txt
       - name: Upload and publish the release
+        if: github.ref_type == 'tag'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
