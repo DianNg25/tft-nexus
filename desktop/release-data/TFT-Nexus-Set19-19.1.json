@@ -202,12 +202,11 @@
     },
     {
       "id": "collad",
-      "name": "Cộng Tác",
+      "name": "Collab",
       "thresholds": [
         3,
         5
-      ],
-      "englishName": "Collab"
+      ]
     },
     {
       "id": "rock",

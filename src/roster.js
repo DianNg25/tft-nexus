@@ -84,7 +84,7 @@ export function parseRoster(data) {
     if ((champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') ||
         (champion.unlockRequired !== undefined && typeof champion.unlockRequired !== 'boolean') ||
         (champion.exclusiveGroup !== undefined && !validId(champion.exclusiveGroup))) {
-      throw new Error('Kiểm tra thông tin Cộng Tác, mở khóa và nhóm tướng loại trừ.');
+      throw new Error('Kiểm tra thông tin Collab, mở khóa và nhóm tướng loại trừ.');
     }
 
     championIds.add(champion.id);
