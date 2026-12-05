@@ -1,13 +1,12 @@
-## ĐTCL Mùa 19 · Nhạc Hội Muôn Màu
+## Ảnh tướng và đội hình mùa 19
 
-App mở sẵn dữ liệu TFT trên client Liên Minh Huyền Thoại mùa 19, patch 19.1. Bản này gồm 94 tướng và 49 tộc/hệ, dựa trên [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json).
-
-- Collab dùng mốc 3 và 5. Sona được tính tự động khi có trong đội hình.
-- App giữ đủ các mốc K/DA và ghi rõ tổng sao ước tính theo 1 sao mỗi tướng. Các điều kiện mở khóa tướng chưa được tính.
-- Nếu app đang dùng bộ JSON từng nhập, chọn **Dùng dữ liệu mùa 19** để chuyển sang bản đi kèm.
+- Có ảnh chân dung cho cả 94 mục tướng mùa 19, patch 19.1, trong ô chọn tướng và đội hình gợi ý. Ảnh đi kèm cả bản offline. [Nguồn ảnh cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units)
+- Dùng **Đã mở khóa** để đưa những tướng bạn đã mở khóa vào gợi ý. App tính các tướng muốn giữ là đã mở khóa.
+- Hai biến thể Akali không thể cùng xuất hiện trong đội hình hoặc phương án lên cấp.
+- Bản này mở sẵn dữ liệu mùa 19. Nếu vẫn dùng JSON từng nhập, chọn **Dùng dữ liệu mùa 19** để lấy dữ liệu mới đi kèm ảnh và danh sách mở khóa.
 
 ## Tải và chạy
 
 - **Windows x64:** tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe`.
 - **Windows, macOS và Linux:** mở `TFT-Nexus-Offline.html` bằng trình duyệt.
-- `TFT-Nexus-Set19-19.1.json` là bản dữ liệu đi kèm có thể nhập lại. `SHA256SUMS.txt` chứa mã kiểm tra các tệp.
+- `TFT-Nexus-Set19-19.1.json` là dữ liệu có thể nhập lại trong app. Các ảnh được đóng gói trong app. `SHA256SUMS.txt` chứa mã kiểm tra các tệp.

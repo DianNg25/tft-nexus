@@ -75,8 +75,10 @@ export function parseRoster(data) {
       throw new Error('Tộc/hệ gốc của tướng phải có trong danh sách traits và không được lặp.');
     }
 
-    if (champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') {
-      throw new Error('colladEligible phải là true hoặc false.');
+    if ((champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') ||
+        (champion.unlockRequired !== undefined && typeof champion.unlockRequired !== 'boolean') ||
+        (champion.exclusiveGroup !== undefined && !validId(champion.exclusiveGroup))) {
+      throw new Error('Kiểm tra thông tin Collab, mở khóa và nhóm tướng loại trừ.');
     }
 
     championIds.add(champion.id);
@@ -87,8 +89,13 @@ export function parseRoster(data) {
       role: champion.role,
       traits: [...champion.traits],
       colladEligible: !champion.traits.includes(colladId) && (champion.colladEligible ?? true),
+      unlockRequired: champion.unlockRequired ?? false,
+      ...(champion.exclusiveGroup ? { exclusiveGroup: champion.exclusiveGroup } : {}),
     };
   });
 
-  return { name: data.name.trim(), maxLevel: data.maxLevel, traits, champions };
+  return {
+    name: data.name.trim(), maxLevel: data.maxLevel, traits, champions,
+    ...(data.portraitSet === 'tft-set-19' ? { portraitSet: data.portraitSet } : {}),
+  };
 }

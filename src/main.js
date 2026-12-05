@@ -1,11 +1,18 @@
 import './styles.css';
 import { set19Roster, set19Snapshot } from './set19-roster.js';
-import { modes } from './planner.js';
+import { championSlot, modes } from './planner.js';
+import { portraitFor } from './portraits.js';
 import PlannerWorker from './planner.worker.js?worker&inline';
 import { collabMembers, colladId, parseRoster, roles } from './roster.js';
 
 const storageKey = 'tft-nexus-v1';
 const byId = (id) => document.getElementById(id);
+const selectionFields = { collad: 'colladIds', locked: 'lockedIds', unlocked: 'unlockedIds' };
+const selectionDescriptions = {
+  collad: 'Chọn tướng Collab theo trận, kể cả tướng chưa mua.',
+  locked: 'Tướng được chọn sẽ có mặt trong mọi đội hình đề xuất.',
+  unlocked: 'Đánh dấu tướng bạn đã mở khóa trong trận để đưa họ vào các gợi ý.',
+};
 
 function make(tag, className, content) {
   const node = document.createElement(tag);
@@ -15,7 +22,7 @@ function make(tag, className, content) {
 }
 
 function starterMatch(roster) {
-  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], mode: 'balanced' };
+  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], mode: 'balanced' };
 }
 
 function restore() {
@@ -36,6 +43,8 @@ function restore() {
         Array.isArray(values) ? [...new Set(values.filter((id) => allowed.has(id)))] : [];
       match.colladIds = restoreIds(saved.colladIds, eligible);
       match.lockedIds = restoreIds(saved.lockedIds, ids);
+      const unlockable = new Set(roster.champions.filter(({ unlockRequired }) => unlockRequired).map(({ id }) => id));
+      match.unlockedIds = restoreIds(saved.unlockedIds, unlockable);
       return { imported, match };
     }
   } catch {
@@ -76,7 +85,7 @@ function notify(message, error = false) {
 }
 
 function selectionIds() {
-  return picker === 'collad' ? match.colladIds : match.lockedIds;
+  return match[selectionFields[picker]];
 }
 
 function acronym(name) {
@@ -89,6 +98,15 @@ function championMark(champion) {
   const mark = make('span', 'champion-mark', acronym(champion.name));
   mark.dataset.cost = champion.cost;
   mark.setAttribute('aria-hidden', 'true');
+  const url = portraitFor(roster, champion);
+  if (url) {
+    const image = make('img');
+    image.alt = '';
+    image.decoding = 'async';
+    image.src = url;
+    image.addEventListener('error', () => image.remove(), { once: true });
+    mark.append(image);
+  }
   return mark;
 }
 
@@ -99,9 +117,14 @@ function normalized(text) {
 function renderRoster() {
   const query = normalized(search.value);
   const selected = new Set(selectionIds());
+  const matchesPicker = {
+    collad: (champion) => champion.colladEligible,
+    locked: () => true,
+    unlocked: (champion) => champion.unlockRequired,
+  };
   const available = roster.champions.filter((champion) => {
     const labels = champion.traits.map((id) => traitNames.get(id));
-    return (picker === 'locked' || champion.colladEligible) &&
+    return matchesPicker[picker](champion) &&
       normalized([champion.name, ...labels].join(' ')).includes(query);
   });
 
@@ -112,7 +135,8 @@ function renderRoster() {
     button.setAttribute('aria-pressed', selected.has(champion.id));
     button.title = [roles[champion.role], ...champion.traits.map((id) => traitNames.get(id))].join(' · ');
     const text = make('span', 'champion-text');
-    text.append(make('strong', '', champion.name), make('small', '', roles[champion.role]));
+    const role = champion.unlockRequired ? `${roles[champion.role]} · Mở khóa` : roles[champion.role];
+    text.append(make('strong', '', champion.name), make('small', '', role));
     button.append(championMark(champion), text, make('span', 'cost', `${champion.cost}g`));
     return button;
   }));
@@ -124,11 +148,10 @@ function renderSelection() {
   const ids = selectionIds();
   byId('collad-count').textContent = match.colladIds.length;
   byId('locked-count').textContent = match.lockedIds.length;
+  byId('unlocked-count').textContent = match.unlockedIds.length;
   const description = byId('picker-description');
   const fixedNames = [...collabMembers(roster, [])].map((id) => championsById.get(id).name);
-  description.textContent = picker === 'collad'
-    ? 'Chọn tướng Collab theo trận, kể cả tướng chưa mua.'
-    : 'Tướng được chọn sẽ có mặt trong mọi đội hình đề xuất.';
+  description.textContent = selectionDescriptions[picker];
   if (picker === 'collad' && fixedNames.length) {
     description.append(` ${fixedNames.join(', ')} có Collab cố định.`);
   }
@@ -149,10 +172,16 @@ function renderSelection() {
 
 function renderValidation() {
   const message = byId('match-validation');
-  const invalid = match.lockedIds.length > match.level;
-  message.textContent = invalid ? 'Số tướng muốn giữ vượt quá số ô ở cấp hiện tại.' : '';
-  message.hidden = !invalid;
-  generateButton.disabled = invalid || Boolean(worker);
+  const slots = new Set(match.lockedIds.map((id) => championSlot(championsById.get(id))));
+  let error = '';
+  if (match.lockedIds.length > match.level) {
+    error = 'Số tướng muốn giữ vượt quá số ô ở cấp hiện tại.';
+  } else if (slots.size < match.lockedIds.length) {
+    error = 'Các biến thể loại trừ nhau không thể được giữ cùng lúc.';
+  }
+  message.textContent = error;
+  message.hidden = !error;
+  generateButton.disabled = Boolean(error || worker);
 }
 
 function setResultState(title, detail) {
@@ -180,7 +209,7 @@ function matchChanged() {
 }
 
 function toggleChampion(id) {
-  const key = picker === 'collad' ? 'colladIds' : 'lockedIds';
+  const key = selectionFields[picker];
   const ids = match[key];
   match[key] = ids.includes(id) ? ids.filter((saved) => saved !== id) : [...ids, id];
   renderSelection();
@@ -254,7 +283,10 @@ function renderTeam(team, index) {
     if (trait.id === colladId && !trait.reached) chip.classList.add('inactive-trait');
     traits.append(chip);
   }
-  if (colladTrait.next && collad.size >= colladTrait.next) {
+  const unlocked = new Set([...match.unlockedIds, ...match.lockedIds]);
+  const availableCollabSlots = new Set([...collad].map((id) => championsById.get(id))
+    .filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id)).map(championSlot));
+  if (colladTrait.next && availableCollabSlots.size >= colladTrait.next) {
     traits.append(make('li', 'next-trait', `Cần thêm ${colladTrait.next - colladTrait.count} cho mốc ${colladTrait.next} ${colladTrait.name}`));
   }
 
@@ -388,4 +420,4 @@ byId('download-set19').addEventListener('click', () => {
 
 renderDataset();
 setResultState('Chọn tướng cho trận này', 'Chọn Collab, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.');
-if (match.colladIds.length || match.lockedIds.length) generate();
+if (match.colladIds.length || match.lockedIds.length || match.unlockedIds.length) generate();

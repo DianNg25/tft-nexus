@@ -110,3 +110,46 @@ test('Set 19 retains K/DA milestones above the board size and distinguishes star
   assert.equal(trait(team, 'k-da').countBy, 'stars');
   assert.equal(trait(team, 'k-da').reached, 3);
 });
+
+test('unlockable champions only enter suggestions after being unlocked or kept', () => {
+  const match = { level: 7, mode: 'balanced', colladIds: [], lockedIds: [] };
+  const needsUnlock = new Set(set19Roster.champions.filter(({ unlockRequired }) => unlockRequired).map(({ id }) => id));
+  const teams = suggestTeams(set19Roster, match);
+  assert.equal(needsUnlock.size, 32);
+  assert.equal(teams.length, 3);
+  for (const team of teams) {
+    assert.ok(team.champions.every((id) => !needsUnlock.has(id)));
+    assert.ok(!needsUnlock.has(team.upgrade.champion));
+  }
+
+  const roster = parseRoster({
+    name: 'Unlock test',
+    maxLevel: 2,
+    traits: [{ id: 'collad', name: 'Collab', thresholds: [2] }],
+    champions: [
+      { id: 'a', name: 'A', cost: 1, role: 'tank', traits: [] },
+      { id: 'b', name: 'B', cost: 1, role: 'carry', traits: [], unlockRequired: true },
+    ],
+  });
+  assert.throws(() => suggestTeams(roster, { ...match, level: 2 }), /Chưa đủ tướng khả dụng/);
+  const [unlocked] = suggestTeams(roster, { ...match, level: 2, unlockedIds: ['b'] });
+  const [held] = suggestTeams(roster, { ...match, level: 2, lockedIds: ['b'] });
+  assert.deepEqual(unlocked.champions, ['a', 'b']);
+  assert.deepEqual(held.champions, ['a', 'b']);
+});
+
+test('a team, its next-level upgrade, and locked choices cannot combine the two Akalis', () => {
+  const match = {
+    level: 5, mode: 'balanced', colladIds: [], lockedIds: ['akali'], unlockedIds: ['akali-td'],
+  };
+  const teams = suggestTeams(set19Roster, match);
+  assert.equal(teams.length, 3);
+  for (const team of teams) {
+    assert.ok(!team.champions.includes('akali-td'));
+    assert.notEqual(team.upgrade.champion, 'akali-td');
+  }
+  assert.throws(
+    () => suggestTeams(set19Roster, { ...match, lockedIds: ['akali', 'akali-td'] }),
+    /biến thể loại trừ nhau/,
+  );
+});

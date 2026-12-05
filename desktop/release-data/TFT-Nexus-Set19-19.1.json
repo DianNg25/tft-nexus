@@ -465,7 +465,8 @@
       "traits": [
         "hyperpop",
         "frontman"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "lillia",
@@ -579,7 +580,8 @@
       "traits": [
         "beach-pop",
         "swiftstriker"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "camille",
@@ -661,7 +663,8 @@
       "traits": [
         "hyperpop",
         "choreographer"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "lux",
@@ -722,7 +725,8 @@
         "classical",
         "renegade",
         "trickshot"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "seraphine",
@@ -731,7 +735,8 @@
       "role": "carry",
       "traits": [
         "indie"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "tristana",
@@ -741,7 +746,8 @@
       "traits": [
         "hyperpop",
         "hitmaker"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "amumu",
@@ -811,7 +817,8 @@
       "traits": [
         "k-da",
         "renegade"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "galio",
@@ -892,7 +899,8 @@
       "traits": [
         "ionic-spark",
         "bodyguard"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "viego",
@@ -922,7 +930,8 @@
       "role": "tank",
       "traits": [
         "country"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "alune",
@@ -933,7 +942,8 @@
         "heartsteel",
         "manager",
         "prodigy"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "aurora",
@@ -983,7 +993,8 @@
       "traits": [
         "ionic-spark",
         "hitmaker"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "kayle",
@@ -993,7 +1004,8 @@
       "traits": [
         "pentakill",
         "swiftstriker"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "leona",
@@ -1044,7 +1056,8 @@
       "traits": [
         "classical",
         "frontman"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "vayne",
@@ -1054,7 +1067,8 @@
       "traits": [
         "rock",
         "trickshot"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "wukong",
@@ -1063,7 +1077,8 @@
       "role": "tank",
       "traits": [
         "gu-feng"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "xayah",
@@ -1083,7 +1098,8 @@
       "traits": [
         "true-damage",
         "slayer"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "yone",
@@ -1123,7 +1139,8 @@
       "traits": [
         "beach-pop",
         "juggernaut"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "akali",
@@ -1132,7 +1149,9 @@
       "role": "carry",
       "traits": [
         "k-da"
-      ]
+      ],
+      "unlockRequired": true,
+      "exclusiveGroup": "akali"
     },
     {
       "id": "akali-td",
@@ -1142,7 +1161,9 @@
       "traits": [
         "true-damage",
         "freestyle"
-      ]
+      ],
+      "unlockRequired": true,
+      "exclusiveGroup": "akali"
     },
     {
       "id": "aphelios",
@@ -1151,7 +1172,8 @@
       "role": "carry",
       "traits": [
         "heartsteel"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "dr-mundo",
@@ -1171,7 +1193,8 @@
       "traits": [
         "ionic-spark",
         "melodic-heart"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "janna",
@@ -1182,7 +1205,8 @@
         "windblessed",
         "gu-feng",
         "prodigy"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "lee-sin",
@@ -1191,7 +1215,8 @@
       "role": "carry",
       "traits": [
         "gu-feng"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "miss-fortune",
@@ -1210,7 +1235,8 @@
       "role": "carry",
       "traits": [
         "pentakill"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "nidalee",
@@ -1240,7 +1266,8 @@
       "traits": [
         "rock",
         "renegade"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "rell",
@@ -1260,7 +1287,8 @@
       "traits": [
         "beach-pop",
         "encore"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "teemo",
@@ -1270,7 +1298,8 @@
       "traits": [
         "hyperpop",
         "hype-man"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "twisted-fate",
@@ -1300,7 +1329,8 @@
       "traits": [
         "classical",
         "arcanist"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "zeri",
@@ -1319,7 +1349,8 @@
       "role": "carry",
       "traits": [
         "one-monster-band"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "rakan",
@@ -1329,7 +1360,8 @@
       "traits": [
         "boy-band",
         "choreographer"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "smeech",
@@ -1339,7 +1371,8 @@
       "traits": [
         "jazz",
         "slayer"
-      ]
+      ],
+      "unlockRequired": true
     },
     {
       "id": "sona",
@@ -1349,7 +1382,8 @@
       "traits": [
         "producer",
         "collad"
-      ]
+      ],
+      "unlockRequired": true
     }
   ],
   "notes": {
@@ -1359,5 +1393,6 @@
     "fixedCollab": [
       "sona"
     ]
-  }
+  },
+  "portraitSet": "tft-set-19"
 }
