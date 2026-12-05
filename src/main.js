@@ -3,6 +3,9 @@ import { augmentIcons, augmentTiers, bonusSlots, maxAugments, resolveAugments } 
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
+import { buildsForAugment, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
+import bundledMeta from './meta-snapshot.json';
+import gameAugmentIcons from './game-augment-icons.json';
 import PlannerWorker from './planner.worker.js?worker&inline';
 import { collabMembers, colladId, parseRoster, roles } from './roster.js';
 
@@ -65,6 +68,12 @@ let championsById;
 let traitNames;
 let traitSearchNames;
 let worker;
+let viewedAugment = null;
+let meta = null;
+let metaData = bundledMeta;
+let liveMeta = false;
+let pendingMeta;
+let lastMetaRequest = 0;
 
 const levelInput = byId('level');
 const modeInput = byId('mode');
@@ -142,7 +151,19 @@ function augmentIcon(augment) {
   const kind = augment.iconKind ?? (augment.emblem || augment.focusTrait ? 'trait' : 'utility');
   const mark = make('span', `augment-icon ${augment.tier}`);
   mark.setAttribute('aria-hidden', 'true');
-  mark.append(champion ? championMark(champion) : augmentIcons[kind]);
+  const gameIcon = roster.portraitSet === 'tft-set-19' ? gameAugmentIcons.icons[augment.id] : undefined;
+  if (gameIcon) {
+    const icon = make('img', 'stock-augment-icon');
+    icon.alt = '';
+    icon.decoding = 'async';
+    icon.src = gameIcon;
+    mark.append(icon);
+  } else if (roster.portraitSet === 'tft-set-19') {
+    mark.textContent = '—';
+    mark.title = 'Chưa xác minh được icon trong game';
+  } else {
+    mark.append(champion ? championMark(champion) : augmentIcons[kind]);
+  }
   return mark;
 }
 
@@ -164,14 +185,14 @@ function renderAugmentOptions() {
     const button = make('button', 'augment-option');
     button.type = 'button';
     button.dataset.augment = augment.id;
-    button.setAttribute('aria-pressed', selected.has(augment.id));
-    button.disabled = selected.size === maxAugments && !selected.has(augment.id);
+    button.setAttribute('aria-pressed', viewedAugment?.id === augment.id);
+    if (selected.has(augment.id)) button.classList.add('augment-selected');
     const info = make('span', 'augment-option-info');
     info.append(make('strong', '', augment.name));
     if (augment.englishName && augment.englishName !== augment.name) {
       info.append(make('small', 'augment-english', augment.englishName));
     }
-    info.append(make('small', 'augment-effect', effects.join(' · ') || 'Chưa có quy tắc xếp đội'));
+    if (effects.length) info.append(make('small', 'augment-effect', effects.join(' · ')));
     const tier = make('span', `augment-tier ${augment.tier}`, augmentTiers[augment.tier]);
     button.append(augmentIcon(augment), info, tier);
     return button;
@@ -185,7 +206,7 @@ function renderAugmentOptions() {
 
 function renderAugments() {
   const selected = resolveAugments(roster, match.augmentIds);
-  byId('augment-count').textContent = `${selected.length}/${maxAugments}`;
+  byId('augment-count').textContent = `${selected.length}/${maxAugments} lõi lọc`;
   pickedAugments.replaceChildren(...selected.map((augment) => {
     const button = make('button', 'pick augment-pick');
     button.append(augmentIcon(augment), make('span', '', `${augment.name} ×`));
@@ -195,7 +216,7 @@ function renderAugments() {
     button.title = augmentEffects(augment).join(' · ') || 'Chưa có quy tắc tính đội hình';
     return button;
   }));
-  if (!selected.length) pickedAugments.append(make('span', 'none-selected', 'Chưa chọn lõi'));
+
   renderAugmentOptions();
 }
 
@@ -302,6 +323,10 @@ function cancelGeneration() {
 }
 
 function matchChanged() {
+  const wasPreviewing = Boolean(viewedAugment);
+  viewedAugment = null;
+  if (wasPreviewing) renderAugmentOptions();
+  byId('meta-tools').hidden = true;
   cancelGeneration();
   save();
   renderValidation();
@@ -318,6 +343,7 @@ function toggleChampion(id) {
 
 function renderDataset() {
   roster = imported ?? set19Roster;
+  meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster) : null;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
   traitSearchNames = new Map(roster.traits.map(({ id, name, englishName }) => [id, [name, englishName ?? '']]));
@@ -326,7 +352,7 @@ function renderDataset() {
   byId('dataset').textContent = roster.name;
   byId('use-set19').hidden = !imported;
   byId('augment-setup').hidden = !roster.augments.length;
-  byId('augment-picker').open = false;
+  byId('augment-picker').open = roster.augments.length > 0;
   augmentSearch.value = '';
   augmentTier = 'all';
   augmentLimit = augmentPageSize;
@@ -344,19 +370,19 @@ function renderDataset() {
   renderValidation();
 }
 
-function renderTeam(team, index) {
+function renderTeam(team, index, settings) {
   const card = make('article', 'panel lineup');
   const header = make('div', 'lineup-heading');
   const title = index === 0 ? 'Phù hợp nhất' : `Phương án ${index + 1}`;
   const titleNode = make('h3', '', title);
-  const extra = team.champions.length - match.level;
+  const extra = team.champions.length - settings.level;
   const slots = extra ? ` · ${team.champions.length} ô` : '';
-  const meta = make('span', 'lineup-meta', `Cấp ${match.level}${slots} · ${team.cost} vàng`);
+  const meta = make('span', 'lineup-meta', `Cấp ${settings.level}${slots} · ${team.cost} vàng`);
   header.append(titleNode, meta);
 
   const units = make('ul', 'lineup-units');
-  const collad = collabMembers(roster, match.colladIds);
-  const locked = new Set(match.lockedIds);
+  const collad = collabMembers(roster, settings.colladIds);
+  const locked = new Set(settings.lockedIds);
   const tankFirst = (id) => Number(championsById.get(id).role === 'tank');
   const sorted = [...team.champions].sort((a, b) =>
     tankFirst(b) - tankFirst(a) || Number(collad.has(b)) - Number(collad.has(a)),
@@ -401,7 +427,7 @@ function renderTeam(team, index) {
     if (trait.id === colladId && !trait.reached) chip.classList.add('inactive-trait');
     traits.append(chip);
   }
-  const unlocked = new Set([...match.unlockedIds, ...match.lockedIds]);
+  const unlocked = new Set([...settings.unlockedIds, ...settings.lockedIds]);
   const availableCollabSlots = new Set([...collad].map((id) => championsById.get(id))
     .filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id)).map(championSlot));
   if (colladTrait.next && availableCollabSlots.size >= colladTrait.next) {
@@ -431,23 +457,23 @@ function renderTeam(team, index) {
         `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
       description.append(make('span', '', ` · ${items.join(' · ')}`));
     }
-    upgrade.append(make('strong', '', `Cấp ${match.level + 1}`), description);
+    upgrade.append(make('strong', '', `Cấp ${settings.level + 1}`), description);
     card.append(upgrade);
   }
   return card;
 }
 
-function renderTeams(teams) {
-  suggestions.replaceChildren(...teams.map(renderTeam));
-  const augments = resolveAugments(roster, match.augmentIds);
+function renderTeams(teams, settings, preview) {
+  suggestions.replaceChildren(...teams.map((team, index) => renderTeam(team, index, settings)));
+  const augments = resolveAugments(roster, settings.augmentIds);
   const applied = augments.filter((augment) => augmentEffects(augment).length);
   const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
-  byId('results-caption').textContent = `${teams.length} phương án · ${modeLabel(match.mode)}${detail}`;
+  byId('results-caption').textContent = `${teams.length} phương án · ${preview ? 'Tính từ lõi' : modeLabel(settings.mode)}${detail}`;
   byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
 }
 
-function generate({ showResults = false } = {}) {
-  if (generateButton.disabled) return;
+function generate({ showResults = false, settings = match, preview = false } = {}) {
+  if (!preview && generateButton.disabled) return;
   cancelGeneration();
   setResultState('Đang tìm đội hình…', 'Đang tính các mốc tộc/hệ và số ô đội hình.');
   suggestions.setAttribute('aria-busy', 'true');
@@ -469,19 +495,149 @@ function generate({ showResults = false } = {}) {
       }
       cancelGeneration();
       renderValidation();
-      renderTeams(data.teams);
-      if (showResults && window.matchMedia('(max-width: 700px)').matches) {
-        const heading = byId('results-title');
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start' });
-      }
+      renderTeams(data.teams, settings, preview);
+      if (showResults) revealResults();
     });
     worker.addEventListener('error', () => failed('Hãy thử tải lại trang rồi tính lại.'));
-    worker.postMessage({ roster, match });
+    worker.postMessage({ roster, match: settings });
   } catch {
     failed('Trình duyệt chưa khởi động được bộ tính đội hình.');
   }
 }
+
+function revealResults() {
+  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  const heading = byId('results-title');
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start' });
+}
+
+function renderMetaBuild(build) {
+  const card = make('article', 'panel lineup');
+  const heading = make('div', 'lineup-heading');
+  const average = build.avg.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+  heading.append(make('h3', '', build.name),
+    make('span', 'lineup-meta', `${build.champions.length} ô · Hạng TB ${average}`));
+  const units = make('ul', 'lineup-units');
+  for (const id of build.champions) {
+    const champion = championsById.get(id);
+    const unit = make('li', 'lineup-unit');
+    unit.append(championMark(champion), make('span', '', champion.name));
+    units.append(unit);
+  }
+  const games = build.augmentGames
+    ? `${build.augmentGames.toLocaleString('vi-VN')} trận có lõi này trong mẫu`
+    : `${build.games.toLocaleString('vi-VN')} trận của đội hình · Thống kê chung`;
+  card.append(heading, units, make('p', 'lineup-meta', games));
+  if (build.carry && build.items.length) {
+    card.append(make('p', 'emblem-plan', `${build.carry} · ${build.items.join(' · ')}`));
+  }
+  return card;
+}
+
+function renderMetaSizes(value = 0) {
+  const sizes = [...new Set(meta?.comps.map(({ champions }) => champions.length) ?? [])].sort((a, b) => a - b);
+  const select = byId('meta-size');
+  select.replaceChildren(new Option('Tất cả', '0'),
+    ...sizes.map((slots) => new Option(`${slots} ô`, String(slots))));
+  select.value = sizes.includes(value) ? String(value) : '0';
+}
+
+function renderAugmentBuilds({ showResults = false } = {}) {
+  if (!viewedAugment) return;
+  cancelGeneration();
+  renderValidation();
+  const size = Number(byId('meta-size').value);
+  const builds = buildsForAugment(meta, roster, viewedAugment, size);
+  const status = byId('meta-status');
+  if (meta) {
+    const date = new Intl.DateTimeFormat('vi-VN', {
+      dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh',
+    }).format(new Date(meta.updated));
+    const stale = Date.now() - Date.parse(meta.updated) > 24 * 60 * 60 * 1000;
+    status.textContent = `Patch ${meta.patch} · ${liveMeta ? 'Nguồn trực tuyến' : 'Bản đã lưu'} · ${date} (giờ VN)${stale ? ' · Có thể đã cũ' : ''}`;
+  } else {
+    status.textContent = 'Chưa có dữ liệu meta cho bộ tướng đang dùng.';
+  }
+
+  if (builds.length) {
+    suggestions.replaceChildren(...builds.map(renderMetaBuild));
+    const matched = builds.some(({ augmentGames }) => augmentGames);
+    const compatible = builds.some(({ fit }) => fit > 0);
+    const method = matched ? 'Có thống kê dùng lõi' : compatible ? 'Ghép theo tướng hoặc tộc/hệ' : 'Meta chung của patch';
+    byId('results-caption').textContent = `${builds.length} đội hình · ${method}`;
+    byId('result-status').textContent = `Đã tìm thấy ${builds.length} đội hình.`;
+    if (showResults) revealResults();
+    return;
+  }
+
+  if (size) {
+    setResultState('Chưa có đội hình phù hợp', 'Bỏ lọc số ô để xem thêm phương án.');
+    return;
+  }
+
+  const settings = { ...starterMatch(roster), augmentIds: [viewedAugment.id] };
+  generate({ showResults, settings, preview: true });
+}
+
+function refreshMeta() {
+  if (pendingMeta || Date.now() - lastMetaRequest < metaInterval || roster.portraitSet !== 'tft-set-19') return;
+  lastMetaRequest = Date.now();
+  pendingMeta = fetch(metaSource, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    .then((response) => {
+      if (!response.ok) throw new Error('Nguồn meta tạm thời không phản hồi.');
+      return response.json();
+    })
+    .then((data) => {
+      if (roster.portraitSet !== 'tft-set-19') return;
+      const updated = parseMeta(data, roster);
+      if (updated && (!meta || Date.parse(updated.updated) >= Date.parse(meta.updated))) {
+        meta = updated;
+        metaData = data;
+        liveMeta = true;
+        if (viewedAugment) {
+          renderMetaSizes(Number(byId('meta-size').value));
+          renderAugmentBuilds();
+        }
+      }
+    })
+    .catch(() => {
+      liveMeta = false;
+      if (viewedAugment) renderAugmentBuilds();
+    })
+    .finally(() => { pendingMeta = null; });
+}
+
+function openAugment(id) {
+  viewedAugment = roster.augments.find((augment) => augment.id === id);
+  if (!viewedAugment) return;
+  byId('meta-tools').hidden = false;
+  byId('meta-augment').textContent = viewedAugment.name;
+  byId('meta-source').href = metaProject;
+  byId('meta-source').hidden = roster.portraitSet !== 'tft-set-19';
+  renderMetaSizes();
+  const apply = byId('apply-meta-augment');
+  apply.disabled = match.augmentIds.length >= maxAugments && !match.augmentIds.includes(id);
+  renderAugmentOptions();
+  augmentOptions.querySelector(`[data-augment="${id}"]`)?.focus();
+  renderAugmentBuilds({ showResults: true });
+  refreshMeta();
+}
+
+byId('meta-size').addEventListener('change', () => renderAugmentBuilds());
+byId('apply-meta-augment').addEventListener('click', () => {
+  if (!viewedAugment) return;
+  if (!match.augmentIds.includes(viewedAugment.id)) {
+    toggleAugment(viewedAugment.id);
+  } else {
+    matchChanged();
+  }
+  renderAugmentOptions();
+  generate({ showResults: true });
+});
+window.setInterval(() => {
+  if (viewedAugment && document.visibilityState === 'visible') refreshMeta();
+}, metaInterval);
 
 document.querySelector('.switcher').addEventListener('change', (event) => {
   picker = event.target.value;
@@ -522,8 +678,7 @@ byId('more-augments').addEventListener('click', () => {
 augmentOptions.addEventListener('click', (event) => {
   const option = event.target.closest('button[data-augment]');
   if (!option) return;
-  toggleAugment(option.dataset.augment);
-  (augmentOptions.querySelector(`button[data-augment="${option.dataset.augment}"]:enabled`) ?? augmentSearch).focus();
+  openAugment(option.dataset.augment);
 });
 pickedAugments.addEventListener('click', (event) => {
   const chip = event.target.closest('button[data-augment]');
@@ -539,7 +694,12 @@ modeInput.addEventListener('change', () => {
   match.mode = modeInput.value;
   matchChanged();
 });
-generateButton.addEventListener('click', () => generate({ showResults: true }));
+generateButton.addEventListener('click', () => {
+  viewedAugment = null;
+  byId('meta-tools').hidden = true;
+  renderAugmentOptions();
+  generate({ showResults: true });
+});
 byId('reset-match').addEventListener('click', () => {
   match = starterMatch(roster);
   notify('');
@@ -587,5 +747,5 @@ byId('download-set19').addEventListener('click', () => {
 });
 
 renderDataset();
-setResultState('Chọn tướng cho trận này', `Chọn ${traitNames.get(colladId)}, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.`);
+setResultState('Xem đội hình theo lõi', 'Bấm vào một lõi để xem đội hình, hoặc nhập thiết lập trận để tạo gợi ý riêng.');
 if (match.colladIds.length || match.lockedIds.length || match.unlockedIds.length || match.augmentIds.length) generate();

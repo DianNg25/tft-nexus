@@ -30,7 +30,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm r
 1. Chọn cấp hiện tại và các tướng Collab của trận.
 2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
 3. Trong **Đã mở khóa**, đánh dấu các tướng mà bạn đã mở khóa trong trận. Khi đánh dấu một tướng ở **Tướng muốn giữ**, app tính tướng đó là đã mở khóa.
-4. Mở **Chọn lõi** và thêm tối đa ba lõi bạn đã lấy. Tìm bằng tên Việt, tên Anh hoặc tộc/hệ, và lọc theo bậc lõi.
+4. Bấm vào một lõi trong **Đội hình theo lõi** để xem build ngay. Có thể lọc số ô sau, hoặc dùng **Lọc theo trận hiện tại** để thêm lõi vào tối đa ba lõi đang dùng cho bàn của bạn.
 5. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
 6. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
 
@@ -38,13 +38,19 @@ App tính mốc Collab bằng số tướng có mặt trong đội hình và thu
 
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt là bản dịch của TFT Nexus, còn tên tiếng Anh có thể dùng để đối chiếu với client. Biểu tượng do app hiển thị theo loại và bậc. Lõi riêng của tướng dùng chân dung tướng. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt là bản dịch của TFT Nexus, còn tên tiếng Anh có thể dùng để đối chiếu với client. App dùng icon game đã ghép theo danh mục mùa 19 từ CommunityDragon và CDN MetaTFT. Icon được đóng gói offline. Lõi chưa xác minh được icon hiển thị dấu gạch. Có 73 lõi tác động đến bộ xếp đội hiện tại:
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
 - **Lõi định hướng:** app tăng ưu tiên cho tướng, nhóm giá vàng hoặc tộc/hệ phù hợp. Đây là điểm ưu tiên để xếp hạng đội hình; app chưa mô phỏng giao tranh.
 
 Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trận, có ghi chú ở bộ chọn. App chưa suy ra Ấn ngẫu nhiên, điều kiện theo vòng, sát thương hay lợi tức vàng.
+
+## Đội hình meta
+
+Bấm một lõi để xem đội hình ngay. App dùng [nguồn thống kê cộng đồng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo), hiện patch và giờ dữ liệu, kiểm tra nguồn khi mở phần xem lõi và kiểm tra lại mỗi 15 phút trong lúc phần này đang mở. Khi mất mạng, app vẫn có snapshot đi kèm.
+
+Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn chỉ có thống kê chung, app ghép đội hình theo tướng và tộc/hệ phù hợp, hoặc đánh dấu kết quả là meta chung của patch. Khi thiếu đội hình phù hợp, app sinh phương án theo quy tắc của lõi. Các bộ lọc của bàn hiện tại được áp dụng khi chọn **Lọc theo trận hiện tại**.
 
 ## Dữ liệu mùa
 

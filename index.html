@@ -55,12 +55,12 @@
 
           <section id="augment-setup" class="augment-setup" aria-labelledby="augments-title" hidden>
             <div class="augment-heading">
-              <h3 id="augments-title">Lõi đã chọn</h3>
+              <h3 id="augments-title">Đội hình theo lõi</h3>
               <span id="augment-count"></span>
             </div>
-            <div class="picked" id="picked-augments"></div>
+            <div class="picked" id="picked-augments" aria-label="Lõi dùng để lọc theo trận"></div>
             <details id="augment-picker">
-              <summary class="button outline">Chọn lõi</summary>
+              <summary class="button outline">Danh sách lõi</summary>
               <label class="search-label">
                 <span class="sr-only">Tìm lõi theo tên hoặc tộc/hệ</span>
                 <span class="search-icon" aria-hidden="true"></span>
@@ -112,6 +112,16 @@
               <p id="results-caption">Các phương án cho trận hiện tại.</p>
             </div>
           </div>
+          <section id="meta-tools" class="meta-tools panel" aria-label="Bộ lọc đội hình meta" hidden>
+            <div class="meta-heading">
+              <div><h3 id="meta-augment"></h3><p id="meta-status"></p></div>
+              <a class="button quiet" id="meta-source" target="_blank" rel="noopener noreferrer">Nguồn meta</a>
+            </div>
+            <div class="meta-filters">
+              <label>Số ô <select id="meta-size"><option value="0">Tất cả</option></select></label>
+              <button id="apply-meta-augment" class="button outline" type="button">Lọc theo trận hiện tại</button>
+            </div>
+          </section>
           <p id="result-status" class="sr-only" role="status"></p>
           <div id="suggestions" class="suggestions"></div>
         </section>

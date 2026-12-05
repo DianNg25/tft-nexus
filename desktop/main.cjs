@@ -1,5 +1,5 @@
 const path = require('node:path');
-const { app, BrowserWindow, session } = require('electron');
+const { app, BrowserWindow, session, shell } = require('electron');
 
 function createWindow() {
   const window = new BrowserWindow({
@@ -17,7 +17,12 @@ function createWindow() {
     },
   });
 
-  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  window.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === 'https://github.com/clutch-ai1/claudeTFTmeloo') {
+      shell.openExternal(url).catch(console.error);
+    }
+    return { action: 'deny' };
+  });
   window.webContents.on('will-navigate', (event) => event.preventDefault());
   return window.loadFile(path.join(__dirname, 'index.html'));
 }

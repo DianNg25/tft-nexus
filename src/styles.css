@@ -199,3 +199,16 @@ footer .quiet { font-size: 12px; }
 .results .section-heading h2 { scroll-margin-top: 12px; }
 .emblem-plan { margin: 8px 0 0; color: #f1d59a; font-size: 12px; }
 .lineup-unit.has-emblem { border-color: #ad8245; }
+
+.stock-augment-icon { width: 100%; height: 100%; object-fit: contain; }
+.augment-option .stock-augment-icon { width: 33px; height: 33px; }
+.augment-option .augment-icon { width: 38px; height: 38px; }
+.augment-option.augment-selected .augment-icon { outline: 1px solid #d6a75b; }
+.meta-tools { padding: 12px; margin: 0 0 12px; }
+.meta-heading, .meta-filters { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.meta-heading h3 { margin: 0 0 4px; font-size: 15px; }
+.meta-heading p { color: var(--muted); font-size: 12px; }
+.meta-heading a { text-decoration: none; }
+.meta-filters { justify-content: flex-start; margin-top: 9px; }
+.meta-filters label { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+.meta-filters select { padding-block: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; }
