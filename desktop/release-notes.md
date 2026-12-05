@@ -1,3 +1,9 @@
+## Tên tộc/hệ tiếng Việt
+
+Tên tộc/hệ mùa 19 được Việt hóa ở danh sách tướng, đội hình gợi ý và chú thích Ấn. Có thể tìm bằng cả tiếng Việt và tiếng Anh. Các tên riêng như K/DA, Heartsteel và Pentakill dùng tên gốc.
+
+Nếu app vẫn dùng tệp JSON từng nhập, chọn **Dùng dữ liệu mùa 19** để chuyển sang bản tiếng Việt đi kèm.
+
 ## Build đội hình theo lõi đã chọn
 
 - Chọn tối đa 3 lõi mùa 19, patch 19.1. App có 368 tên lõi, trong đó 73 lõi có quy tắc dùng khi xếp đội.

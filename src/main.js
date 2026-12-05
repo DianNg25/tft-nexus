@@ -10,7 +10,6 @@ const storageKey = 'tft-nexus-v1';
 const byId = (id) => document.getElementById(id);
 const selectionFields = { collad: 'colladIds', locked: 'lockedIds', unlocked: 'unlockedIds' };
 const selectionDescriptions = {
-  collad: 'Chọn tướng Collab theo trận, kể cả tướng chưa mua.',
   locked: 'Tướng được chọn sẽ có mặt trong mọi đội hình đề xuất.',
   unlocked: 'Đánh dấu tướng bạn đã mở khóa trong trận để đưa họ vào các gợi ý.',
 };
@@ -61,6 +60,7 @@ let picker = 'collad';
 let roster;
 let championsById;
 let traitNames;
+let traitSearchNames;
 let worker;
 
 const levelInput = byId('level');
@@ -120,6 +120,10 @@ function normalized(text) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replaceAll('đ', 'd').trim();
 }
 
+function modeLabel(mode) {
+  return mode === 'collad' ? `Ưu tiên ${traitNames.get(colladId)}` : modes[mode];
+}
+
 function augmentEffects(augment) {
   const effects = [];
   if (augment.emblem) effects.push(`Ấn ${traitNames.get(augment.emblem)}`);
@@ -134,8 +138,10 @@ function renderAugmentOptions() {
   const query = normalized(augmentSearch.value);
   const selected = new Set(match.augmentIds);
   const matches = roster.augments.map((augment) => ({ augment, effects: augmentEffects(augment) }))
-    .filter(({ augment, effects }) =>
-      normalized([augment.name, augmentTiers[augment.tier], ...effects].join(' ')).includes(query))
+    .filter(({ augment, effects }) => {
+      const aliases = [augment.emblem, augment.focusTrait].flatMap((id) => traitSearchNames.get(id) ?? []);
+      return normalized([augment.name, augmentTiers[augment.tier], ...effects, ...aliases].join(' ')).includes(query);
+    })
     .sort((a, b) => Number(selected.has(b.augment.id)) - Number(selected.has(a.augment.id)) ||
       Number(b.effects.length > 0) - Number(a.effects.length > 0) ||
       a.augment.name.localeCompare(b.augment.name));
@@ -192,7 +198,7 @@ function renderRoster() {
     unlocked: (champion) => champion.unlockRequired,
   };
   const available = roster.champions.filter((champion) => {
-    const labels = champion.traits.map((id) => traitNames.get(id));
+    const labels = champion.traits.flatMap((id) => traitSearchNames.get(id));
     return matchesPicker[picker](champion) &&
       normalized([champion.name, ...labels].join(' ')).includes(query);
   });
@@ -220,9 +226,12 @@ function renderSelection() {
   byId('unlocked-count').textContent = match.unlockedIds.length;
   const description = byId('picker-description');
   const fixedNames = [...collabMembers(roster, [])].map((id) => championsById.get(id).name);
-  description.textContent = selectionDescriptions[picker];
+  const traitName = traitNames.get(colladId);
+  description.textContent = picker === 'collad'
+    ? `Chọn tướng ${traitName} theo trận, kể cả tướng chưa mua.`
+    : selectionDescriptions[picker];
   if (picker === 'collad' && fixedNames.length) {
-    description.append(` ${fixedNames.join(', ')} có Collab cố định.`);
+    description.append(` ${fixedNames.join(', ')} có ${traitName} cố định.`);
   }
   pickedList.replaceChildren(...ids.map((id) => {
     const name = championsById.get(id).name;
@@ -290,6 +299,9 @@ function renderDataset() {
   roster = imported ?? set19Roster;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
+  traitSearchNames = new Map(roster.traits.map(({ id, name, englishName }) => [id, [name, englishName ?? '']]));
+  byId('collad-picker-name').textContent = `${traitNames.get(colladId)} trong trận`;
+  modeInput.querySelector('option[value="collad"]').textContent = modeLabel('collad');
   byId('dataset').textContent = roster.name;
   byId('use-set19').hidden = !imported;
   byId('augment-setup').hidden = !roster.augments.length;
@@ -331,7 +343,7 @@ function renderTeam(team, index) {
     const notes = [roles[champion.role]];
     if (collad.has(id)) {
       unit.classList.add('is-collad');
-      notes.push('Collab');
+      notes.push(traitNames.get(colladId));
     }
     const emblems = team.emblemHolders.filter(({ champion }) => champion === id)
       .map(({ trait }) => traitNames.get(trait));
@@ -406,7 +418,7 @@ function renderTeams(teams) {
   const augments = resolveAugments(roster, match.augmentIds);
   const applied = augments.filter((augment) => augmentEffects(augment).length);
   const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
-  byId('results-caption').textContent = `${teams.length} phương án · ${modes[match.mode]}${detail}`;
+  byId('results-caption').textContent = `${teams.length} phương án · ${modeLabel(match.mode)}${detail}`;
   byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
 }
 
@@ -529,5 +541,5 @@ byId('download-set19').addEventListener('click', () => {
 });
 
 renderDataset();
-setResultState('Chọn tướng cho trận này', 'Chọn Collab, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.');
+setResultState('Chọn tướng cho trận này', `Chọn ${traitNames.get(colladId)}, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.`);
 if (match.colladIds.length || match.lockedIds.length || match.unlockedIds.length || match.augmentIds.length) generate();

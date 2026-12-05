@@ -72,7 +72,7 @@ select { padding: 0 9px; }
 .switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; border: 1px solid var(--line); border-radius: 9px; background: #12121c; margin: 0; padding: 4px; min-inline-size: 0; }
 .switcher label { position: relative; min-width: 0; }
 .switcher input { position: absolute; opacity: 0; }
-.switcher span { display: flex; justify-content: center; gap: 6px; align-items: center; text-align: center; min-height: 32px; padding: 4px; font-weight: 650; font-size: 12px; color: #b4b0ca; border-radius: 6px; cursor: pointer; }
+.switcher label > span { display: flex; justify-content: center; gap: 6px; align-items: center; text-align: center; min-height: 32px; padding: 4px; font-weight: 650; font-size: 12px; color: #b4b0ca; border-radius: 6px; cursor: pointer; }
 .switcher b { min-width: 18px; border-radius: 5px; padding: 1px 3px; background: #343044; font-size: 11px; }
 .switcher input:checked + span { background: #322847; color: #ede5ff; }
 .switcher input:focus-visible + span { outline: 2px solid #d8caff; }

@@ -1,6 +1,6 @@
 # TFT Nexus
 
-Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collab của từng trận. Bạn chọn toàn bộ tướng Collab xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
+Web app tiếng Việt gợi ý đội hình từ danh sách tướng Cộng Tác của từng trận. Bạn chọn toàn bộ tướng Cộng Tác xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
 
 ## Tải app
 
@@ -27,14 +27,14 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm r
 
 ## Sử dụng
 
-1. Chọn cấp hiện tại và các tướng Collab của trận.
+1. Chọn cấp hiện tại và các tướng Cộng Tác của trận.
 2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
 3. Trong **Đã mở khóa**, đánh dấu các tướng mà bạn đã mở khóa trong trận. Khi đánh dấu một tướng ở **Tướng muốn giữ**, app tính tướng đó là đã mở khóa.
 4. Mở **Chọn lõi** và thêm tối đa ba lõi bạn đã lấy. Tìm theo tên hoặc tộc/hệ.
-5. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
+5. Chọn **Cân bằng** hoặc **Ưu tiên Cộng Tác**, rồi bấm **Gợi ý đội hình**.
 6. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
 
-App tính mốc Collab bằng số tướng có mặt trong đội hình và thuộc danh sách Collab của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
+App tính mốc Cộng Tác bằng số tướng có mặt trong đội hình và thuộc danh sách Cộng Tác của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
 
 ## Gợi ý theo lõi
 
@@ -48,7 +48,7 @@ Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trậ
 
 ## Dữ liệu mùa
 
-App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ giữ theo nguồn tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
+App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ được Việt hóa theo [bảng tham khảo cộng đồng](https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html), với một số cách dịch bổ sung cho giao diện. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Cộng Tác cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
 
 Ảnh chân dung tướng thuộc Riot Games. App đóng gói ảnh từ [snapshot ảnh mùa 19 của claudeTFTmeloo](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units) để hiển thị cả khi offline. TFT Nexus là công cụ cộng đồng.
 
@@ -59,7 +59,7 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
   "name": "Mùa tùy chỉnh",
   "maxLevel": 2,
   "traits": [
-    { "id": "collad", "name": "Collab", "thresholds": [2] },
+    { "id": "collad", "name": "Cộng Tác", "englishName": "Collab", "thresholds": [2] },
     { "id": "ho-ve", "name": "Hộ Vệ", "thresholds": [2] }
   ],
   "champions": [
@@ -71,8 +71,8 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 
 - `maxLevel` từ 2 đến 12. Danh sách cần ít nhất `maxLevel` tướng và tối đa 120 tướng.
 - Mỗi id tộc/hệ và id tướng phải duy nhất trong danh sách tương ứng. Dùng chữ thường không dấu, số, dấu gạch ngang hoặc dấu gạch dưới.
-- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ cố định, gồm cả `collad` nếu tướng luôn thuộc Collab. Có thể khai báo `countBy: "stars"` cho các tộc/hệ tính theo tổng sao.
-- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collab.
+- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ cố định, gồm cả `collad` nếu tướng luôn thuộc Cộng Tác. Có thể khai báo `englishName` làm tên tìm kiếm bổ sung. Có thể khai báo `countBy: "stars"` cho các tộc/hệ tính theo tổng sao.
+- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Cộng Tác.
 
 - `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
 

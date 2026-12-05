@@ -3,7 +3,7 @@ import { colladId } from './roster.js';
 
 export const modes = {
   balanced: 'Cân bằng',
-  collad: 'Ưu tiên Collab',
+  collad: 'Ưu tiên Cộng Tác',
 };
 
 const beamWidth = 64;
@@ -31,7 +31,7 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
   const known = new Map(roster.champions.map((champion) => [champion.id, champion]));
   if (locked.size > size || [...locked].some((id) => !known.has(id)) ||
       [...collad].some((id) => !known.get(id)?.colladEligible)) {
-    throw new Error('Kiểm tra danh sách Collab và số tướng muốn giữ.');
+    throw new Error('Kiểm tra danh sách Cộng Tác và số tướng muốn giữ.');
   }
 
   const lockedSlots = [...locked].map((id) => championSlot(known.get(id)));

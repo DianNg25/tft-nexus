@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101019">
-    <meta name="description" content="Lên đội hình TFT theo danh sách Collab của từng trận.">
+    <meta name="description" content="Lên đội hình TFT theo danh sách Cộng Tác của từng trận.">
     <title>TFT Nexus — Công cụ lên đội hình</title>
   </head>
   <body>
@@ -26,7 +26,7 @@
         <div class="intro-copy">
           <span class="dataset" id="dataset"></span>
           <h1 id="page-title">Xây đội hình<br><em>theo trận.</em></h1>
-          <p>Chọn tướng Collab của trận để tìm đội hình, xem mốc tộc/hệ và lên kế hoạch cho cấp tiếp theo.</p>
+          <p>Chọn tướng Cộng Tác của trận để tìm đội hình, xem mốc tộc/hệ và lên kế hoạch cho cấp tiếp theo.</p>
         </div>
         <div class="intro-art" aria-hidden="true">
           <span class="orbit orbit-outer"></span><span class="orbit orbit-inner"></span>
@@ -50,7 +50,7 @@
             <label>Cấp hiện tại<select id="level"></select></label>
             <label>Cách xếp hạng<select id="mode">
               <option value="balanced">Cân bằng</option>
-              <option value="collad">Ưu tiên Collab</option>
+              <option value="collad">Ưu tiên Cộng Tác</option>
             </select></label>
           </div>
 
@@ -75,7 +75,7 @@
           <div class="selection">
             <fieldset class="switcher">
               <legend class="sr-only">Danh sách tướng đang chỉnh</legend>
-              <label><input type="radio" name="picker" value="collad" checked><span>Collab trong trận <b id="collad-count"></b></span></label>
+              <label><input type="radio" name="picker" value="collad" checked><span><span id="collad-picker-name">Cộng Tác trong trận</span> <b id="collad-count"></b></span></label>
               <label><input type="radio" name="picker" value="locked"><span>Tướng muốn giữ <b id="locked-count"></b></span></label>
               <label><input type="radio" name="picker" value="unlocked"><span>Đã mở khóa <b id="unlocked-count"></b></span></label>
             </fieldset>

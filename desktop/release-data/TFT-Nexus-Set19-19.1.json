@@ -4,66 +4,75 @@
   "traits": [
     {
       "id": "freestyle",
-      "name": "Freestyle",
+      "name": "Ứng Biến",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Freestyle"
     },
     {
       "id": "country",
-      "name": "Country",
+      "name": "Nhạc Đồng Quê",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Country"
     },
     {
       "id": "emo",
-      "name": "Emo",
+      "name": "Nhạc Emo",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Emo"
     },
     {
       "id": "one-monster-band",
-      "name": "One Monster Band",
+      "name": "Quái Vật Độc Tấu",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "One Monster Band"
     },
     {
       "id": "record-mogul",
-      "name": "Record Mogul",
+      "name": "Hãng Đĩa",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Record Mogul"
     },
     {
       "id": "synthwave",
-      "name": "Synthwave",
+      "name": "Nhạc Synthwave",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Synthwave"
     },
     {
       "id": "melodic-heart",
-      "name": "Melodic Heart",
+      "name": "Du Dương",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Melodic Heart"
     },
     {
       "id": "windblessed",
-      "name": "Windblessed",
+      "name": "Ân Phong",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Windblessed"
     },
     {
       "id": "composer",
-      "name": "Composer",
+      "name": "Nhà Soạn Nhạc",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Composer"
     },
     {
       "id": "8-bit",
@@ -74,150 +83,169 @@
     },
     {
       "id": "mariachi",
-      "name": "Mariachi",
+      "name": "Nhạc Mariachi",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Mariachi"
     },
     {
       "id": "disco",
-      "name": "Disco",
+      "name": "Nhạc Disco",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Disco"
     },
     {
       "id": "boy-band",
-      "name": "Boy Band",
+      "name": "Ban Nhạc Nam",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Boy Band"
     },
     {
       "id": "beat-master",
-      "name": "Beat Master",
+      "name": "Phối Nhịp",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Beat Master"
     },
     {
       "id": "indie",
-      "name": "Indie",
+      "name": "Ca Sĩ Độc Lập",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Indie"
     },
     {
       "id": "rising-star",
-      "name": "Rising Star",
+      "name": "Tân Binh",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Rising Star"
     },
     {
       "id": "superstar",
-      "name": "Superstar",
+      "name": "Siêu Sao",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Superstar"
     },
     {
       "id": "producer",
-      "name": "Producer",
+      "name": "Nhà Sản Xuất",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Producer"
     },
     {
       "id": "hype-man",
-      "name": "Hype Man",
+      "name": "Khuấy Động",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Hype Man"
     },
     {
       "id": "tango",
-      "name": "Tango",
+      "name": "Nhạc Tango",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Tango"
     },
     {
       "id": "goth",
-      "name": "Goth",
+      "name": "Nhạc Goth",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Goth"
     },
     {
       "id": "arcanist",
-      "name": "Arcanist",
+      "name": "Pháp Sư",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Arcanist"
     },
     {
       "id": "bodyguard",
-      "name": "Bodyguard",
+      "name": "Vệ Sĩ",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Bodyguard"
     },
     {
       "id": "choreographer",
-      "name": "Choreographer",
+      "name": "Biên Đạo",
       "thresholds": [
         2,
         3,
         4,
         5
-      ]
+      ],
+      "englishName": "Choreographer"
     },
     {
       "id": "collad",
-      "name": "Collab",
+      "name": "Cộng Tác",
       "thresholds": [
         3,
         5
-      ]
+      ],
+      "englishName": "Collab"
     },
     {
       "id": "rock",
-      "name": "Rock",
+      "name": "Nhạc Rock",
       "thresholds": [
         3,
         4,
         5,
         7
-      ]
+      ],
+      "englishName": "Rock"
     },
     {
       "id": "edm",
-      "name": "EDM",
+      "name": "Nhạc Điện Tử",
       "thresholds": [
         2
-      ]
+      ],
+      "englishName": "EDM"
     },
     {
       "id": "encore",
-      "name": "Encore",
+      "name": "Diễn Thêm",
       "thresholds": [
         2,
         4
-      ]
+      ],
+      "englishName": "Encore"
     },
     {
       "id": "frontman",
-      "name": "Frontman",
+      "name": "Hát Chính",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Frontman"
     },
     {
       "id": "hyperpop",
@@ -241,20 +269,22 @@
     },
     {
       "id": "gu-feng",
-      "name": "Gu Feng",
+      "name": "Cổ Phong",
       "thresholds": [
         2,
         3,
         4
-      ]
+      ],
+      "englishName": "Gu Feng"
     },
     {
       "id": "hitmaker",
-      "name": "Hitmaker",
+      "name": "Tạo Hit",
       "thresholds": [
         2,
         4
-      ]
+      ],
+      "englishName": "Hitmaker"
     },
     {
       "id": "illbeats",
@@ -267,31 +297,34 @@
     },
     {
       "id": "ionic-spark",
-      "name": "Ionic Spark",
+      "name": "Tia Lửa Điện",
       "thresholds": [
         3,
         5,
         7,
         10
-      ]
+      ],
+      "englishName": "Ionic Spark"
     },
     {
       "id": "jazz",
-      "name": "Jazz",
+      "name": "Nhạc Jazz",
       "thresholds": [
         2,
         3,
         4
-      ]
+      ],
+      "englishName": "Jazz"
     },
     {
       "id": "juggernaut",
-      "name": "Juggernaut",
+      "name": "Dũng Sĩ",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Juggernaut"
     },
     {
       "id": "k-da",
@@ -309,28 +342,31 @@
     },
     {
       "id": "manager",
-      "name": "Manager",
+      "name": "Quản Lý",
       "thresholds": [
         2,
         3,
         4
-      ]
+      ],
+      "englishName": "Manager"
     },
     {
       "id": "slayer",
-      "name": "Slayer",
+      "name": "Đồ Tể",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Slayer"
     },
     {
       "id": "beach-pop",
-      "name": "Beach Pop",
+      "name": "Pop Bãi Biển",
       "thresholds": [
         1
-      ]
+      ],
+      "englishName": "Beach Pop"
     },
     {
       "id": "pentakill",
@@ -343,23 +379,25 @@
     },
     {
       "id": "prodigy",
-      "name": "Prodigy",
+      "name": "Phi Thường",
       "thresholds": [
         2,
         3,
         4,
         5
-      ]
+      ],
+      "englishName": "Prodigy"
     },
     {
       "id": "renegade",
-      "name": "Renegade",
+      "name": "Ngoại Đạo",
       "thresholds": [
         2,
         3,
         4,
         5
-      ]
+      ],
+      "englishName": "Renegade"
     },
     {
       "id": "r-b",
@@ -371,22 +409,24 @@
     },
     {
       "id": "swiftstriker",
-      "name": "Swiftstriker",
+      "name": "Tốc Kích",
       "thresholds": [
         2,
         3,
         4,
         5
-      ]
+      ],
+      "englishName": "Swiftstriker"
     },
     {
       "id": "trickshot",
-      "name": "Trickshot",
+      "name": "Xạ Thuật Sư",
       "thresholds": [
         2,
         3,
         4
-      ]
+      ],
+      "englishName": "Trickshot"
     },
     {
       "id": "true-damage",
@@ -398,12 +438,13 @@
     },
     {
       "id": "classical",
-      "name": "Classical",
+      "name": "Cổ Điển",
       "thresholds": [
         2,
         4,
         6
-      ]
+      ],
+      "englishName": "Classical"
     }
   ],
   "champions": [
@@ -1392,7 +1433,8 @@
     "patch": "19.1",
     "fixedCollab": [
       "sona"
-    ]
+    ],
+    "vietnameseReference": "https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html"
   },
   "portraitSet": "tft-set-19",
   "augments": [

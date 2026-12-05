@@ -44,13 +44,17 @@ export function parseRoster(data) {
     const countBy = trait?.countBy ?? 'units';
     const maxCount = data.maxLevel * (countBy === 'stars' ? 4 : 1);
     if (!trait || !validId(trait.id) || traitIds.has(trait.id) || !label(trait.name) ||
+        (trait.englishName !== undefined && !label(trait.englishName)) ||
         (countBy !== 'units' && (countBy !== 'stars' || trait.id === colladId)) ||
         !validThresholds(trait.thresholds, maxCount)) {
       throw new Error('Mỗi tộc/hệ cần id riêng, tên và các mốc tăng dần hợp lệ.');
     }
 
     traitIds.add(trait.id);
-    return { id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds], countBy };
+    return {
+      id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds], countBy,
+      ...(trait.englishName ? { englishName: trait.englishName.trim() } : {}),
+    };
   });
 
   if (!traitIds.has(colladId)) {
@@ -80,7 +84,7 @@ export function parseRoster(data) {
     if ((champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') ||
         (champion.unlockRequired !== undefined && typeof champion.unlockRequired !== 'boolean') ||
         (champion.exclusiveGroup !== undefined && !validId(champion.exclusiveGroup))) {
-      throw new Error('Kiểm tra thông tin Collab, mở khóa và nhóm tướng loại trừ.');
+      throw new Error('Kiểm tra thông tin Cộng Tác, mở khóa và nhóm tướng loại trừ.');
     }
 
     championIds.add(champion.id);
