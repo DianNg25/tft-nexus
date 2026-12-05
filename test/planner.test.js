@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { demoCollad, demoRoster } from '../src/demo-roster.js';
 import { suggestTeams } from '../src/planner.js';
 import { parseRoster } from '../src/roster.js';
+import { set19Roster } from '../src/set19-roster.js';
 
 function trait(team, id) {
   return team.traits.find((entry) => entry.id === id);
@@ -66,7 +67,7 @@ test('rejects an over-capacity lock list and Collad-ineligible champions', () =>
   assert.throws(() => suggestTeams(roster, { ...match, lockedIds: [], colladIds: ['aira'] }), /Kiểm tra danh sách/);
 });
 
-test('imports variable thresholds and rejects Collad in a fixed trait list', () => {
+test('imports variable thresholds and rejects duplicate traits', () => {
   const roster = structuredClone(demoRoster);
   roster.traits.find(({ id }) => id === 'collad').thresholds = [1, 4];
   const imported = parseRoster(roster);
@@ -76,6 +77,36 @@ test('imports variable thresholds and rejects Collad in a fixed trait list', () 
   assert.equal(trait(team, 'collad').reached, 1);
   assert.equal(trait(team, 'collad').next, 4);
 
-  roster.champions[0].traits.push('collad');
-  assert.throws(() => parseRoster(roster), /Collad được chọn trong từng trận/);
+  roster.champions[0].traits.push(roster.champions[0].traits[0]);
+  assert.throws(() => parseRoster(roster), /không được lặp/);
+});
+
+test('Set 19 includes Sona as fixed Collab and retains both live milestones', () => {
+  assert.equal(set19Roster.champions.length, 94);
+  assert.equal(set19Roster.traits.length, 49);
+  const sona = set19Roster.champions.find(({ id }) => id === 'sona');
+  assert.equal(sona.cost, 7);
+  assert.equal(sona.colladEligible, false);
+  assert.deepEqual(set19Roster.traits.find(({ id }) => id === 'collad').thresholds, [3, 5]);
+
+  const lockedIds = ['sona', 'elise', 'jinx'];
+  const match = { level: 3, mode: 'collad', lockedIds, colladIds: ['elise', 'jinx'] };
+  const [withSona] = suggestTeams(set19Roster, match);
+  assert.equal(trait(withSona, 'collad').count, 3);
+  assert.equal(trait(withSona, 'collad').reached, 3);
+
+  const [withoutSona] = suggestTeams(set19Roster, { ...match, lockedIds: ['taric', 'elise', 'jinx'] });
+  assert.equal(trait(withoutSona, 'collad').count, 2);
+  assert.equal(trait(withoutSona, 'collad').reached, 0);
+});
+
+test('Set 19 retains K/DA milestones above the board size and distinguishes star counting', () => {
+  const kda = set19Roster.traits.find(({ id }) => id === 'k-da');
+  assert.equal(kda.countBy, 'stars');
+  assert.deepEqual(kda.thresholds, [3, 5, 7, 10, 13, 15, 21]);
+  const [team] = suggestTeams(set19Roster, {
+    level: 3, mode: 'balanced', colladIds: [], lockedIds: ['lillia', 'neeko', 'gragas'],
+  });
+  assert.equal(trait(team, 'k-da').countBy, 'stars');
+  assert.equal(trait(team, 'k-da').reached, 3);
 });

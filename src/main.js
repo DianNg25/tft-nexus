@@ -1,8 +1,8 @@
 import './styles.css';
-import { demoCollad, demoRoster } from './demo-roster.js';
+import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { modes } from './planner.js';
 import PlannerWorker from './planner.worker.js?worker&inline';
-import { colladId, parseRoster, roles } from './roster.js';
+import { collabMembers, colladId, parseRoster, roles } from './roster.js';
 
 const storageKey = 'tft-nexus-v1';
 const byId = (id) => document.getElementById(id);
@@ -23,7 +23,7 @@ function restore() {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     if (stored?.match) {
       const imported = stored.imported ? parseRoster(stored.imported) : null;
-      const roster = imported ?? demoRoster;
+      const roster = imported ?? set19Roster;
       const match = starterMatch(roster);
       const saved = stored.match;
       if (Number.isInteger(saved.level) && saved.level >= 1 && saved.level <= roster.maxLevel) {
@@ -41,7 +41,7 @@ function restore() {
   } catch {
     // Storage may be unavailable or contain data from an unsupported format.
   }
-  return { imported: null, match: { ...starterMatch(demoRoster), colladIds: [...demoCollad] } };
+  return { imported: null, match: starterMatch(set19Roster) };
 }
 
 let { imported, match } = restore();
@@ -124,9 +124,14 @@ function renderSelection() {
   const ids = selectionIds();
   byId('collad-count').textContent = match.colladIds.length;
   byId('locked-count').textContent = match.lockedIds.length;
-  byId('picker-description').textContent = picker === 'collad'
-    ? 'Chọn tất cả tướng Collad xuất hiện trong trận, kể cả tướng chưa mua.'
+  const description = byId('picker-description');
+  const fixedNames = [...collabMembers(roster, [])].map((id) => championsById.get(id).name);
+  description.textContent = picker === 'collad'
+    ? 'Chọn tướng Collab theo trận, kể cả tướng chưa mua.'
     : 'Tướng được chọn sẽ có mặt trong mọi đội hình đề xuất.';
+  if (picker === 'collad' && fixedNames.length) {
+    description.append(` ${fixedNames.join(', ')} có Collab cố định.`);
+  }
   pickedList.replaceChildren(...ids.map((id) => {
     const name = championsById.get(id).name;
     const remove = make('button', 'pick', `${name} ×`);
@@ -183,11 +188,11 @@ function toggleChampion(id) {
 }
 
 function renderDataset() {
-  roster = imported ?? demoRoster;
+  roster = imported ?? set19Roster;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
   byId('dataset').textContent = roster.name;
-  byId('use-demo').hidden = !imported;
+  byId('use-set19').hidden = !imported;
   search.value = '';
   levelInput.replaceChildren(...Array.from({ length: roster.maxLevel }, (_, index) => {
     const level = index + 1;
@@ -209,7 +214,7 @@ function renderTeam(team, index) {
   header.append(titleNode, meta);
 
   const units = make('ul', 'lineup-units');
-  const collad = new Set(match.colladIds);
+  const collad = collabMembers(roster, match.colladIds);
   const locked = new Set(match.lockedIds);
   const tankFirst = (id) => Number(championsById.get(id).role === 'tank');
   const sorted = [...team.champions].sort((a, b) =>
@@ -221,7 +226,7 @@ function renderTeam(team, index) {
     const notes = [roles[champion.role]];
     if (collad.has(id)) {
       unit.classList.add('is-collad');
-      notes.push('Collad');
+      notes.push('Collab');
     }
     if (locked.has(id)) {
       unit.classList.add('is-locked');
@@ -236,18 +241,21 @@ function renderTeam(team, index) {
 
   const traits = make('ul', 'trait-list');
   const colladTrait = team.traits.find(({ id }) => id === colladId);
-  const visibleTraits = team.traits.filter(({ id, reached }) => id === colladId || reached);
+  const visibleTraits = team.traits.filter(({ id, reached, countBy, count }) =>
+    id === colladId || reached || (countBy === 'stars' && count));
   for (const trait of visibleTraits) {
     const current = trait.id === colladId ? trait.count : trait.reached;
     const label = trait.id === colladId
       ? `${current} ${trait.name}${trait.reached ? ` · mốc ${trait.reached}` : ' · chưa kích'}`
-      : `${current} ${trait.name}`;
+      : trait.countBy === 'stars'
+        ? `${trait.name} · ${trait.count} sao ước tính`
+        : `${current} ${trait.name}`;
     const chip = make('li', trait.id === colladId ? 'trait collad-trait' : 'trait', label);
     if (trait.id === colladId && !trait.reached) chip.classList.add('inactive-trait');
     traits.append(chip);
   }
-  if (colladTrait.next && match.colladIds.length >= colladTrait.next) {
-    traits.append(make('li', 'next-trait', `Cần thêm ${colladTrait.next - colladTrait.count} cho mốc ${colladTrait.next} Collad`));
+  if (colladTrait.next && collad.size >= colladTrait.next) {
+    traits.append(make('li', 'next-trait', `Cần thêm ${colladTrait.next - colladTrait.count} cho mốc ${colladTrait.next} ${colladTrait.name}`));
   }
 
   card.append(header, units, traits);
@@ -256,7 +264,9 @@ function renderTeam(team, index) {
     const champion = championsById.get(team.upgrade.champion);
     const description = make('p', '', `Thêm ${champion.name}`);
     if (team.upgrade.traits.length) {
-      const activated = team.upgrade.traits.map(({ reached, name }) => `${reached} ${name}`).join(' · ');
+      const activated = team.upgrade.traits.map(({ reached, name, countBy }) =>
+        countBy === 'stars' ? `${name} (mốc ${reached} sao ước tính)` : `${reached} ${name}`,
+      ).join(' · ');
       description.append(make('span', '', ` · Kích ${activated}`));
     }
     upgrade.append(make('strong', '', `Cấp ${match.level + 1}`), description);
@@ -359,24 +369,23 @@ rosterFile.addEventListener('change', async () => {
     notify(error.message, true);
   }
 });
-byId('use-demo').addEventListener('click', () => {
+byId('use-set19').addEventListener('click', () => {
   imported = null;
-  match = { ...starterMatch(demoRoster), colladIds: [...demoCollad] };
+  match = starterMatch(set19Roster);
   notify('');
   renderDataset();
   matchChanged();
-  generate();
 });
-byId('download-example').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(demoRoster, null, 2)], { type: 'application/json' });
+byId('download-set19').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(set19Snapshot, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = make('a');
   link.href = url;
-  link.download = 'tft-nexus-roster-example.json';
+  link.download = 'TFT-Nexus-Set19-19.1.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 renderDataset();
-setResultState('Chọn tướng cho trận này', 'Chọn Collad, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.');
+setResultState('Chọn tướng cho trận này', 'Chọn Collab, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.');
 if (match.colladIds.length || match.lockedIds.length) generate();

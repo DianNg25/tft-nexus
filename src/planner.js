@@ -2,7 +2,7 @@ import { colladId } from './roster.js';
 
 export const modes = {
   balanced: 'Cân bằng',
-  collad: 'Ưu tiên Collad',
+  collad: 'Ưu tiên Collab',
 };
 
 const beamWidth = 64;
@@ -24,7 +24,7 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, mode }) {
   const known = new Map(roster.champions.map((champion) => [champion.id, champion]));
   if (locked.size > level || [...locked].some((id) => !known.has(id)) ||
       [...collad].some((id) => !known.get(id)?.colladEligible)) {
-    throw new Error('Kiểm tra danh sách Collad và số tướng muốn giữ.');
+    throw new Error('Kiểm tra danh sách Collab và số tướng muốn giữ.');
   }
 
   const traitIndexes = new Map(roster.traits.map((trait, index) => [trait.id, index]));
@@ -40,7 +40,9 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, mode }) {
     });
   });
   const candidates = roster.champions.map((champion, index) => {
-    const traits = collad.has(champion.id) ? [...champion.traits, colladId] : champion.traits;
+    const traits = collad.has(champion.id) && !champion.traits.includes(colladId)
+      ? [...champion.traits, colladId]
+      : champion.traits;
     return { ...champion, index, traitIndexes: traits.map((id) => traitIndexes.get(id)) };
   });
 
@@ -109,7 +111,7 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, mode }) {
       const count = team.counts[index];
       const reached = trait.thresholds.findLast((threshold) => threshold <= count) ?? 0;
       const next = trait.thresholds.find((threshold) => threshold > count) ?? null;
-      return { id: trait.id, name: trait.name, count, reached, next };
+      return { id: trait.id, name: trait.name, count, reached, next, countBy: trait.countBy };
     });
   }
 

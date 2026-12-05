@@ -14,12 +14,17 @@ function label(value, limit = 48) {
   return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= limit;
 }
 
-function validThresholds(thresholds, maxLevel) {
+function validThresholds(thresholds, maxCount) {
   return Array.isArray(thresholds) && thresholds.length > 0 &&
     thresholds.every((count, index) =>
-      Number.isInteger(count) && count >= 1 && count <= maxLevel &&
+      Number.isInteger(count) && count >= 1 && count <= maxCount &&
       (index === 0 || count > thresholds[index - 1]),
     );
+}
+
+export function collabMembers(roster, selectedIds) {
+  const fixedIds = roster.champions.filter(({ traits }) => traits.includes(colladId)).map(({ id }) => id);
+  return new Set([...fixedIds, ...selectedIds]);
 }
 
 export function parseRoster(data) {
@@ -34,13 +39,16 @@ export function parseRoster(data) {
 
   const traitIds = new Set();
   const traits = data.traits.map((trait) => {
+    const countBy = trait?.countBy ?? 'units';
+    const maxCount = data.maxLevel * (countBy === 'stars' ? 4 : 1);
     if (!trait || !validId(trait.id) || traitIds.has(trait.id) || !label(trait.name) ||
-        !validThresholds(trait.thresholds, data.maxLevel)) {
+        (countBy !== 'units' && (countBy !== 'stars' || trait.id === colladId)) ||
+        !validThresholds(trait.thresholds, maxCount)) {
       throw new Error('Mỗi tộc/hệ cần id riêng, tên và các mốc tăng dần hợp lệ.');
     }
 
     traitIds.add(trait.id);
-    return { id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds] };
+    return { id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds], countBy };
   });
 
   if (!traitIds.has(colladId)) {
@@ -62,9 +70,9 @@ export function parseRoster(data) {
     }
 
     if (!Array.isArray(champion.traits) || champion.traits.length > 8 ||
-        !champion.traits.every((id) => id !== colladId && traitIds.has(id)) ||
+        !champion.traits.every((id) => traitIds.has(id)) ||
         new Set(champion.traits).size !== champion.traits.length) {
-      throw new Error('Tộc/hệ gốc của tướng phải có trong traits. Collad được chọn trong từng trận.');
+      throw new Error('Tộc/hệ gốc của tướng phải có trong danh sách traits và không được lặp.');
     }
 
     if (champion.colladEligible !== undefined && typeof champion.colladEligible !== 'boolean') {
@@ -78,7 +86,7 @@ export function parseRoster(data) {
       cost: champion.cost,
       role: champion.role,
       traits: [...champion.traits],
-      colladEligible: champion.colladEligible ?? true,
+      colladEligible: !champion.traits.includes(colladId) && (champion.colladEligible ?? true),
     };
   });
 

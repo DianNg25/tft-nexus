@@ -1,6 +1,6 @@
 # TFT Nexus
 
-Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collad của từng trận. Bạn chọn toàn bộ tướng Collad xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
+Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collab của từng trận. Bạn chọn toàn bộ tướng Collab xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
 
 ## Tải app
 
@@ -8,7 +8,7 @@ Mở [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases) và chọ
 
 - **Windows 64-bit** — tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe` trong thư mục đã giải nén.
 - **Windows, macOS hoặc Linux** — tải `TFT-Nexus-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
-- **Dữ liệu mùa 19** — tải `TFT-Nexus-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** để nạp.
+- **Dữ liệu mùa 19** — tải `TFT-Nexus-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** nếu cần nhập lại dữ liệu.
 
 Hai bản tải về chạy offline. Bạn có thể dùng `SHA256SUMS.txt` trong bản phát hành để kiểm tra các tệp đã tải.
 
@@ -27,23 +27,25 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm r
 
 ## Sử dụng
 
-1. Chọn cấp hiện tại và các tướng Collad của trận.
+1. Chọn cấp hiện tại và các tướng Collab của trận.
 2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
-3. Chọn **Cân bằng** hoặc **Ưu tiên Collad**, rồi bấm **Gợi ý đội hình**.
+3. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
 4. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
 
-App tính mốc Collad bằng số tướng có mặt trong đội hình và thuộc danh sách Collad của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
+App tính mốc Collab bằng số tướng có mặt trong đội hình và thuộc danh sách Collab của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
 
 ## Dữ liệu mùa
 
-App mở mặc định với tướng, tên tộc/hệ và mốc minh họa. Để áp dụng cho mùa 19, chọn **Tải JSON mẫu**, cập nhật theo dữ liệu mùa cần dùng, rồi chọn **Nhập dữ liệu mùa**. Tệp được xử lý trên thiết bị. Trình duyệt lưu bộ dữ liệu và lựa chọn trận gần nhất trong local storage.
+App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ giữ theo nguồn tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao và chưa kiểm tra điều kiện mở khóa.
+
+Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ liệu mùa 19** đưa app trở lại snapshot đi kèm. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị.
 
 ```json
 {
   "name": "Mùa tùy chỉnh",
   "maxLevel": 2,
   "traits": [
-    { "id": "collad", "name": "Collad", "thresholds": [2] },
+    { "id": "collad", "name": "Collab", "thresholds": [2] },
     { "id": "ho-ve", "name": "Hộ Vệ", "thresholds": [2] }
   ],
   "champions": [
@@ -55,5 +57,5 @@ App mở mặc định với tướng, tên tộc/hệ và mốc minh họa. Đ�
 
 - `maxLevel` từ 2 đến 12. Danh sách cần ít nhất `maxLevel` tướng và tối đa 120 tướng.
 - Mỗi id tộc/hệ và id tướng phải duy nhất trong danh sách tương ứng. Dùng chữ thường không dấu, số, dấu gạch ngang hoặc dấu gạch dưới.
-- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ gốc. Collad được gán theo lựa chọn của trận.
-- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collad.
+- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ cố định, gồm cả `collad` nếu tướng luôn thuộc Collab. Có thể khai báo `countBy: "stars"` cho các tộc/hệ tính theo tổng sao.
+- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collab.
