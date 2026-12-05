@@ -1,12 +1,12 @@
-## Ảnh tướng và đội hình mùa 19
+## Build đội hình theo lõi đã chọn
 
-- Có ảnh chân dung cho cả 94 mục tướng mùa 19, patch 19.1, trong ô chọn tướng và đội hình gợi ý. Ảnh đi kèm cả bản offline. [Nguồn ảnh cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units)
-- Dùng **Đã mở khóa** để đưa những tướng bạn đã mở khóa vào gợi ý. App tính các tướng muốn giữ là đã mở khóa.
-- Hai biến thể Akali không thể cùng xuất hiện trong đội hình hoặc phương án lên cấp.
-- Bản này mở sẵn dữ liệu mùa 19. Nếu vẫn dùng JSON từng nhập, chọn **Dùng dữ liệu mùa 19** để lấy dữ liệu mới đi kèm ảnh và danh sách mở khóa.
+- Chọn tối đa 3 lõi mùa 19, patch 19.1. App có 368 tên lõi, trong đó 73 lõi có quy tắc dùng khi xếp đội.
+- App gợi ý tướng cầm Ấn cố định và tính lại mốc tộc/hệ. Cursed Crown cộng 2 ô. Các lõi như Axe Crescendo tăng ưu tiên cho tướng phù hợp.
+- Những lõi chưa có quy tắc được đánh dấu trong bộ chọn. App chưa tính Ấn ngẫu nhiên, hiệu ứng theo vòng hay kết quả giao tranh.
+- Nếu app vẫn dùng tệp JSON từ phiên bản cũ, chọn **Dùng dữ liệu mùa 19** để tải bộ lõi đi kèm.
 
 ## Tải và chạy
 
 - **Windows x64:** tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe`.
 - **Windows, macOS và Linux:** mở `TFT-Nexus-Offline.html` bằng trình duyệt.
-- `TFT-Nexus-Set19-19.1.json` là dữ liệu có thể nhập lại trong app. Các ảnh được đóng gói trong app. `SHA256SUMS.txt` chứa mã kiểm tra các tệp.
+- Có thể nạp lại dữ liệu mùa bằng `TFT-Nexus-Set19-19.1.json`. Kiểm tra các tệp tải xuống bằng `SHA256SUMS.txt`.

@@ -1,3 +1,5 @@
+import { augmentTiers } from './augments.js';
+
 export const roles = {
   tank: 'Chống chịu',
   carry: 'Sát thương',
@@ -94,8 +96,35 @@ export function parseRoster(data) {
     };
   });
 
+  const augmentData = data.augments ?? [];
+  if (!Array.isArray(augmentData) || augmentData.length > 500) {
+    throw new Error('Danh sách dữ liệu lõi phải có tối đa 500 mục.');
+  }
+
+  const augmentIds = new Set();
+  const augments = augmentData.map((augment) => {
+    if (!augment || !validId(augment.id) || augmentIds.has(augment.id) ||
+        !label(augment.name, 80) || typeof augment.tier !== 'string' ||
+        !Object.hasOwn(augmentTiers, augment.tier)) {
+      throw new Error('Mỗi lõi cần id riêng, tên và bậc hợp lệ.');
+    }
+    const { emblem, focusTrait, focusChampion, focusCost, bonusSlots } = augment;
+    if ((emblem !== undefined && !traitIds.has(emblem)) ||
+        (focusTrait !== undefined && !traitIds.has(focusTrait)) ||
+        (focusChampion !== undefined && !championIds.has(focusChampion)) ||
+        (focusCost !== undefined && (!Number.isInteger(focusCost) || focusCost < 1 || focusCost > 7)) ||
+        (bonusSlots !== undefined && (!Number.isInteger(bonusSlots) || bonusSlots < 1 || bonusSlots > 2))) {
+      throw new Error('Hiệu ứng lõi phải tham chiếu tướng, tộc/hệ hoặc số ô hợp lệ.');
+    }
+    augmentIds.add(augment.id);
+    return {
+      id: augment.id, name: augment.name.trim(), tier: augment.tier,
+      emblem, focusTrait, focusChampion, focusCost, bonusSlots,
+    };
+  });
+
   return {
-    name: data.name.trim(), maxLevel: data.maxLevel, traits, champions,
+    name: data.name.trim(), maxLevel: data.maxLevel, traits, champions, augments,
     ...(data.portraitSet === 'tft-set-19' ? { portraitSet: data.portraitSet } : {}),
   };
 }

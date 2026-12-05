@@ -1394,5 +1394,1922 @@
       "sona"
     ]
   },
-  "portraitSet": "tft-set-19"
+  "portraitSet": "tft-set-19",
+  "augments": [
+    {
+      "id": "arcanist-circlet",
+      "name": "Arcanist Circlet",
+      "tier": "prismatic",
+      "emblem": "arcanist"
+    },
+    {
+      "id": "arcanist-crown",
+      "name": "Arcanist Crown",
+      "tier": "prismatic",
+      "emblem": "arcanist"
+    },
+    {
+      "id": "band-of-thieves-ii",
+      "name": "Band of Thieves II",
+      "tier": "prismatic"
+    },
+    {
+      "id": "band-of-thieves-ii-plus",
+      "name": "Band of Thieves II+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "band-of-thieves-ii-plus-plus",
+      "name": "Band of Thieves II++",
+      "tier": "prismatic"
+    },
+    {
+      "id": "baron-s-lair",
+      "name": "Baron's Lair",
+      "tier": "prismatic"
+    },
+    {
+      "id": "beach-pop-circlet",
+      "name": "Beach Pop Circlet",
+      "tier": "prismatic",
+      "emblem": "beach-pop"
+    },
+    {
+      "id": "beach-pop-crown",
+      "name": "Beach Pop Crown",
+      "tier": "prismatic",
+      "emblem": "beach-pop"
+    },
+    {
+      "id": "belt-overflow",
+      "name": "Belt Overflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "birthday-present",
+      "name": "Birthday Present",
+      "tier": "prismatic"
+    },
+    {
+      "id": "booster-box",
+      "name": "Booster Box",
+      "tier": "prismatic"
+    },
+    {
+      "id": "bronze-for-life-ii",
+      "name": "Bronze For Life II",
+      "tier": "prismatic"
+    },
+    {
+      "id": "build-a-bud",
+      "name": "Build A Bud",
+      "tier": "prismatic"
+    },
+    {
+      "id": "buried-treasures-iii",
+      "name": "Buried Treasures III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "call-to-chaos",
+      "name": "Call To Chaos",
+      "tier": "prismatic"
+    },
+    {
+      "id": "celestial-blessing-iii",
+      "name": "Celestial Blessing III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "cheat-code-iii",
+      "name": "Cheat Code III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "choreographer-circlet",
+      "name": "Choreographer Circlet",
+      "tier": "prismatic",
+      "emblem": "choreographer"
+    },
+    {
+      "id": "choreographer-crown",
+      "name": "Choreographer Crown",
+      "tier": "prismatic",
+      "emblem": "choreographer"
+    },
+    {
+      "id": "classical-circlet",
+      "name": "Classical Circlet",
+      "tier": "prismatic",
+      "emblem": "classical"
+    },
+    {
+      "id": "classical-crown",
+      "name": "Classical Crown",
+      "tier": "prismatic",
+      "emblem": "classical"
+    },
+    {
+      "id": "cloning",
+      "name": "Cloning",
+      "tier": "prismatic"
+    },
+    {
+      "id": "comeback-story",
+      "name": "Comeback Story",
+      "tier": "prismatic"
+    },
+    {
+      "id": "commerce-core",
+      "name": "Commerce Core",
+      "tier": "prismatic"
+    },
+    {
+      "id": "component-quest",
+      "name": "Component Quest",
+      "tier": "prismatic"
+    },
+    {
+      "id": "cursed-crown",
+      "name": "Cursed Crown",
+      "tier": "prismatic",
+      "bonusSlots": 2
+    },
+    {
+      "id": "deadlier-blades",
+      "name": "Deadlier Blades",
+      "tier": "prismatic"
+    },
+    {
+      "id": "deadlier-caps",
+      "name": "Deadlier Caps",
+      "tier": "prismatic"
+    },
+    {
+      "id": "duplicator-deal",
+      "name": "Duplicator Deal",
+      "tier": "prismatic"
+    },
+    {
+      "id": "expected-unexpectedness",
+      "name": "Expected Unexpectedness",
+      "tier": "prismatic"
+    },
+    {
+      "id": "flexible",
+      "name": "Flexible",
+      "tier": "prismatic"
+    },
+    {
+      "id": "forged-in-strength",
+      "name": "Forged In Strength",
+      "tier": "prismatic"
+    },
+    {
+      "id": "giant-and-mighty",
+      "name": "Giant and Mighty",
+      "tier": "prismatic"
+    },
+    {
+      "id": "going-long",
+      "name": "Going Long",
+      "tier": "prismatic"
+    },
+    {
+      "id": "golden-gamble",
+      "name": "Golden Gamble",
+      "tier": "prismatic"
+    },
+    {
+      "id": "golden-gamble-plus",
+      "name": "Golden Gamble+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "golden-gamble-plus-plus",
+      "name": "Golden Gamble++",
+      "tier": "prismatic"
+    },
+    {
+      "id": "heartsteel-circlet",
+      "name": "Heartsteel Circlet",
+      "tier": "prismatic",
+      "emblem": "heartsteel"
+    },
+    {
+      "id": "heartsteel-crown",
+      "name": "Heartsteel Crown",
+      "tier": "prismatic",
+      "emblem": "heartsteel"
+    },
+    {
+      "id": "heartsteel-prismatic-tour",
+      "name": "Heartsteel Prismatic Tour",
+      "tier": "prismatic",
+      "focusTrait": "heartsteel"
+    },
+    {
+      "id": "heartsteel-prismatic-tour-plus",
+      "name": "Heartsteel Prismatic Tour+",
+      "tier": "prismatic",
+      "focusTrait": "heartsteel"
+    },
+    {
+      "id": "hedge-fund",
+      "name": "Hedge Fund",
+      "tier": "prismatic"
+    },
+    {
+      "id": "hitmaker-circlet",
+      "name": "Hitmaker Circlet",
+      "tier": "prismatic",
+      "emblem": "hitmaker"
+    },
+    {
+      "id": "hitmaker-crown",
+      "name": "Hitmaker Crown",
+      "tier": "prismatic",
+      "emblem": "hitmaker"
+    },
+    {
+      "id": "hold-the-line",
+      "name": "Hold the Line",
+      "tier": "prismatic"
+    },
+    {
+      "id": "illbeats-circlet",
+      "name": "Illbeats Circlet",
+      "tier": "prismatic",
+      "emblem": "illbeats"
+    },
+    {
+      "id": "illbeats-crown",
+      "name": "Illbeats Crown",
+      "tier": "prismatic",
+      "emblem": "illbeats"
+    },
+    {
+      "id": "invested-plus",
+      "name": "Invested+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "invested-plus-plus",
+      "name": "Invested++",
+      "tier": "prismatic"
+    },
+    {
+      "id": "investment-strategy-ii",
+      "name": "Investment Strategy II",
+      "tier": "prismatic"
+    },
+    {
+      "id": "ionic-spark-circlet",
+      "name": "Ionic Spark Circlet",
+      "tier": "prismatic",
+      "emblem": "ionic-spark"
+    },
+    {
+      "id": "ionic-spark-crown",
+      "name": "Ionic Spark Crown",
+      "tier": "prismatic",
+      "emblem": "ionic-spark"
+    },
+    {
+      "id": "ionic-spark-prismatic-tour",
+      "name": "Ionic Spark Prismatic Tour",
+      "tier": "prismatic",
+      "focusTrait": "ionic-spark"
+    },
+    {
+      "id": "ionic-spark-prismatic-tour-plus",
+      "name": "Ionic Spark Prismatic Tour+",
+      "tier": "prismatic",
+      "focusTrait": "ionic-spark"
+    },
+    {
+      "id": "jazz-circlet",
+      "name": "Jazz Circlet",
+      "tier": "prismatic",
+      "emblem": "jazz"
+    },
+    {
+      "id": "jazz-crown",
+      "name": "Jazz Crown",
+      "tier": "prismatic",
+      "emblem": "jazz"
+    },
+    {
+      "id": "jeweled-lotus-ii",
+      "name": "Jeweled Lotus II",
+      "tier": "prismatic"
+    },
+    {
+      "id": "k-da-circlet",
+      "name": "K/DA Circlet",
+      "tier": "prismatic",
+      "emblem": "k-da"
+    },
+    {
+      "id": "k-da-crown",
+      "name": "K/DA Crown",
+      "tier": "prismatic",
+      "emblem": "k-da"
+    },
+    {
+      "id": "k-da-prismatic-tour",
+      "name": "K/DA Prismatic Tour",
+      "tier": "prismatic",
+      "focusTrait": "k-da"
+    },
+    {
+      "id": "k-da-prismatic-tour-plus",
+      "name": "K/DA Prismatic Tour+",
+      "tier": "prismatic",
+      "focusTrait": "k-da"
+    },
+    {
+      "id": "level-up",
+      "name": "Level Up!",
+      "tier": "prismatic"
+    },
+    {
+      "id": "living-forge",
+      "name": "Living Forge",
+      "tier": "prismatic"
+    },
+    {
+      "id": "lucky-gloves",
+      "name": "Lucky Gloves",
+      "tier": "prismatic"
+    },
+    {
+      "id": "lucky-gloves-plus",
+      "name": "Lucky Gloves+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "luxury-subscription",
+      "name": "Luxury Subscription",
+      "tier": "prismatic"
+    },
+    {
+      "id": "mad-science",
+      "name": "Mad Science",
+      "tier": "prismatic"
+    },
+    {
+      "id": "management-track",
+      "name": "Management Track",
+      "tier": "prismatic",
+      "emblem": "manager",
+      "focusTrait": "manager"
+    },
+    {
+      "id": "management-track-plus",
+      "name": "Management Track+",
+      "tier": "prismatic",
+      "emblem": "manager",
+      "focusTrait": "manager"
+    },
+    {
+      "id": "min-max",
+      "name": "Min-Max",
+      "tier": "prismatic"
+    },
+    {
+      "id": "money-monsoon",
+      "name": "Money Monsoon",
+      "tier": "prismatic"
+    },
+    {
+      "id": "nesting-anvils",
+      "name": "Nesting Anvils",
+      "tier": "prismatic"
+    },
+    {
+      "id": "nesting-anvils-plus",
+      "name": "Nesting Anvils+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "one-buff-two-buff",
+      "name": "One Buff Two Buff",
+      "tier": "prismatic"
+    },
+    {
+      "id": "pain-into-passion",
+      "name": "Pain into Passion",
+      "tier": "prismatic",
+      "focusTrait": "true-damage"
+    },
+    {
+      "id": "pandora-s-box",
+      "name": "Pandora's Box",
+      "tier": "prismatic"
+    },
+    {
+      "id": "pandora-s-items-iii",
+      "name": "Pandora's Items III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "pentakill-circlet",
+      "name": "Pentakill Circlet",
+      "tier": "prismatic",
+      "emblem": "pentakill"
+    },
+    {
+      "id": "pentakill-crown",
+      "name": "Pentakill Crown",
+      "tier": "prismatic",
+      "emblem": "pentakill"
+    },
+    {
+      "id": "pentakill-prismatic-tour",
+      "name": "Pentakill Prismatic Tour",
+      "tier": "prismatic",
+      "focusTrait": "pentakill"
+    },
+    {
+      "id": "pentakill-prismatic-tour-plus",
+      "name": "Pentakill Prismatic Tour+",
+      "tier": "prismatic",
+      "focusTrait": "pentakill"
+    },
+    {
+      "id": "prismatic-destiny",
+      "name": "Prismatic Destiny",
+      "tier": "prismatic"
+    },
+    {
+      "id": "prismatic-destiny-plus",
+      "name": "Prismatic Destiny+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "prismatic-ticket",
+      "name": "Prismatic Ticket",
+      "tier": "prismatic"
+    },
+    {
+      "id": "pyramid-scheme",
+      "name": "Pyramid Scheme",
+      "tier": "prismatic"
+    },
+    {
+      "id": "radiant-rascal",
+      "name": "Radiant Rascal",
+      "tier": "prismatic"
+    },
+    {
+      "id": "radiant-relics",
+      "name": "Radiant Relics",
+      "tier": "prismatic"
+    },
+    {
+      "id": "renegade-circlet",
+      "name": "Renegade Circlet",
+      "tier": "prismatic",
+      "emblem": "renegade"
+    },
+    {
+      "id": "renegade-crown",
+      "name": "Renegade Crown",
+      "tier": "prismatic",
+      "emblem": "renegade"
+    },
+    {
+      "id": "retribution",
+      "name": "Retribution",
+      "tier": "prismatic"
+    },
+    {
+      "id": "rock-circlet",
+      "name": "Rock Circlet",
+      "tier": "prismatic",
+      "emblem": "rock"
+    },
+    {
+      "id": "rock-crown",
+      "name": "Rock Crown",
+      "tier": "prismatic",
+      "emblem": "rock"
+    },
+    {
+      "id": "royalties",
+      "name": "Royalties",
+      "tier": "prismatic"
+    },
+    {
+      "id": "shimmerscale-essence",
+      "name": "Shimmerscale Essence",
+      "tier": "prismatic"
+    },
+    {
+      "id": "shopping-spree",
+      "name": "Shopping Spree",
+      "tier": "prismatic"
+    },
+    {
+      "id": "slayer-circlet",
+      "name": "Slayer Circlet",
+      "tier": "prismatic",
+      "emblem": "slayer"
+    },
+    {
+      "id": "slayer-crown",
+      "name": "Slayer Crown",
+      "tier": "prismatic",
+      "emblem": "slayer"
+    },
+    {
+      "id": "soul-awakening",
+      "name": "Soul Awakening",
+      "tier": "prismatic"
+    },
+    {
+      "id": "star-of-the-show",
+      "name": "Star of the Show",
+      "tier": "prismatic"
+    },
+    {
+      "id": "strange-duet-iii",
+      "name": "Strange Duet III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "sweet-treats",
+      "name": "Sweet Treats",
+      "tier": "prismatic"
+    },
+    {
+      "id": "swiftstriker-circlet",
+      "name": "Swiftstriker Circlet",
+      "tier": "prismatic",
+      "emblem": "swiftstriker"
+    },
+    {
+      "id": "swiftstriker-crown",
+      "name": "Swiftstriker Crown",
+      "tier": "prismatic",
+      "emblem": "swiftstriker"
+    },
+    {
+      "id": "sword-overflow",
+      "name": "Sword Overflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "tons-of-stats",
+      "name": "TONS of Stats!",
+      "tier": "prismatic"
+    },
+    {
+      "id": "tactician-s-kitchen",
+      "name": "Tactician's Kitchen",
+      "tier": "prismatic"
+    },
+    {
+      "id": "the-golden-egg",
+      "name": "The Golden Egg",
+      "tier": "prismatic"
+    },
+    {
+      "id": "the-immortal-journey",
+      "name": "The Immortal Journey",
+      "tier": "prismatic",
+      "focusTrait": "gu-feng"
+    },
+    {
+      "id": "the-trait-tree",
+      "name": "The Trait Tree",
+      "tier": "prismatic"
+    },
+    {
+      "id": "the-trait-tree-plus",
+      "name": "The Trait Tree+",
+      "tier": "prismatic"
+    },
+    {
+      "id": "three-steps-ahead",
+      "name": "Three Steps Ahead",
+      "tier": "prismatic"
+    },
+    {
+      "id": "trait-ladder",
+      "name": "Trait Ladder",
+      "tier": "prismatic"
+    },
+    {
+      "id": "true-damage-circlet",
+      "name": "True Damage Circlet",
+      "tier": "prismatic",
+      "emblem": "true-damage"
+    },
+    {
+      "id": "true-damage-crown",
+      "name": "True Damage Crown",
+      "tier": "prismatic",
+      "emblem": "true-damage"
+    },
+    {
+      "id": "true-damage-prismatic-tour",
+      "name": "True Damage Prismatic Tour",
+      "tier": "prismatic",
+      "focusTrait": "true-damage"
+    },
+    {
+      "id": "unearthed-treasure",
+      "name": "Unearthed Treasure",
+      "tier": "prismatic",
+      "focusTrait": "beach-pop"
+    },
+    {
+      "id": "upward-mobility",
+      "name": "Upward Mobility",
+      "tier": "prismatic"
+    },
+    {
+      "id": "urf-s-grab-bag",
+      "name": "Urf's Grab Bag",
+      "tier": "prismatic"
+    },
+    {
+      "id": "verticality-iii",
+      "name": "Verticality III",
+      "tier": "prismatic"
+    },
+    {
+      "id": "wand-overflow",
+      "name": "Wand Overflow",
+      "tier": "prismatic"
+    },
+    {
+      "id": "we-stick-together",
+      "name": "We Stick Together",
+      "tier": "prismatic"
+    },
+    {
+      "id": "worth-the-wait-ii",
+      "name": "Worth the Wait II",
+      "tier": "prismatic"
+    },
+    {
+      "id": "advanced-loan",
+      "name": "Advanced Loan",
+      "tier": "gold"
+    },
+    {
+      "id": "advanced-loan-plus",
+      "name": "Advanced Loan+",
+      "tier": "gold"
+    },
+    {
+      "id": "aim-high",
+      "name": "Aim High",
+      "tier": "gold"
+    },
+    {
+      "id": "all-that-shimmers",
+      "name": "All That Shimmers",
+      "tier": "gold"
+    },
+    {
+      "id": "all-that-shimmers-plus",
+      "name": "All That Shimmers+",
+      "tier": "gold"
+    },
+    {
+      "id": "arcane-viktor-y",
+      "name": "Arcane Viktor-y",
+      "tier": "gold"
+    },
+    {
+      "id": "armed-and-generous",
+      "name": "Armed and Generous",
+      "tier": "gold"
+    },
+    {
+      "id": "armor-stand",
+      "name": "Armor Stand",
+      "tier": "gold"
+    },
+    {
+      "id": "ascension",
+      "name": "Ascension",
+      "tier": "gold"
+    },
+    {
+      "id": "backline-blueprint",
+      "name": "Backline Blueprint",
+      "tier": "gold"
+    },
+    {
+      "id": "battle-of-the-bands",
+      "name": "Battle of the Bands",
+      "tier": "gold"
+    },
+    {
+      "id": "beltsmith-ii",
+      "name": "Beltsmith II",
+      "tier": "gold"
+    },
+    {
+      "id": "big-grab-bag",
+      "name": "Big Grab Bag",
+      "tier": "gold"
+    },
+    {
+      "id": "big-solo",
+      "name": "Big Solo",
+      "tier": "gold",
+      "focusTrait": "heartsteel"
+    },
+    {
+      "id": "birthday-reunion",
+      "name": "Birthday Reunion",
+      "tier": "gold"
+    },
+    {
+      "id": "blind-box-ii",
+      "name": "Blind Box II",
+      "tier": "gold"
+    },
+    {
+      "id": "bodyguard-training",
+      "name": "Bodyguard Training",
+      "tier": "gold"
+    },
+    {
+      "id": "bonus-gifts",
+      "name": "Bonus Gifts",
+      "tier": "gold"
+    },
+    {
+      "id": "bonus-gifts-plus",
+      "name": "Bonus Gifts+",
+      "tier": "gold"
+    },
+    {
+      "id": "booster-pack",
+      "name": "Booster Pack",
+      "tier": "gold"
+    },
+    {
+      "id": "booster-pack-plus",
+      "name": "Booster Pack+",
+      "tier": "gold"
+    },
+    {
+      "id": "booster-pack-plus-plus",
+      "name": "Booster Pack++",
+      "tier": "gold"
+    },
+    {
+      "id": "bronze-for-life",
+      "name": "Bronze For Life",
+      "tier": "gold"
+    },
+    {
+      "id": "bundle-o-shrooms-ii",
+      "name": "Bundle o' Shrooms II",
+      "tier": "gold"
+    },
+    {
+      "id": "calculated-loss",
+      "name": "Calculated Loss",
+      "tier": "gold"
+    },
+    {
+      "id": "capital-gains-ii",
+      "name": "Capital Gains II",
+      "tier": "gold"
+    },
+    {
+      "id": "caretaker-s-favor",
+      "name": "Caretaker's Favor",
+      "tier": "gold"
+    },
+    {
+      "id": "celestial-blessing-ii",
+      "name": "Celestial Blessing II",
+      "tier": "gold"
+    },
+    {
+      "id": "chalice-of-power",
+      "name": "Chalice of Power",
+      "tier": "gold"
+    },
+    {
+      "id": "challenger-s-grace",
+      "name": "Challenger's Grace",
+      "tier": "gold"
+    },
+    {
+      "id": "champion-airdrop",
+      "name": "Champion Airdrop",
+      "tier": "gold"
+    },
+    {
+      "id": "cheat-code-ii",
+      "name": "Cheat Code II",
+      "tier": "gold"
+    },
+    {
+      "id": "clear-mind",
+      "name": "Clear Mind",
+      "tier": "gold"
+    },
+    {
+      "id": "clockwork-accelerator",
+      "name": "Clockwork Accelerator",
+      "tier": "gold"
+    },
+    {
+      "id": "cluttered-mind",
+      "name": "Cluttered Mind",
+      "tier": "gold"
+    },
+    {
+      "id": "cognitive-overload",
+      "name": "Cognitive Overload",
+      "tier": "gold"
+    },
+    {
+      "id": "construct-a-companion",
+      "name": "Construct a Companion",
+      "tier": "gold"
+    },
+    {
+      "id": "cooking-pot",
+      "name": "Cooking Pot",
+      "tier": "gold"
+    },
+    {
+      "id": "cry-me-a-river",
+      "name": "Cry Me A River",
+      "tier": "gold"
+    },
+    {
+      "id": "cybernetic-implants",
+      "name": "Cybernetic Implants",
+      "tier": "gold"
+    },
+    {
+      "id": "cybernetic-uplink",
+      "name": "Cybernetic Uplink",
+      "tier": "gold"
+    },
+    {
+      "id": "dance-party",
+      "name": "Dance Party",
+      "tier": "gold",
+      "focusTrait": "choreographer"
+    },
+    {
+      "id": "death-by-a-thousand-cuts",
+      "name": "Death by a Thousand Cuts",
+      "tier": "gold",
+      "focusTrait": "swiftstriker"
+    },
+    {
+      "id": "deathbringer",
+      "name": "Deathbringer",
+      "tier": "gold",
+      "focusTrait": "rock"
+    },
+    {
+      "id": "dig-on-this",
+      "name": "Dig on This",
+      "tier": "gold",
+      "focusTrait": "jazz"
+    },
+    {
+      "id": "double-trouble",
+      "name": "Double Trouble",
+      "tier": "gold"
+    },
+    {
+      "id": "duo-queue",
+      "name": "Duo Queue",
+      "tier": "gold"
+    },
+    {
+      "id": "early-learnings",
+      "name": "Early Learnings",
+      "tier": "gold",
+      "focusCost": 1
+    },
+    {
+      "id": "electrocharge-ii",
+      "name": "Electrocharge II",
+      "tier": "gold"
+    },
+    {
+      "id": "epic-rolldown",
+      "name": "Epic Rolldown",
+      "tier": "gold"
+    },
+    {
+      "id": "epoch",
+      "name": "Epoch",
+      "tier": "gold"
+    },
+    {
+      "id": "epoch-plus",
+      "name": "Epoch+",
+      "tier": "gold"
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "tier": "gold"
+    },
+    {
+      "id": "exclusive-customization",
+      "name": "Exclusive Customization",
+      "tier": "gold"
+    },
+    {
+      "id": "explosive-growth",
+      "name": "Explosive Growth",
+      "tier": "gold"
+    },
+    {
+      "id": "explosive-growth-plus",
+      "name": "Explosive Growth+",
+      "tier": "gold"
+    },
+    {
+      "id": "fourcing",
+      "name": "FOURcing",
+      "tier": "gold"
+    },
+    {
+      "id": "fighter-flight-ii",
+      "name": "Fighter Flight II",
+      "tier": "gold"
+    },
+    {
+      "id": "forever-burning-brighter",
+      "name": "Forever Burning Brighter",
+      "tier": "gold",
+      "focusTrait": "ionic-spark"
+    },
+    {
+      "id": "frontline-foundation",
+      "name": "Frontline Foundation",
+      "tier": "gold"
+    },
+    {
+      "id": "gain-21-gold",
+      "name": "Gain 21 Gold",
+      "tier": "gold"
+    },
+    {
+      "id": "gain-28-gold",
+      "name": "Gain 28 Gold",
+      "tier": "gold"
+    },
+    {
+      "id": "gathering-storm",
+      "name": "Gathering Storm",
+      "tier": "gold",
+      "focusTrait": "pentakill"
+    },
+    {
+      "id": "gilded-steel",
+      "name": "Gilded Steel",
+      "tier": "gold"
+    },
+    {
+      "id": "glass-cannon-ii",
+      "name": "Glass Cannon II",
+      "tier": "gold"
+    },
+    {
+      "id": "gold-destiny",
+      "name": "Gold Destiny",
+      "tier": "gold"
+    },
+    {
+      "id": "gold-destiny-plus",
+      "name": "Gold Destiny+",
+      "tier": "gold"
+    },
+    {
+      "id": "good-fourtune",
+      "name": "Good FOURtune",
+      "tier": "gold"
+    },
+    {
+      "id": "group-hug-ii",
+      "name": "Group Hug II",
+      "tier": "gold"
+    },
+    {
+      "id": "hard-bargain",
+      "name": "Hard Bargain",
+      "tier": "gold"
+    },
+    {
+      "id": "healing-orbs-ii",
+      "name": "Healing Orbs II",
+      "tier": "gold"
+    },
+    {
+      "id": "heart-of-steel",
+      "name": "Heart of Steel",
+      "tier": "gold"
+    },
+    {
+      "id": "heroic-grab-bag",
+      "name": "Heroic Grab Bag",
+      "tier": "gold"
+    },
+    {
+      "id": "heroic-grab-bag-plus",
+      "name": "Heroic Grab Bag+",
+      "tier": "gold"
+    },
+    {
+      "id": "heroic-grab-bag-plus-plus",
+      "name": "Heroic Grab Bag++",
+      "tier": "gold"
+    },
+    {
+      "id": "high-rolling",
+      "name": "High Rolling",
+      "tier": "gold",
+      "focusTrait": "renegade"
+    },
+    {
+      "id": "hustler",
+      "name": "Hustler",
+      "tier": "gold"
+    },
+    {
+      "id": "immortalized-in-theater",
+      "name": "Immortalized in Theater",
+      "tier": "gold",
+      "focusTrait": "classical"
+    },
+    {
+      "id": "infinity-protection",
+      "name": "Infinity Protection",
+      "tier": "gold"
+    },
+    {
+      "id": "investment-strategy",
+      "name": "Investment Strategy",
+      "tier": "gold"
+    },
+    {
+      "id": "it-s-me-baby",
+      "name": "It's Me, Baby",
+      "tier": "gold"
+    },
+    {
+      "id": "jeweled-lotus",
+      "name": "Jeweled Lotus",
+      "tier": "gold"
+    },
+    {
+      "id": "know-your-enemy",
+      "name": "Know Your Enemy",
+      "tier": "gold"
+    },
+    {
+      "id": "knowledge-download-ii",
+      "name": "Knowledge Download II",
+      "tier": "gold"
+    },
+    {
+      "id": "late-game-scaling",
+      "name": "Late Game Scaling",
+      "tier": "gold",
+      "focusCost": 5
+    },
+    {
+      "id": "legion-of-threes",
+      "name": "Legion Of Threes",
+      "tier": "gold",
+      "focusCost": 3
+    },
+    {
+      "id": "lifeguard-on-duty",
+      "name": "Lifeguard on Duty",
+      "tier": "gold",
+      "focusChampion": "renekton"
+    },
+    {
+      "id": "light-up-the-sky",
+      "name": "Light up the Sky",
+      "tier": "gold",
+      "focusTrait": "ionic-spark"
+    },
+    {
+      "id": "magic-roll",
+      "name": "Magic Roll",
+      "tier": "gold"
+    },
+    {
+      "id": "makeshift-armor-ii",
+      "name": "Makeshift Armor II",
+      "tier": "gold"
+    },
+    {
+      "id": "malicious-monetization",
+      "name": "Malicious Monetization",
+      "tier": "gold"
+    },
+    {
+      "id": "max-build",
+      "name": "Max Build",
+      "tier": "gold"
+    },
+    {
+      "id": "money-hungry",
+      "name": "Money Hungry",
+      "tier": "gold"
+    },
+    {
+      "id": "money-hungry-plus",
+      "name": "Money Hungry+",
+      "tier": "gold"
+    },
+    {
+      "id": "no-scout-no-pivot",
+      "name": "NO SCOUT NO PIVOT",
+      "tier": "gold"
+    },
+    {
+      "id": "our-hearts-aligned",
+      "name": "Our Hearts Aligned",
+      "tier": "gold",
+      "focusTrait": "ionic-spark"
+    },
+    {
+      "id": "pandora-s-items-ii",
+      "name": "Pandora's Items II",
+      "tier": "gold"
+    },
+    {
+      "id": "pandora-s-items-ii-plus",
+      "name": "Pandora's Items II+",
+      "tier": "gold"
+    },
+    {
+      "id": "pandora-s-items-ii-plus-plus",
+      "name": "Pandora's Items II++",
+      "tier": "gold"
+    },
+    {
+      "id": "patient-study",
+      "name": "Patient Study",
+      "tier": "gold"
+    },
+    {
+      "id": "pilfer",
+      "name": "Pilfer",
+      "tier": "gold"
+    },
+    {
+      "id": "pi-ata",
+      "name": "Piñata",
+      "tier": "gold"
+    },
+    {
+      "id": "plot-armor",
+      "name": "Plot Armor",
+      "tier": "gold"
+    },
+    {
+      "id": "portable-forge",
+      "name": "Portable Forge",
+      "tier": "gold"
+    },
+    {
+      "id": "promised-protection",
+      "name": "Promised Protection",
+      "tier": "gold"
+    },
+    {
+      "id": "randuin-s-omen",
+      "name": "Randuin's Omen",
+      "tier": "gold"
+    },
+    {
+      "id": "rare-collection",
+      "name": "Rare Collection",
+      "tier": "gold"
+    },
+    {
+      "id": "replication",
+      "name": "Replication",
+      "tier": "gold"
+    },
+    {
+      "id": "reunion-show-ii",
+      "name": "Reunion Show II",
+      "tier": "gold"
+    },
+    {
+      "id": "rock-all-nite",
+      "name": "Rock All Nite",
+      "tier": "gold",
+      "focusTrait": "rock"
+    },
+    {
+      "id": "running-wild",
+      "name": "Running Wild",
+      "tier": "gold",
+      "focusTrait": "k-da"
+    },
+    {
+      "id": "sacrificial-dummy",
+      "name": "Sacrificial Dummy",
+      "tier": "gold"
+    },
+    {
+      "id": "salvage-bin",
+      "name": "Salvage Bin",
+      "tier": "gold"
+    },
+    {
+      "id": "salvage-bin-plus",
+      "name": "Salvage Bin+",
+      "tier": "gold"
+    },
+    {
+      "id": "seraphim-s-staff",
+      "name": "Seraphim's Staff",
+      "tier": "gold"
+    },
+    {
+      "id": "slammin",
+      "name": "Slammin'",
+      "tier": "gold"
+    },
+    {
+      "id": "slammin-plus",
+      "name": "Slammin'+",
+      "tier": "gold"
+    },
+    {
+      "id": "small-squad",
+      "name": "Small Squad",
+      "tier": "gold"
+    },
+    {
+      "id": "solo-leveling",
+      "name": "Solo Leveling",
+      "tier": "gold"
+    },
+    {
+      "id": "solo-plate",
+      "name": "Solo Plate",
+      "tier": "gold"
+    },
+    {
+      "id": "speedy-double-kill",
+      "name": "Speedy Double Kill",
+      "tier": "gold"
+    },
+    {
+      "id": "spirit-of-redemption",
+      "name": "Spirit Of Redemption",
+      "tier": "gold"
+    },
+    {
+      "id": "spreading-roots",
+      "name": "Spreading Roots",
+      "tier": "gold"
+    },
+    {
+      "id": "spreading-roots-plus",
+      "name": "Spreading Roots+",
+      "tier": "gold"
+    },
+    {
+      "id": "staffsmith-ii",
+      "name": "Staffsmith II",
+      "tier": "gold"
+    },
+    {
+      "id": "stakeholder-management",
+      "name": "Stakeholder Management",
+      "tier": "gold",
+      "focusTrait": "manager"
+    },
+    {
+      "id": "stakeholder-management-plus",
+      "name": "Stakeholder Management+",
+      "tier": "gold",
+      "focusTrait": "manager"
+    },
+    {
+      "id": "star-power",
+      "name": "Star Power",
+      "tier": "gold",
+      "focusTrait": "k-da"
+    },
+    {
+      "id": "stats-on-stats-ii",
+      "name": "Stats On Stats II",
+      "tier": "gold"
+    },
+    {
+      "id": "strange-duet-ii",
+      "name": "Strange Duet II",
+      "tier": "gold"
+    },
+    {
+      "id": "submit-to-the-pit",
+      "name": "Submit to the Pit",
+      "tier": "gold"
+    },
+    {
+      "id": "swordsmith-ii",
+      "name": "Swordsmith II",
+      "tier": "gold"
+    },
+    {
+      "id": "the-drop-ii",
+      "name": "The Drop II",
+      "tier": "gold"
+    },
+    {
+      "id": "the-golden-dragon",
+      "name": "The Golden Dragon",
+      "tier": "gold"
+    },
+    {
+      "id": "tibbers-i-can-t-see-the-stage",
+      "name": "Tibbers! I Can't See the Stage",
+      "tier": "gold"
+    },
+    {
+      "id": "time-skip",
+      "name": "Time Skip",
+      "tier": "gold"
+    },
+    {
+      "id": "trade-sector",
+      "name": "Trade Sector",
+      "tier": "gold"
+    },
+    {
+      "id": "trade-sector-plus",
+      "name": "Trade Sector+",
+      "tier": "gold"
+    },
+    {
+      "id": "u-r-f",
+      "name": "U.R.F",
+      "tier": "gold"
+    },
+    {
+      "id": "verticality-ii",
+      "name": "Verticality II",
+      "tier": "gold"
+    },
+    {
+      "id": "warpath",
+      "name": "Warpath",
+      "tier": "gold"
+    },
+    {
+      "id": "weight-the-worth",
+      "name": "Weight The Worth",
+      "tier": "gold"
+    },
+    {
+      "id": "worth-the-wait",
+      "name": "Worth the Wait",
+      "tier": "gold"
+    },
+    {
+      "id": "woven-magic",
+      "name": "Woven Magic",
+      "tier": "gold"
+    },
+    {
+      "id": "zeke-s-herald",
+      "name": "Zeke's Herald",
+      "tier": "gold"
+    },
+    {
+      "id": "zz-rot-portal",
+      "name": "Zz'Rot Portal",
+      "tier": "gold"
+    },
+    {
+      "id": "reroll-exe",
+      "name": "reroll.exe",
+      "tier": "gold",
+      "focusTrait": "hyperpop"
+    },
+    {
+      "id": "3-4-time",
+      "name": "3/4 Time",
+      "tier": "silver"
+    },
+    {
+      "id": "4-4-time",
+      "name": "4/4 Time",
+      "tier": "silver"
+    },
+    {
+      "id": "augmented-power",
+      "name": "Augmented Power",
+      "tier": "silver"
+    },
+    {
+      "id": "axe-crescendo",
+      "name": "Axe Crescendo",
+      "tier": "silver",
+      "focusChampion": "olaf"
+    },
+    {
+      "id": "backup-bows",
+      "name": "Backup Bows",
+      "tier": "silver"
+    },
+    {
+      "id": "band-of-thieves",
+      "name": "Band of Thieves",
+      "tier": "silver"
+    },
+    {
+      "id": "beltsmith",
+      "name": "Beltsmith",
+      "tier": "silver"
+    },
+    {
+      "id": "bite-marks",
+      "name": "Bite Marks",
+      "tier": "silver",
+      "focusChampion": "elise"
+    },
+    {
+      "id": "blind-box",
+      "name": "Blind Box",
+      "tier": "silver"
+    },
+    {
+      "id": "boxing-lessons",
+      "name": "Boxing Lessons",
+      "tier": "silver"
+    },
+    {
+      "id": "branching-out",
+      "name": "Branching Out",
+      "tier": "silver"
+    },
+    {
+      "id": "branching-out-plus",
+      "name": "Branching Out+",
+      "tier": "silver"
+    },
+    {
+      "id": "bundle-o-shrooms",
+      "name": "Bundle o' Shrooms",
+      "tier": "silver"
+    },
+    {
+      "id": "called-shot",
+      "name": "Called Shot",
+      "tier": "silver"
+    },
+    {
+      "id": "capital-gains",
+      "name": "Capital Gains",
+      "tier": "silver"
+    },
+    {
+      "id": "caretaker-s-ally",
+      "name": "Caretaker's Ally",
+      "tier": "silver"
+    },
+    {
+      "id": "carve-a-path",
+      "name": "Carve a Path",
+      "tier": "silver"
+    },
+    {
+      "id": "caster-apprentice",
+      "name": "Caster Apprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "celestial-blessing",
+      "name": "Celestial Blessing",
+      "tier": "silver"
+    },
+    {
+      "id": "champ-delivery",
+      "name": "Champ Delivery",
+      "tier": "silver"
+    },
+    {
+      "id": "champ-delivery-plus",
+      "name": "Champ Delivery+",
+      "tier": "silver"
+    },
+    {
+      "id": "champ-delivery-plus-plus",
+      "name": "Champ Delivery++",
+      "tier": "silver"
+    },
+    {
+      "id": "cheat-code",
+      "name": "Cheat Code",
+      "tier": "silver"
+    },
+    {
+      "id": "cognitive-tax",
+      "name": "Cognitive Tax",
+      "tier": "silver"
+    },
+    {
+      "id": "cognitive-tax-plus",
+      "name": "Cognitive Tax+",
+      "tier": "silver"
+    },
+    {
+      "id": "component-buffet",
+      "name": "Component Buffet",
+      "tier": "silver"
+    },
+    {
+      "id": "corrosion",
+      "name": "Corrosion",
+      "tier": "silver"
+    },
+    {
+      "id": "crafted-crafting",
+      "name": "Crafted Crafting",
+      "tier": "silver"
+    },
+    {
+      "id": "crit-rune",
+      "name": "Crit Rune",
+      "tier": "silver"
+    },
+    {
+      "id": "crit-rune-plus",
+      "name": "Crit Rune+",
+      "tier": "silver"
+    },
+    {
+      "id": "dancin-n-prancin",
+      "name": "Dancin' n' Prancin'",
+      "tier": "silver",
+      "focusChampion": "lillia"
+    },
+    {
+      "id": "dummify",
+      "name": "Dummify",
+      "tier": "silver"
+    },
+    {
+      "id": "electrocharge",
+      "name": "Electrocharge",
+      "tier": "silver"
+    },
+    {
+      "id": "expedition",
+      "name": "Expedition",
+      "tier": "silver"
+    },
+    {
+      "id": "extra-buckles",
+      "name": "Extra Buckles",
+      "tier": "silver"
+    },
+    {
+      "id": "feeling-lucky",
+      "name": "Feeling Lucky",
+      "tier": "silver"
+    },
+    {
+      "id": "feeling-lucky-plus",
+      "name": "Feeling Lucky+",
+      "tier": "silver"
+    },
+    {
+      "id": "fighter-apprentice",
+      "name": "Fighter Apprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "fighter-flight",
+      "name": "Fighter Flight",
+      "tier": "silver"
+    },
+    {
+      "id": "find-your-center",
+      "name": "Find Your Center",
+      "tier": "silver"
+    },
+    {
+      "id": "flowing-tears",
+      "name": "Flowing Tears",
+      "tier": "silver"
+    },
+    {
+      "id": "focused-fire",
+      "name": "Focused Fire",
+      "tier": "silver"
+    },
+    {
+      "id": "forge-a-friend",
+      "name": "Forge A Friend",
+      "tier": "silver"
+    },
+    {
+      "id": "future-focused",
+      "name": "Future Focused",
+      "tier": "silver"
+    },
+    {
+      "id": "glass-cannon",
+      "name": "Glass Cannon",
+      "tier": "silver"
+    },
+    {
+      "id": "good-for-something",
+      "name": "Good For Something",
+      "tier": "silver"
+    },
+    {
+      "id": "group-hug",
+      "name": "Group Hug",
+      "tier": "silver"
+    },
+    {
+      "id": "he-s-electric",
+      "name": "He's Electric",
+      "tier": "silver",
+      "focusChampion": "kennen"
+    },
+    {
+      "id": "healing-orbs",
+      "name": "Healing Orbs",
+      "tier": "silver"
+    },
+    {
+      "id": "iron-assets",
+      "name": "Iron Assets",
+      "tier": "silver"
+    },
+    {
+      "id": "item-grab-bag",
+      "name": "Item Grab Bag",
+      "tier": "silver"
+    },
+    {
+      "id": "keeping-tempo",
+      "name": "Keeping Tempo",
+      "tier": "silver"
+    },
+    {
+      "id": "kick-start",
+      "name": "Kick Start",
+      "tier": "silver"
+    },
+    {
+      "id": "kingslayer",
+      "name": "Kingslayer",
+      "tier": "silver"
+    },
+    {
+      "id": "knowledge-download",
+      "name": "Knowledge Download",
+      "tier": "silver"
+    },
+    {
+      "id": "late-game-specialist",
+      "name": "Late Game Specialist",
+      "tier": "silver"
+    },
+    {
+      "id": "latent-forge",
+      "name": "Latent Forge",
+      "tier": "silver"
+    },
+    {
+      "id": "loaded-dice",
+      "name": "Loaded Dice",
+      "tier": "silver"
+    },
+    {
+      "id": "makeshift-armor",
+      "name": "Makeshift Armor",
+      "tier": "silver"
+    },
+    {
+      "id": "marksman-apprentice",
+      "name": "Marksman Apprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "missed-connections",
+      "name": "Missed Connections",
+      "tier": "silver"
+    },
+    {
+      "id": "one-twos-three",
+      "name": "One Twos Three",
+      "tier": "silver"
+    },
+    {
+      "id": "one-two-five",
+      "name": "One, Two, Five!",
+      "tier": "silver"
+    },
+    {
+      "id": "pandora-s-bench",
+      "name": "Pandora's Bench",
+      "tier": "silver"
+    },
+    {
+      "id": "pandora-s-items",
+      "name": "Pandora's Items",
+      "tier": "silver"
+    },
+    {
+      "id": "partial-ascension",
+      "name": "Partial Ascension",
+      "tier": "silver"
+    },
+    {
+      "id": "patience-is-a-virtue",
+      "name": "Patience Is A Virtue",
+      "tier": "silver"
+    },
+    {
+      "id": "punch-line",
+      "name": "Punch Line",
+      "tier": "silver",
+      "focusChampion": "sett"
+    },
+    {
+      "id": "pyramid-scheme-level-2",
+      "name": "Pyramid Scheme, Level 2",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-3",
+      "name": "Pyramid Scheme, Level 3",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-4",
+      "name": "Pyramid Scheme, Level 4",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-5",
+      "name": "Pyramid Scheme, Level 5",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-6",
+      "name": "Pyramid Scheme, Level 6",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-7",
+      "name": "Pyramid Scheme, Level 7",
+      "tier": "silver"
+    },
+    {
+      "id": "pyramid-scheme-level-8",
+      "name": "Pyramid Scheme, Level 8",
+      "tier": "silver"
+    },
+    {
+      "id": "quick-streaks",
+      "name": "Quick Streaks",
+      "tier": "silver"
+    },
+    {
+      "id": "recombobulator",
+      "name": "Recombobulator",
+      "tier": "silver"
+    },
+    {
+      "id": "reunion-show",
+      "name": "Reunion Show",
+      "tier": "silver"
+    },
+    {
+      "id": "rolling-for-days",
+      "name": "Rolling For Days",
+      "tier": "silver"
+    },
+    {
+      "id": "silver-destiny",
+      "name": "Silver Destiny",
+      "tier": "silver"
+    },
+    {
+      "id": "silver-destiny-plus",
+      "name": "Silver Destiny+",
+      "tier": "silver"
+    },
+    {
+      "id": "silver-destiny-plus-plus",
+      "name": "Silver Destiny++",
+      "tier": "silver"
+    },
+    {
+      "id": "silver-spoon",
+      "name": "Silver Spoon",
+      "tier": "silver"
+    },
+    {
+      "id": "slice-of-life",
+      "name": "Slice of Life",
+      "tier": "silver"
+    },
+    {
+      "id": "slightly-magic-roll",
+      "name": "Slightly Magic Roll",
+      "tier": "silver"
+    },
+    {
+      "id": "small-grab-bag",
+      "name": "Small Grab Bag",
+      "tier": "silver"
+    },
+    {
+      "id": "staffsmith",
+      "name": "Staffsmith",
+      "tier": "silver"
+    },
+    {
+      "id": "stand-united",
+      "name": "Stand United",
+      "tier": "silver"
+    },
+    {
+      "id": "stats-on-stats",
+      "name": "Stats On Stats",
+      "tier": "silver"
+    },
+    {
+      "id": "strange-duet",
+      "name": "Strange Duet",
+      "tier": "silver"
+    },
+    {
+      "id": "swordsmith",
+      "name": "Swordsmith",
+      "tier": "silver"
+    },
+    {
+      "id": "tank-apprentice",
+      "name": "Tank Apprentice",
+      "tier": "silver"
+    },
+    {
+      "id": "team-building",
+      "name": "Team Building",
+      "tier": "silver"
+    },
+    {
+      "id": "the-drop",
+      "name": "The Drop",
+      "tier": "silver"
+    },
+    {
+      "id": "the-tower",
+      "name": "The Tower",
+      "tier": "silver"
+    },
+    {
+      "id": "twin-guardians",
+      "name": "Twin Guardians",
+      "tier": "silver"
+    },
+    {
+      "id": "verticality",
+      "name": "Verticality",
+      "tier": "silver"
+    },
+    {
+      "id": "world-tour",
+      "name": "World Tour",
+      "tier": "silver"
+    },
+    {
+      "id": "young-and-wild-and-free",
+      "name": "Young and Wild and Free",
+      "tier": "silver"
+    }
+  ]
 }

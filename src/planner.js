@@ -1,3 +1,4 @@
+import { bonusSlots, resolveAugments } from './augments.js';
 import { colladId } from './roster.js';
 
 export const modes = {
@@ -18,15 +19,17 @@ export function championSlot({ id, exclusiveGroup }) {
   return exclusiveGroup ? `group:${exclusiveGroup}` : `champion:${id}`;
 }
 
-export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds = [], mode }) {
+export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], mode }) {
   if (!Number.isInteger(level) || level < 1 || level > roster.maxLevel) {
     throw new Error('Cấp độ nằm ngoài giới hạn của bộ dữ liệu.');
   }
 
+  const augments = resolveAugments(roster, augmentIds);
+  const size = level + bonusSlots(augments);
   const collad = new Set(colladIds);
   const locked = new Set(lockedIds);
   const known = new Map(roster.champions.map((champion) => [champion.id, champion]));
-  if (locked.size > level || [...locked].some((id) => !known.has(id)) ||
+  if (locked.size > size || [...locked].some((id) => !known.has(id)) ||
       [...collad].some((id) => !known.get(id)?.colladEligible)) {
     throw new Error('Kiểm tra danh sách Collab và số tướng muốn giữ.');
   }
@@ -38,27 +41,49 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
 
   const unlocked = new Set([...unlockedIds, ...locked]);
   const available = roster.champions.filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id));
-  if (new Set(available.map(championSlot)).size < level) {
+  if (new Set(available.map(championSlot)).size < size) {
     throw new Error('Chưa đủ tướng khả dụng cho cấp này. Hãy kiểm tra danh sách tướng đã mở khóa.');
   }
 
   const traitIndexes = new Map(roster.traits.map((trait, index) => [trait.id, index]));
+  const emblems = new Map();
+  for (const { emblem } of augments) {
+    if (emblem) {
+      const index = traitIndexes.get(emblem);
+      emblems.set(index, (emblems.get(index) ?? 0) + 1);
+    }
+  }
+
+  function effectiveCount(index, nativeCount, teamSize) {
+    return nativeCount + Math.min(emblems.get(index) ?? 0, teamSize - nativeCount);
+  }
+
   const contributions = roster.traits.map(({ id, thresholds }) => {
     const isCollad = id === colladId;
-    const weight = isCollad && mode === 'collad' ? 10 : isCollad ? 4.5 : 3.4;
-    return Array.from({ length: roster.maxLevel + 1 }, (_, count) => {
+    const baseWeight = isCollad && mode === 'collad' ? 10 : isCollad ? 4.5 : 3.4;
+    const focus = augments.filter(({ focusTrait }) => focusTrait === id).length;
+    const weight = baseWeight + focus * 3;
+    return Array.from({ length: size + 2 }, (_, count) => {
       const reached = thresholds.filter((threshold) => threshold <= count).length;
       const next = thresholds[reached];
       const previous = thresholds[reached - 1] ?? 0;
       const progress = next ? (count - previous) / (next - previous) : 0;
-      return reached * weight + progress * (weight * 0.45);
+      return reached * weight + progress * (weight * 0.45) + focus * count * 0.8;
     });
   });
   const candidates = available.map((champion, index) => {
     const traits = collad.has(champion.id) && !champion.traits.includes(colladId)
       ? [...champion.traits, colladId]
       : champion.traits;
-    return { ...champion, index, slot: championSlot(champion), traitIndexes: traits.map((id) => traitIndexes.get(id)) };
+    const indexes = traits.map((id) => traitIndexes.get(id));
+    const focusScore = augments.reduce((score, augment) =>
+      score + (augment.focusChampion === champion.id ? 16 : 0) +
+        (augment.focusCost === champion.cost ? 2 : 0), 0);
+    return {
+      ...champion, index, slot: championSlot(champion), focusScore,
+      traitIndexes: indexes,
+      affectedTraits: [...new Set([...indexes, ...emblems.keys()])],
+    };
   });
 
   function canAdd(team, champion) {
@@ -68,11 +93,13 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
   function addChampion(team, champion) {
     const counts = team.counts.slice();
     let synergy = team.synergy;
-    for (const index of champion.traitIndexes) {
-      const score = contributions[index];
-      synergy += score[counts[index] + 1] - score[counts[index]];
-      counts[index] += 1;
+    for (const index of champion.traitIndexes) counts[index] += 1;
+    for (const index of champion.affectedTraits) {
+      const before = effectiveCount(index, team.counts[index], team.indices.length);
+      const after = effectiveCount(index, counts[index], team.indices.length + 1);
+      synergy += contributions[index][after] - contributions[index][before];
     }
+    const focus = team.focus + champion.focusScore;
 
     const tanks = team.tanks + Number(champion.role === 'tank');
     const carries = team.carries + Number(champion.role === 'carry');
@@ -82,8 +109,8 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
     const costPenalty = Math.max(0, 9 - level) * 0.16;
 
     return {
-      indices, counts, tanks, carries, support, cost, synergy,
-      score: synergy + roleScore(tanks, carries, support, Math.max(2, level)) - cost * costPenalty,
+      indices, counts, tanks, carries, support, cost, synergy, focus,
+      score: focus + synergy + roleScore(tanks, carries, support, Math.max(2, level)) - cost * costPenalty,
     };
   }
 
@@ -94,12 +121,12 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
 
   const empty = {
     indices: [], counts: new Uint8Array(roster.traits.length), tanks: 0, carries: 0,
-    support: 0, cost: 0, synergy: 0, score: 0,
+    support: 0, cost: 0, synergy: 0, focus: 0, score: 0,
   };
   let beam = [candidates.filter(({ id }) => locked.has(id)).reduce(addChampion, empty)];
 
   // A bounded search keeps interactive response times usable for full-size rosters.
-  for (let size = locked.size; size < level; size += 1) {
+  for (let filled = locked.size; filled < size; filled += 1) {
     const next = new Map();
     for (const team of beam) {
       for (const champion of candidates) {
@@ -127,15 +154,32 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
 
   function describeTraits(team) {
     return roster.traits.map((trait, index) => {
-      const count = team.counts[index];
+      const count = effectiveCount(index, team.counts[index], team.indices.length);
       const reached = trait.thresholds.findLast((threshold) => threshold <= count) ?? 0;
       const next = trait.thresholds.find((threshold) => threshold > count) ?? null;
       return { id: trait.id, name: trait.name, count, reached, next, countBy: trait.countBy };
     });
   }
 
+  function emblemHolders(team, retained = []) {
+    const holders = [];
+    for (const [index, total] of emblems) {
+      const trait = roster.traits[index].id;
+      const previous = new Set(retained.filter((holder) => holder.trait === trait).map(({ champion }) => champion));
+      const eligible = team.indices.map((id) => candidates[id])
+        .filter((champion) => !champion.traitIndexes.includes(index))
+        .sort((a, b) => Number(previous.has(b.id)) - Number(previous.has(a.id)))
+        .slice(0, total);
+      for (const champion of eligible) {
+        holders.push({ champion: champion.id, trait: roster.traits[index].id });
+      }
+    }
+    return holders;
+  }
+
   return selected.map((team) => {
     const traits = describeTraits(team);
+    const holders = emblemHolders(team);
     const upgrade = level < roster.maxLevel && candidates
       .filter((champion) => canAdd(team, champion))
       .map((champion) => ({ champion, expanded: addChampion(team, champion) }))
@@ -145,8 +189,10 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
       champions: team.indices.map((index) => candidates[index].id),
       traits,
       cost: team.cost,
+      emblemHolders: holders,
       upgrade: upgrade ? {
         champion: upgrade.champion.id,
+        emblemHolders: emblemHolders(upgrade.expanded, holders),
         traits: describeTraits(upgrade.expanded).filter((trait, index) => trait.reached > traits[index].reached),
       } : null,
     };

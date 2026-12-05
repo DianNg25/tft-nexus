@@ -153,3 +153,49 @@ test('a team, its next-level upgrade, and locked choices cannot combine the two 
     /biến thể loại trừ nhau/,
   );
 });
+
+test('Cursed Crown expands the current and next-level board without changing the player level', () => {
+  const match = { level: 2, mode: 'balanced', colladIds: [], lockedIds: ['elise', 'gnar', 'olaf'] };
+  assert.throws(() => suggestTeams(set19Roster, match), /số tướng muốn giữ/);
+  const teams = suggestTeams(set19Roster, { ...match, augmentIds: ['cursed-crown'] });
+  assert.ok(teams.length);
+  for (const team of teams) {
+    assert.equal(team.champions.length, 4);
+    assert.ok(match.lockedIds.every((id) => team.champions.includes(id)));
+    assert.ok(team.upgrade && !team.champions.includes(team.upgrade.champion));
+  }
+});
+
+test('known emblems raise a milestone only on legal holders and retain holders when adding a unit', () => {
+  const [team] = suggestTeams(set19Roster, {
+    level: 3, mode: 'balanced', colladIds: [], lockedIds: ['ezreal', 'sett', 'olaf'],
+    augmentIds: ['heartsteel-crown', 'heartsteel-circlet'],
+  });
+  assert.deepEqual(team.emblemHolders, [{ champion: 'olaf', trait: 'heartsteel' }]);
+  assert.equal(trait(team, 'heartsteel').count, 3);
+  assert.ok(team.upgrade.emblemHolders.some(({ champion }) => champion === 'olaf'));
+
+  const [allNative] = suggestTeams(set19Roster, {
+    level: 2, mode: 'balanced', colladIds: [], lockedIds: ['ezreal', 'sett'],
+    augmentIds: ['heartsteel-crown'],
+  });
+  assert.deepEqual(allNative.emblemHolders, []);
+  assert.equal(trait(allNative, 'heartsteel').count, 2);
+});
+
+test('champion augments affect ranking without requiring or unlocking the unit', () => {
+  const match = { level: 1, mode: 'balanced', colladIds: [], lockedIds: [] };
+  const prior = suggestTeams(set19Roster, match);
+  const [withAugment] = suggestTeams(set19Roster, { ...match, augmentIds: ['axe-crescendo'] });
+  assert.deepEqual(withAugment.champions, ['olaf']);
+  assert.notDeepEqual(prior, suggestTeams(set19Roster, { ...match, augmentIds: ['axe-crescendo'] }));
+  assert.deepEqual(prior, suggestTeams(set19Roster, { ...match, augmentIds: ['branching-out'] }));
+});
+
+test('augment selections reject unknown entries and a fourth augment', () => {
+  const match = { level: 1, mode: 'balanced', colladIds: [], lockedIds: [] };
+  assert.throws(() => suggestTeams(set19Roster, { ...match, augmentIds: ['missing'] }), /tối đa 3 lõi/);
+  assert.throws(() => suggestTeams(set19Roster, {
+    ...match, augmentIds: ['axe-crescendo', 'cursed-crown', 'heartsteel-crown', 'branching-out'],
+  }), /tối đa 3 lõi/);
+});

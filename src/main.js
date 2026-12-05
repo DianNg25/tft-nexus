@@ -1,4 +1,5 @@
 import './styles.css';
+import { augmentTiers, bonusSlots, maxAugments, resolveAugments } from './augments.js';
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
@@ -22,7 +23,7 @@ function make(tag, className, content) {
 }
 
 function starterMatch(roster) {
-  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], mode: 'balanced' };
+  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], augmentIds: [], mode: 'balanced' };
 }
 
 function restore() {
@@ -45,6 +46,8 @@ function restore() {
       match.lockedIds = restoreIds(saved.lockedIds, ids);
       const unlockable = new Set(roster.champions.filter(({ unlockRequired }) => unlockRequired).map(({ id }) => id));
       match.unlockedIds = restoreIds(saved.unlockedIds, unlockable);
+      match.augmentIds = restoreIds(saved.augmentIds, new Set(roster.augments.map(({ id }) => id)))
+        .slice(0, maxAugments);
       return { imported, match };
     }
   } catch {
@@ -68,6 +71,9 @@ const pickedList = byId('picked');
 const suggestions = byId('suggestions');
 const generateButton = byId('generate');
 const rosterFile = byId('roster-file');
+const augmentSearch = byId('augment-search');
+const augmentOptions = byId('augment-options');
+const pickedAugments = byId('picked-augments');
 
 function save() {
   try {
@@ -112,6 +118,69 @@ function championMark(champion) {
 
 function normalized(text) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replaceAll('đ', 'd').trim();
+}
+
+function augmentEffects(augment) {
+  const effects = [];
+  if (augment.emblem) effects.push(`Ấn ${traitNames.get(augment.emblem)}`);
+  if (augment.bonusSlots) effects.push(`+${augment.bonusSlots} ô đội hình`);
+  if (augment.focusChampion) effects.push(`Ưu tiên ${championsById.get(augment.focusChampion).name}`);
+  if (augment.focusTrait) effects.push(`Ưu tiên ${traitNames.get(augment.focusTrait)}`);
+  if (augment.focusCost) effects.push(`Ưu tiên tướng ${augment.focusCost} vàng`);
+  return effects;
+}
+
+function renderAugmentOptions() {
+  const query = normalized(augmentSearch.value);
+  const selected = new Set(match.augmentIds);
+  const matches = roster.augments.map((augment) => ({ augment, effects: augmentEffects(augment) }))
+    .filter(({ augment, effects }) =>
+      normalized([augment.name, augmentTiers[augment.tier], ...effects].join(' ')).includes(query))
+    .sort((a, b) => Number(selected.has(b.augment.id)) - Number(selected.has(a.augment.id)) ||
+      Number(b.effects.length > 0) - Number(a.effects.length > 0) ||
+      a.augment.name.localeCompare(b.augment.name));
+
+  augmentOptions.replaceChildren(...matches.slice(0, 12).map(({ augment, effects }) => {
+    const button = make('button', 'augment-option');
+    button.type = 'button';
+    button.dataset.augment = augment.id;
+    button.setAttribute('aria-pressed', selected.has(augment.id));
+    button.disabled = selected.size === maxAugments && !selected.has(augment.id);
+    const heading = make('span', 'augment-option-name');
+    heading.append(make('strong', '', augment.name), make('span', `augment-tier ${augment.tier}`, augmentTiers[augment.tier]));
+    button.append(heading, make('small', '', effects.join(' · ') || 'Chưa có quy tắc tính đội hình'));
+    return button;
+  }));
+
+  const status = byId('augment-search-status');
+  status.textContent = matches.length > 12
+    ? `Hiện 12/${matches.length} lõi. Nhập tên để thu hẹp kết quả.`
+    : matches.length ? '' : 'Không tìm thấy lõi phù hợp.';
+}
+
+function renderAugments() {
+  const selected = resolveAugments(roster, match.augmentIds);
+  byId('augment-count').textContent = `${selected.length}/${maxAugments}`;
+  pickedAugments.replaceChildren(...selected.map((augment) => {
+    const button = make('button', 'pick', `${augment.name} ×`);
+    button.type = 'button';
+    button.dataset.augment = augment.id;
+    button.setAttribute('aria-label', `Bỏ lõi ${augment.name}`);
+    button.title = augmentEffects(augment).join(' · ') || 'Chưa có quy tắc tính đội hình';
+    return button;
+  }));
+  if (!selected.length) pickedAugments.append(make('span', 'none-selected', 'Chưa chọn lõi'));
+  renderAugmentOptions();
+}
+
+function toggleAugment(id) {
+  if (match.augmentIds.includes(id)) {
+    match.augmentIds = match.augmentIds.filter((selected) => selected !== id);
+  } else if (match.augmentIds.length < maxAugments) {
+    match.augmentIds.push(id);
+  }
+  renderAugments();
+  matchChanged();
 }
 
 function renderRoster() {
@@ -174,8 +243,9 @@ function renderValidation() {
   const message = byId('match-validation');
   const slots = new Set(match.lockedIds.map((id) => championSlot(championsById.get(id))));
   let error = '';
-  if (match.lockedIds.length > match.level) {
-    error = 'Số tướng muốn giữ vượt quá số ô ở cấp hiện tại.';
+  const size = match.level + bonusSlots(resolveAugments(roster, match.augmentIds));
+  if (match.lockedIds.length > size) {
+    error = 'Số tướng muốn giữ vượt quá số ô đội hình hiện tại.';
   } else if (slots.size < match.lockedIds.length) {
     error = 'Các biến thể loại trừ nhau không thể được giữ cùng lúc.';
   }
@@ -222,6 +292,9 @@ function renderDataset() {
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
   byId('dataset').textContent = roster.name;
   byId('use-set19').hidden = !imported;
+  byId('augment-setup').hidden = !roster.augments.length;
+  byId('augment-picker').open = false;
+  augmentSearch.value = '';
   search.value = '';
   levelInput.replaceChildren(...Array.from({ length: roster.maxLevel }, (_, index) => {
     const level = index + 1;
@@ -231,6 +304,7 @@ function renderDataset() {
   modeInput.value = match.mode;
   renderRoster();
   renderSelection();
+  renderAugments();
   renderValidation();
 }
 
@@ -239,7 +313,9 @@ function renderTeam(team, index) {
   const header = make('div', 'lineup-heading');
   const title = index === 0 ? 'Phù hợp nhất' : `Phương án ${index + 1}`;
   const titleNode = make('h3', '', title);
-  const meta = make('span', 'lineup-meta', `Cấp ${match.level} · ${team.cost} vàng`);
+  const extra = team.champions.length - match.level;
+  const slots = extra ? ` · ${team.champions.length} ô` : '';
+  const meta = make('span', 'lineup-meta', `Cấp ${match.level}${slots} · ${team.cost} vàng`);
   header.append(titleNode, meta);
 
   const units = make('ul', 'lineup-units');
@@ -256,6 +332,12 @@ function renderTeam(team, index) {
     if (collad.has(id)) {
       unit.classList.add('is-collad');
       notes.push('Collab');
+    }
+    const emblems = team.emblemHolders.filter(({ champion }) => champion === id)
+      .map(({ trait }) => traitNames.get(trait));
+    if (emblems.length) {
+      unit.classList.add('has-emblem');
+      notes.push(`Cầm Ấn ${emblems.join(', ')}`);
     }
     if (locked.has(id)) {
       unit.classList.add('is-locked');
@@ -291,6 +373,11 @@ function renderTeam(team, index) {
   }
 
   card.append(header, units, traits);
+  if (team.emblemHolders.length) {
+    const items = team.emblemHolders.map(({ champion, trait }) =>
+      `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
+    card.append(make('p', 'emblem-plan', items.join(' · ')));
+  }
   if (team.upgrade) {
     const upgrade = make('div', 'upgrade');
     const champion = championsById.get(team.upgrade.champion);
@@ -301,6 +388,13 @@ function renderTeam(team, index) {
       ).join(' · ');
       description.append(make('span', '', ` · Kích ${activated}`));
     }
+    const newEmblems = team.upgrade.emblemHolders.filter((next) =>
+      !team.emblemHolders.some(({ champion, trait }) => champion === next.champion && trait === next.trait));
+    if (newEmblems.length) {
+      const items = newEmblems.map(({ champion, trait }) =>
+        `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
+      description.append(make('span', '', ` · ${items.join(' · ')}`));
+    }
     upgrade.append(make('strong', '', `Cấp ${match.level + 1}`), description);
     card.append(upgrade);
   }
@@ -309,7 +403,10 @@ function renderTeam(team, index) {
 
 function renderTeams(teams) {
   suggestions.replaceChildren(...teams.map(renderTeam));
-  byId('results-caption').textContent = `${teams.length} phương án · ${modes[match.mode]}`;
+  const augments = resolveAugments(roster, match.augmentIds);
+  const applied = augments.filter((augment) => augmentEffects(augment).length);
+  const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
+  byId('results-caption').textContent = `${teams.length} phương án · ${modes[match.mode]}${detail}`;
   byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
 }
 
@@ -363,6 +460,19 @@ pickedList.addEventListener('click', (event) => {
    pickedList.querySelector('button:last-child') ?? search).focus();
 });
 search.addEventListener('input', renderRoster);
+augmentSearch.addEventListener('input', renderAugmentOptions);
+augmentOptions.addEventListener('click', (event) => {
+  const option = event.target.closest('button[data-augment]');
+  if (!option) return;
+  toggleAugment(option.dataset.augment);
+  (augmentOptions.querySelector(`button[data-augment="${option.dataset.augment}"]:enabled`) ?? augmentSearch).focus();
+});
+pickedAugments.addEventListener('click', (event) => {
+  const chip = event.target.closest('button[data-augment]');
+  if (!chip) return;
+  toggleAugment(chip.dataset.augment);
+  (pickedAugments.querySelector('button') ?? byId('augment-picker').querySelector('summary')).focus();
+});
 levelInput.addEventListener('change', () => {
   match.level = Number(levelInput.value);
   matchChanged();
@@ -420,4 +530,4 @@ byId('download-set19').addEventListener('click', () => {
 
 renderDataset();
 setResultState('Chọn tướng cho trận này', 'Chọn Collab, đặt cấp hiện tại rồi bấm “Gợi ý đội hình”.');
-if (match.colladIds.length || match.lockedIds.length || match.unlockedIds.length) generate();
+if (match.colladIds.length || match.lockedIds.length || match.unlockedIds.length || match.augmentIds.length) generate();

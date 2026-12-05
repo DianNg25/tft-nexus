@@ -54,6 +54,24 @@
             </select></label>
           </div>
 
+          <section id="augment-setup" class="augment-setup" aria-labelledby="augments-title" hidden>
+            <div class="augment-heading">
+              <h3 id="augments-title">Lõi đã chọn</h3>
+              <span id="augment-count"></span>
+            </div>
+            <div class="picked" id="picked-augments"></div>
+            <details id="augment-picker">
+              <summary>Chọn lõi</summary>
+              <label class="search-label">
+                <span class="sr-only">Tìm lõi theo tên hoặc tộc/hệ</span>
+                <span class="search-icon" aria-hidden="true"></span>
+                <input id="augment-search" type="search" placeholder="Tìm lõi theo tên hoặc tộc/hệ…">
+              </label>
+              <div id="augment-options" class="augment-options" aria-label="Danh sách lõi"></div>
+              <p id="augment-search-status" class="picker-description" role="status"></p>
+            </details>
+          </section>
+
           <div class="selection">
             <fieldset class="switcher">
               <legend class="sr-only">Danh sách tướng đang chỉnh</legend>

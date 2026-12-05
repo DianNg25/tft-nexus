@@ -30,10 +30,21 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm r
 1. Chọn cấp hiện tại và các tướng Collab của trận.
 2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
 3. Trong **Đã mở khóa**, đánh dấu các tướng mà bạn đã mở khóa trong trận. Khi đánh dấu một tướng ở **Tướng muốn giữ**, app tính tướng đó là đã mở khóa.
-4. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
-5. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
+4. Mở **Chọn lõi** và thêm tối đa ba lõi bạn đã lấy. Tìm theo tên hoặc tộc/hệ.
+5. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
+6. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
 
 App tính mốc Collab bằng số tướng có mặt trong đội hình và thuộc danh sách Collab của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
+
+## Gợi ý theo lõi
+
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+
+- **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
+- **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
+- **Lõi định hướng:** app tăng ưu tiên cho tướng, nhóm giá vàng hoặc tộc/hệ phù hợp. Đây là điểm ưu tiên để xếp hạng đội hình; app chưa mô phỏng giao tranh.
+
+Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trận, có ghi chú ở bộ chọn. App chưa suy ra Ấn ngẫu nhiên, điều kiện theo vòng, sát thương hay lợi tức vàng.
 
 ## Dữ liệu mùa
 
@@ -64,3 +75,5 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 - `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collab.
 
 - `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
+
+- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`) và có thể có `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots`.
