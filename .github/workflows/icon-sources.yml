@@ -1,0 +1,22 @@
+name: Inspect TFT icon sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public patch data
+        run: |
+          mkdir tft-icon-sources
+          curl -fsSL --max-time 60 https://raw.communitydragon.org/latest/cdragon/tft/en_us.json -o tft-icon-sources/communitydragon.json
+          curl -fsSL --max-time 60 https://data.metatft.com/lookups/TFTSet19_latest_en_us.json -o tft-icon-sources/metatft.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: tft-icon-sources
+          path: tft-icon-sources
+          retention-days: 1
