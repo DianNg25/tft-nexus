@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b111b">
+    <meta name="theme-color" content="#0d191d">
     <meta name="description" content="Lên đội hình TFT theo danh sách Collab của từng trận.">
     <link rel="icon" type="image/png" href="/src/nexus-icon.png?inline">
     <title>TFT Nexus — Công cụ lên đội hình</title>
@@ -12,10 +12,17 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#page-title">
-          <img class="brand-mark" src="/src/nexus-icon.png" width="33" height="33" alt="">
+          <img class="brand-mark" src="/src/nexus-icon.png" width="40" height="40" alt="">
           <span>TFT <strong>Nexus</strong></span>
         </a>
+        <fieldset id="workflows" class="workflows">
+          <legend class="sr-only">Cách xếp đội hình</legend>
+          <label><input type="radio" name="workflow" value="collad"><span>Đội hình Collab</span></label>
+          <label><input type="radio" name="workflow" value="emblem"><span>Đội hình theo Ấn</span></label>
+          <label><input type="radio" name="workflow" value="augment" checked><span>Meta theo lõi</span></label>
+        </fieldset>
         <div class="top-actions">
+          <span class="dataset" id="dataset"></span>
           <button id="import-roster" class="button outline" type="button">Nhập dữ liệu mùa</button>
           <input id="roster-file" type="file" accept=".json,application/json" hidden>
         </div>
@@ -28,16 +35,9 @@
           <h1 id="page-title">Xếp đội hình</h1>
           <p id="workflow-description">Bấm một lõi để xem đội hình theo meta.</p>
         </div>
-        <span class="dataset" id="dataset"></span>
+        <p id="results-caption" class="results-caption" hidden></p>
       </section>
       <p id="notice" class="notice" role="status" hidden></p>
-
-      <fieldset id="workflows" class="workflows">
-        <legend class="sr-only">Cách xếp đội hình</legend>
-        <label><input type="radio" name="workflow" value="augment" checked><span>Meta theo lõi</span></label>
-        <label><input type="radio" name="workflow" value="emblem"><span>Đội hình theo Ấn</span></label>
-        <label><input type="radio" name="workflow" value="collad"><span>Đội hình Collab</span></label>
-      </fieldset>
 
       <div class="workspace">
         <section class="panel setup" aria-labelledby="setup-title">
@@ -118,12 +118,6 @@
         </section>
 
         <section class="results" aria-labelledby="results-title">
-          <div class="section-heading">
-            <div>
-              <h2 id="results-title" tabindex="-1">Đội hình đề xuất</h2>
-              <p id="results-caption">Các phương án cho trận hiện tại.</p>
-            </div>
-          </div>
           <section id="meta-tools" class="meta-tools panel" aria-label="Bộ lọc đội hình meta" hidden>
             <div class="meta-heading">
               <div><h3 id="meta-augment"></h3><p id="meta-status"></p></div>
@@ -135,7 +129,23 @@
             </div>
           </section>
           <p id="result-status" class="sr-only" role="status"></p>
-          <div id="suggestions" class="suggestions"></div>
+          <div class="result-grid">
+            <div class="panel board-panel">
+              <div class="board-heading">
+                <h2 id="results-title" tabindex="-1">Bàn đấu đề xuất</h2>
+                <span id="board-info" class="lineup-meta" hidden></span>
+              </div>
+              <fieldset id="lineup-choices" class="lineup-choices" hidden>
+                <legend class="sr-only">Chọn phương án đội hình</legend>
+                <div id="lineup-options" class="lineup-options"></div>
+              </fieldset>
+              <div id="suggestions"></div>
+            </div>
+            <aside class="panel synergy" aria-labelledby="trait-panel-title">
+              <h3 id="trait-panel-title">Tộc hệ</h3>
+              <div id="result-traits"></div>
+            </aside>
+          </div>
         </section>
       </div>
 

@@ -93,6 +93,11 @@ const search = byId('champion-search');
 const rosterList = byId('roster');
 const pickedList = byId('picked');
 const suggestions = byId('suggestions');
+const resultsCaption = byId('results-caption');
+const lineupChoices = byId('lineup-choices');
+const lineupOptions = byId('lineup-options');
+const resultTraits = byId('result-traits');
+const boardInfo = byId('board-info');
 const generateButton = byId('generate');
 const matchFilters = byId('match-filters');
 const rosterFile = byId('roster-file');
@@ -380,9 +385,10 @@ function renderWorkflow() {
   for (const input of byId('workflows').querySelectorAll('input')) {
     input.checked = input.value === workflow;
   }
+  byId('page-title').textContent = active.heading;
   byId('workflow-description').textContent = active.hint;
-  byId('results-title').textContent = active.heading;
-  byId('setup-title').textContent = workflow === 'augment' ? 'Danh mục lõi' : 'Thiết lập trận';
+  byId('setup-title').textContent = workflow === 'augment' ? 'Danh mục lõi'
+    : workflow === 'collad' ? `Tướng ${traitNames.get(colladId)}` : 'Thiết lập trận';
   byId('augment-setup').hidden = workflow !== 'augment' || !roster.augments.length;
   byId('emblem-setup').hidden = workflow !== 'emblem';
   byId('collad-picker-field').hidden = workflow !== 'collad';
@@ -420,8 +426,13 @@ function setResultState(title, detail) {
   ornament.setAttribute('aria-hidden', 'true');
   box.append(ornament, make('h3', '', title), make('p', '', detail));
   suggestions.replaceChildren(box);
+  resultTraits.replaceChildren(make('p', 'tray-empty', 'Các mốc hiện theo phương án đang xem.'));
+  lineupOptions.replaceChildren();
+  lineupChoices.hidden = true;
+  lineupChoices.onchange = null;
+  boardInfo.hidden = true;
   byId('result-status').textContent = title;
-  byId('results-caption').textContent = 'Các phương án cho trận hiện tại.';
+  resultsCaption.hidden = true;
 }
 
 function cancelGeneration() {
@@ -442,7 +453,7 @@ function matchChanged() {
   renderValidation();
   const ready = workflow === 'emblem' ? match.emblemIds.length :
     workflow === 'collad' ? match.colladIds.length : match.augmentIds.length;
-  setResultState(workflows[workflow].heading, ready
+  setResultState('Chưa có đội hình', ready
     ? 'Bấm “Gợi ý đội hình” để dùng thiết lập hiện tại.'
     : workflows[workflow].hint);
 }
@@ -471,7 +482,9 @@ function renderDataset() {
   traitSearchNames = new Map(roster.traits.map(({ id, name, englishName }) => [id, [name, englishName ?? '']]));
   byId('collad-picker-name').textContent = `${traitNames.get(colladId)} trong trận`;
   modeInput.querySelector('option[value="collad"]').textContent = modeLabel('collad');
-  byId('dataset').textContent = roster.name;
+  const dataset = byId('dataset');
+  dataset.textContent = imported ? roster.name : 'Mùa 19 · 19.1';
+  dataset.title = roster.name;
   byId('use-set19').hidden = !imported;
   byId('augment-picker').open = roster.augments.length > 0;
   augmentSearch.value = '';
@@ -514,7 +527,7 @@ function lineupTraits(traits, { showCollab = false, emblemHolders = [], showInac
   const inactive = make('ul', 'trait-list');
   active.setAttribute('aria-label', 'Tộc hệ chính');
   inactive.setAttribute('aria-label', 'Tộc hệ chưa kích hoạt');
-  for (const trait of traits) {
+  for (const trait of [...traits].sort((a, b) => b.reached - a.reached || b.count - a.count)) {
     const pin = showCollab && trait.id === colladId;
     if (!pin && (!trait.count || (!trait.reached && !showInactive))) continue;
     const emblems = emblemHolders.filter(({ trait: id }) => id === trait.id).length;
@@ -536,34 +549,22 @@ function lineupTraits(traits, { showCollab = false, emblemHolders = [], showInac
   return block;
 }
 
-function renderTeam(team, index, settings) {
-  const card = make('article', 'panel lineup');
-  const header = make('div', 'lineup-heading');
-  const title = index === 0 ? 'Phù hợp nhất' : `Phương án ${index + 1}`;
-  const titleNode = make('h3', '', title);
-  const extra = team.champions.length - settings.level;
-  const slots = extra ? ` · ${team.champions.length} ô` : '';
-  const meta = make('span', 'lineup-meta', `Cấp ${settings.level}${slots} · ${team.cost} vàng`);
-  header.append(titleNode, meta);
-
-  const units = make('ul', 'lineup-units');
-  const collad = collabMembers(roster, settings.colladIds);
-  const locked = new Set(settings.lockedIds);
-  const tankFirst = (id) => Number(championsById.get(id).role === 'tank');
-  const sorted = [...team.champions].sort((a, b) =>
-    tankFirst(b) - tankFirst(a) || Number(collad.has(b)) - Number(collad.has(a)),
-  );
+function renderBoard(ids, { collab, locked = new Set(), emblemHolders = [] }) {
+  const board = make('div', 'battlefield');
+  const front = make('ul', 'lineup-units');
+  const back = make('ul', 'lineup-units');
+  const sorted = [...ids].sort((a, b) => Number(collab.has(b)) - Number(collab.has(a)));
   for (const id of sorted) {
     const champion = championsById.get(id);
     const unit = make('li', 'lineup-unit');
     const notes = [roles[champion.role]];
     const badges = make('span', 'unit-badges');
-    if (collad.has(id)) {
+    if (collab.has(id)) {
       unit.classList.add('is-collad');
       notes.push(traitNames.get(colladId));
       badges.append(traitIcon(colladId));
     }
-    const emblems = team.emblemHolders.filter(({ champion }) => champion === id)
+    const emblems = emblemHolders.filter(({ champion }) => champion === id)
       .map(({ trait }) => trait);
     if (emblems.length) {
       unit.classList.add('has-emblem');
@@ -581,20 +582,37 @@ function renderTeam(team, index, settings) {
     portrait.append(championMark(champion));
     if (badges.children.length) portrait.append(badges);
     unit.append(portrait, name);
-    units.append(unit);
+    (champion.role === 'tank' ? front : back).append(unit);
   }
+  for (const [label, units] of [['Chống chịu', front], ['Sát thương và hỗ trợ', back]]) {
+    if (!units.children.length) continue;
+    const row = make('div', 'board-row');
+    units.setAttribute('aria-label', label);
+    row.append(make('p', 'board-role', label), units);
+    board.append(row);
+  }
+  return board;
+}
+
+function renderTeam(team, index, settings) {
+  const card = make('article', 'lineup');
+  card.setAttribute('aria-label', `Phương án ${index + 1}`);
+  const extra = team.champions.length - settings.level;
+  const slots = extra ? ` · ${team.champions.length} ô` : '';
+  const info = `Cấp ${settings.level}${slots} · ${team.cost} vàng`;
+  const collab = collabMembers(roster, settings.colladIds);
+  card.append(renderBoard(team.champions, { collab, locked: new Set(settings.lockedIds), emblemHolders: team.emblemHolders }));
 
   const traits = lineupTraits(team.traits, { showCollab: settings.ensureCollab, emblemHolders: team.emblemHolders });
   const colladTrait = team.traits.find(({ id }) => id === colladId);
   const unlocked = new Set([...settings.unlockedIds, ...settings.lockedIds]);
-  const availableCollabSlots = new Set([...collad].map((id) => championsById.get(id))
+  const availableCollabSlots = new Set([...collab].map((id) => championsById.get(id))
     .filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id)).map(championSlot));
   if (colladTrait.next && availableCollabSlots.size >= colladTrait.next) {
     const next = make('p', 'next-trait', `Thêm ${colladTrait.next - colladTrait.count} tướng để đạt mốc ${colladTrait.next} ${colladTrait.name}`);
     traits.insertBefore(next, traits.querySelector('.other-traits'));
   }
 
-  card.append(header, units, traits);
   if (team.emblemHolders.length) {
     const items = team.emblemHolders.map(({ champion, trait }) =>
       `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
@@ -625,14 +643,54 @@ function renderTeam(team, index, settings) {
         `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
       description.append(make('span', '', ` · ${items.join(' · ')}`));
     }
-    upgrade.append(make('strong', '', `Cấp ${settings.level + 1}`), description);
+    const upgradeText = make('div', 'upgrade-text');
+    upgradeText.append(make('strong', '', `Cấp ${settings.level + 1}`), description);
+    upgrade.append(championMark(champion), upgradeText);
     card.append(upgrade);
   }
-  return card;
+  return { card, traits, info };
+}
+
+function renderLineupChoices(entries, render, { reset = false } = {}) {
+  const focused = lineupChoices.contains(document.activeElement);
+  const previous = Number(lineupOptions.querySelector('input:checked')?.value ?? 0);
+  const initial = reset ? 0 : Math.min(previous, entries.length - 1);
+  const controls = entries.map(({ name }, index) => {
+    const label = make('label');
+    const text = `Phương án ${index + 1}`;
+    if (name) label.title = name;
+    const input = make('input');
+    input.type = 'radio';
+    input.name = 'lineup';
+    input.value = String(index);
+    input.checked = index === initial;
+    if (name) input.setAttribute('aria-label', `${text} · ${name}`);
+    label.append(input, make('span', '', text));
+    return label;
+  });
+
+  function show(index) {
+    const { card, traits, info } = render(entries[index], index);
+    suggestions.replaceChildren(card);
+    resultTraits.replaceChildren(traits.children.length ? traits : make('p', 'tray-empty', 'Chưa có mốc tộc hệ kích hoạt.'));
+    boardInfo.textContent = info;
+    boardInfo.hidden = false;
+    byId('result-status').textContent = `Đang xem phương án ${index + 1} trong ${entries.length} đội hình. ${info}`;
+  }
+
+  lineupOptions.replaceChildren(...controls);
+  lineupChoices.hidden = entries.length < 2;
+  lineupChoices.onchange = (event) => show(Number(event.target.value));
+  show(initial);
+  if (focused && !lineupChoices.hidden) controls[initial].firstElementChild.focus({ preventScroll: true });
 }
 
 function renderTeams(teams, settings, preview) {
-  suggestions.replaceChildren(...teams.map((team, index) => renderTeam(team, index, settings)));
+  if (!teams.length) {
+    setResultState('Chưa tạo được đội hình', 'Hãy kiểm tra số ô và tướng khả dụng.');
+    return;
+  }
+  renderLineupChoices(teams, (team, index) => renderTeam(team, index, settings));
   const augments = resolveAugments(roster, settings.augmentIds);
   const applied = augments.filter((augment) => augmentEffects(augment).length);
   const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
@@ -641,8 +699,8 @@ function renderTeams(teams, settings, preview) {
   const missingCollab = settings.ensureCollab && teams.length &&
     teams.every((team) => !team.traits.find(({ id }) => id === colladId).reached);
   const collabStatus = missingCollab ? ' · Chưa đủ tướng khả dụng hoặc ô để kích Collab' : '';
-  byId('results-caption').textContent = `${teams.length} phương án${basis}${detail}${patch}${collabStatus}`;
-  byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
+  resultsCaption.textContent = `${teams.length} phương án${basis}${detail}${patch}${collabStatus}`;
+  resultsCaption.hidden = false;
 }
 
 function generate({ showResults = false, settings = planSettings(), preview = false } = {}) {
@@ -680,40 +738,33 @@ function generate({ showResults = false, settings = planSettings(), preview = fa
 }
 
 function revealResults() {
-  if (!window.matchMedia('(max-width: 700px)').matches) return;
+  if (!window.matchMedia('(max-width: 760px)').matches) return;
   const heading = byId('results-title');
+  const metaTools = byId('meta-tools');
   heading.focus({ preventScroll: true });
-  heading.scrollIntoView({ block: 'start' });
+  (metaTools.hidden ? heading : metaTools).scrollIntoView({ block: 'start' });
 }
 
 function renderMetaBuild(build) {
-  const card = make('article', 'panel lineup');
-  const heading = make('div', 'lineup-heading');
+  const card = make('article', 'lineup');
   const average = build.avg.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
-  heading.append(make('h3', '', build.name),
-    make('span', 'lineup-meta', `${build.champions.length} ô · Hạng TB ${average}`));
-  const units = make('ul', 'lineup-units');
+  const info = `${build.champions.length} ô · Hạng TB ${average}`;
   const counts = new Map();
   for (const id of build.champions) {
-    const champion = championsById.get(id);
-    const unit = make('li', 'lineup-unit');
-    unit.title = `${champion.name} · ${champion.cost} vàng · ${roles[champion.role]}`;
-    unit.append(championMark(champion), make('span', 'unit-name', champion.name));
-    units.append(unit);
-    for (const trait of champion.traits) counts.set(trait, (counts.get(trait) ?? 0) + 1);
+    for (const trait of championsById.get(id).traits) counts.set(trait, (counts.get(trait) ?? 0) + 1);
   }
   const games = build.augmentGames
     ? `${build.augmentGames.toLocaleString('vi-VN')} trận có lõi này trong mẫu`
     : `${build.games.toLocaleString('vi-VN')} trận của đội hình · Thống kê chung`;
-  const traits = roster.traits.map((trait) => traitProgress(trait, counts.get(trait.id) ?? 0));
-  const active = lineupTraits(traits, { showInactive: false });
-  card.append(heading, units);
-  if (active.children.length) card.append(active);
+  const progress = roster.traits.map((trait) => traitProgress(trait, counts.get(trait.id) ?? 0));
+  const traits = lineupTraits(progress, { showInactive: false });
+  card.append(make('h3', 'board-build-name', build.name),
+    renderBoard(build.champions, { collab: collabMembers(roster, []) }));
   card.append(make('p', 'lineup-meta meta-reference', games));
   if (build.carry && build.items.length) {
     card.append(make('p', 'emblem-plan', `${build.carry} · ${build.items.join(' · ')}`));
   }
-  return card;
+  return { card, traits, info };
 }
 
 function renderMetaSizes(value = 0) {
@@ -742,12 +793,12 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   }
 
   if (builds.length) {
-    suggestions.replaceChildren(...builds.map(renderMetaBuild));
+    renderLineupChoices(builds, renderMetaBuild, { reset: showResults });
     const matched = builds.some(({ augmentGames }) => augmentGames);
     const compatible = builds.some(({ fit }) => fit > 0);
     const method = matched ? 'Có thống kê dùng lõi' : compatible ? 'Ghép theo tướng hoặc tộc/hệ' : 'Meta chung của patch';
-    byId('results-caption').textContent = `${builds.length} đội hình · ${method}`;
-    byId('result-status').textContent = `Đã tìm thấy ${builds.length} đội hình.`;
+    resultsCaption.textContent = `${builds.length} đội hình · ${method}`;
+    resultsCaption.hidden = false;
     if (showResults) revealResults();
     return;
   }

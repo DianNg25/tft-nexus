@@ -33,7 +33,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
 
-Thẻ đội hình hiển thị icon và màu của mốc tộc/hệ đang kích hoạt. Mở dòng **tộc hệ chưa kích hoạt** để xem các tộc/hệ còn thiếu mốc. Đội hình meta tính các mốc từ danh sách tướng trong thống kê. Các tộc/hệ thay đổi theo trận cần lựa chọn của người chơi ở tab Collab hoặc tab Ấn.
+Chọn **Phương án** ngay trên bàn đấu để đổi đội hình đang xem. Bàn đấu xếp tướng thành nhóm chống chịu và nhóm sát thương, hỗ trợ. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Đội hình meta tính mốc từ danh sách tướng trong thống kê. Các tộc/hệ thay đổi theo trận cần lựa chọn của người chơi ở tab Collab hoặc tab Ấn.
 
 ## Gợi ý theo lõi
 

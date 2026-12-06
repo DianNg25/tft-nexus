@@ -19,7 +19,7 @@ constexpr wchar_t appUrl[] = L"https://tft-nexus.invalid/index.html";
 constexpr wchar_t dataSource[] = L"https://github.com/clutch-ai1/claudeTFTmeloo";
 constexpr wchar_t runtimeUrl[] = L"https://developer.microsoft.com/microsoft-edge/webview2/";
 constexpr UINT_PTR smokeTimer = 1;
-constexpr COLORREF background = RGB(12, 18, 28);
+constexpr COLORREF background = RGB(13, 25, 29);
 
 struct Resource {
     std::wstring_view path;
