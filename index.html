@@ -25,11 +25,18 @@
       <section class="intro" aria-labelledby="page-title">
         <div>
           <h1 id="page-title">Xếp đội hình</h1>
-          <p>Bấm một lõi để xem build theo meta.</p>
+          <p id="workflow-description">Bấm một lõi để xem đội hình theo meta.</p>
         </div>
         <span class="dataset" id="dataset"></span>
       </section>
       <p id="notice" class="notice" role="status" hidden></p>
+
+      <fieldset id="workflows" class="workflows">
+        <legend class="sr-only">Cách xếp đội hình</legend>
+        <label><input type="radio" name="workflow" value="augment" checked><span>Meta theo lõi</span></label>
+        <label><input type="radio" name="workflow" value="emblem"><span>Đội hình theo Ấn</span></label>
+        <label><input type="radio" name="workflow" value="collad"><span>Đội hình Collab</span></label>
+      </fieldset>
 
       <div class="workspace">
         <section class="panel setup" aria-labelledby="setup-title">
@@ -68,11 +75,21 @@
             </details>
           </section>
 
+          <section id="emblem-setup" class="emblem-setup" aria-labelledby="emblem-title" hidden>
+            <h3 id="emblem-title">Ấn bạn đang có</h3>
+            <div class="emblem-fields">
+              <label><span class="sr-only">Chọn Ấn tộc/hệ</span><select id="emblem-select"></select></label>
+              <button id="add-emblem" class="button outline" type="button">Thêm Ấn</button>
+            </div>
+            <div class="picked" id="picked-emblems"></div>
+            <p class="picker-description" id="emblem-status"></p>
+          </section>
+
           <details class="match-filters" id="match-filters">
             <summary><span>Bộ lọc trận</span><small id="match-level-summary"></small></summary>
             <div class="field-row">
               <label>Cấp hiện tại<select id="level"></select></label>
-              <label>Cách xếp hạng<select id="mode">
+              <label id="collad-mode-field">Cách xếp hạng<select id="mode">
                 <option value="balanced">Cân bằng</option>
                 <option value="collad">Ưu tiên Collab</option>
               </select></label>
@@ -81,7 +98,7 @@
             <div class="selection">
               <fieldset class="switcher">
                 <legend class="sr-only">Danh sách tướng đang chỉnh</legend>
-                <label><input type="radio" name="picker" value="collad" checked><span><span id="collad-picker-name">Collab trong trận</span> <b id="collad-count"></b></span></label>
+                <label id="collad-picker-field"><input type="radio" name="picker" value="collad" checked><span><span id="collad-picker-name">Collab trong trận</span> <b id="collad-count"></b></span></label>
                 <label><input type="radio" name="picker" value="locked"><span>Tướng muốn giữ <b id="locked-count"></b></span></label>
                 <label><input type="radio" name="picker" value="unlocked"><span>Đã mở khóa <b id="unlocked-count"></b></span></label>
               </fieldset>

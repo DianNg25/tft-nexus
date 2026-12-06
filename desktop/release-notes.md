@@ -1,9 +1,9 @@
-## Một tệp EXE cho Windows
+## Ba cách xếp đội hình
 
-- Tải và mở trực tiếp `TFT-Nexus-Windows-x64.exe`. App dùng Microsoft Edge WebView2 Runtime có trên máy. Nếu thiếu runtime, app sẽ mở hướng dẫn tải của Microsoft khi bạn đồng ý.
-- Ảnh tướng và lõi được tải khi cần hiển thị. Danh sách tướng chỉ dựng khi mở **Bộ lọc trận**, còn danh sách lõi có sẵn khi mở app.
-- Giao diện xanh đậm và vàng, thu gọn cấu hình trận để chừa chỗ xem đội hình. Bấm lõi để xem các build theo meta.
-- Tên tộc/hệ và tên lõi đối chiếu theo danh mục tiếng Việt của ĐTCL mùa 19. Icon lõi Bạc có tông bạc. Tên tiếng Anh vẫn tìm được.
-- Bản Windows dùng vùng lưu WebView2 riêng. Nếu muốn nạp lại dữ liệu tùy chỉnh từ một tệp JSON cũ, dùng **Nhập dữ liệu mùa**.
+- **Meta theo lõi:** bấm một lõi để xem build theo meta và lọc thêm nếu cần.
+- **Đội hình theo Ấn:** nhập tối đa ba Ấn đang có. App gợi ý người cầm và tính mốc tộc/hệ sau khi trang bị.
+- **Đội hình Collab:** chọn tướng Collab của trận. App cân nhắc mốc tộc/hệ và độ gần với các đội hình meta mùa 19, rồi chỉ rõ số tướng trùng với đội hình tham chiếu.
 
-Bản `TFT-Nexus-Offline.html` tiếp tục mở được bằng trình duyệt. `SHA256SUMS.txt` có mã kiểm tra các tệp tải xuống.
+Cấp, tướng muốn giữ và tướng đã mở khóa dùng chung. Lõi, Ấn và danh sách Collab được lưu riêng cho từng luồng.
+
+Tải `TFT-Nexus-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2, hoặc mở `TFT-Nexus-Offline.html` bằng trình duyệt.

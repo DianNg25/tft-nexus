@@ -134,8 +134,14 @@ export function parseRoster(data) {
     };
   });
 
+  const emblemTraits = data.emblemTraits ?? [...new Set(augments.flatMap(({ emblem }) => emblem ? [emblem] : []))];
+  if (!Array.isArray(emblemTraits) || new Set(emblemTraits).size !== emblemTraits.length ||
+      emblemTraits.some((id) => !traitIds.has(id))) {
+    throw new Error('Danh sách Ấn phải dùng mã tộc/hệ đã khai báo.');
+  }
+
   return {
-    name: data.name.trim(), maxLevel: data.maxLevel, traits, champions, augments,
+    name: data.name.trim(), maxLevel: data.maxLevel, traits, champions, augments, emblemTraits: [...emblemTraits],
     ...(data.portraitSet === 'tft-set-19' ? { portraitSet: data.portraitSet } : {}),
   };
 }

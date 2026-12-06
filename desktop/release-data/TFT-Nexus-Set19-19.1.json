@@ -1418,7 +1418,8 @@
       "sona"
     ],
     "vietnameseReference": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
-    "augmentLocalization": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json"
+    "augmentLocalization": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
+    "emblemReference": "https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/udata.json"
   },
   "portraitSet": "tft-set-19",
   "augments": [
@@ -4074,5 +4075,28 @@
       "englishName": "Young and Wild and Free",
       "iconKind": "utility"
     }
+  ],
+  "emblemTraits": [
+    "arcanist",
+    "bodyguard",
+    "choreographer",
+    "rock",
+    "frontman",
+    "hyperpop",
+    "heartsteel",
+    "hitmaker",
+    "illbeats",
+    "ionic-spark",
+    "jazz",
+    "juggernaut",
+    "k-da",
+    "manager",
+    "slayer",
+    "beach-pop",
+    "pentakill",
+    "renegade",
+    "swiftstriker",
+    "true-damage",
+    "classical"
   ]
 }

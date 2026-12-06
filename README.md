@@ -27,14 +27,11 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 ## Sử dụng
 
-1. Chọn cấp hiện tại và các tướng Collab của trận.
-2. Nếu muốn giữ tướng trên bàn, đánh dấu chúng trong **Tướng muốn giữ**.
-3. Trong **Đã mở khóa**, đánh dấu các tướng mà bạn đã mở khóa trong trận. Khi đánh dấu một tướng ở **Tướng muốn giữ**, app tính tướng đó là đã mở khóa.
-4. Bấm vào một lõi trong **Đội hình theo lõi** để xem build ngay. Có thể lọc số ô sau, hoặc dùng **Lọc theo trận hiện tại** để thêm lõi vào tối đa ba lõi đang dùng cho bàn của bạn.
-5. Chọn **Cân bằng** hoặc **Ưu tiên Collab**, rồi bấm **Gợi ý đội hình**.
-6. Xem các mốc đã kích hoạt và tướng có thể thêm ở cấp kế tiếp. **Trận mới** xóa lựa chọn và giữ bộ dữ liệu đang dùng.
+- **Meta theo lõi** — bấm lõi để xem các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng các lõi đã chọn.
+- **Đội hình theo Ấn** — thêm tối đa 3 Ấn đang có, kể cả nhiều bản cùng loại. App chọn tướng cầm hợp lệ, tính mốc sau khi gắn và báo các Ấn cần thêm người cầm.
+- **Đội hình Collab** — chọn tướng thuộc Collab trong trận. App ưu tiên mốc kích hoạt, cân nhắc độ trùng tướng với đội hình meta và hiển thị phương án lên cấp.
 
-App tính mốc Collab bằng số tướng có mặt trong đội hình và thuộc danh sách Collab của trận. Thuật toán tìm đội hình theo mốc tộc/hệ, vai trò và chi phí, rồi chọn tối đa ba phương án. Xếp hạng mang tính gợi ý, không dùng tỷ lệ thắng, tình trạng cửa hàng hay tình trạng sở hữu tướng.
+Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
 
 ## Gợi ý theo lõi
 
@@ -50,7 +47,7 @@ Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trậ
 
 Bấm một lõi để xem đội hình ngay. App dùng [nguồn thống kê cộng đồng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo), hiện patch và giờ dữ liệu, kiểm tra nguồn khi mở phần xem lõi và kiểm tra lại mỗi 15 phút trong lúc phần này đang mở. Khi mất mạng, app vẫn có snapshot đi kèm.
 
-Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn chỉ có thống kê chung, app ghép đội hình theo tướng và tộc/hệ phù hợp, hoặc đánh dấu kết quả là meta chung của patch. Khi thiếu đội hình phù hợp, app sinh phương án theo quy tắc của lõi. Các bộ lọc của bàn hiện tại được áp dụng khi chọn **Lọc theo trận hiện tại**.
+Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn chỉ có thống kê chung, app ghép đội hình theo tướng và tộc/hệ phù hợp, hoặc đánh dấu kết quả là meta chung của patch. Khi thiếu đội hình phù hợp, app sinh phương án theo quy tắc của lõi. Các bộ lọc của bàn hiện tại được áp dụng khi chọn **Lọc theo trận hiện tại**. Tab Collab dùng meta làm tham chiếu để xếp hạng đội hình sinh từ tướng và mốc tộc/hệ. Số tướng trùng mô tả độ gần với đội hình tham chiếu.
 
 ## Dữ liệu mùa
 
@@ -83,3 +80,5 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 - `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
 
 - Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`) và có thể có `englishName`, `iconKind` hoặc `portraitChampion` để hiển thị. Các trường `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots` điều khiển xếp đội.
+
+- `emblemTraits` liệt kê mã các tộc/hệ có Ấn. Snapshot mùa 19 khai báo 21 loại.

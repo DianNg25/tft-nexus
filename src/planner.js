@@ -8,6 +8,7 @@ export const modes = {
 
 const beamWidth = 64;
 const resultLimit = 3;
+export const maxManualEmblems = 3;
 
 function roleScore(tanks, carries, support, level) {
   const desiredTanks = level >= 6 ? 2 : 1;
@@ -19,12 +20,19 @@ export function championSlot({ id, exclusiveGroup }) {
   return exclusiveGroup ? `group:${exclusiveGroup}` : `champion:${id}`;
 }
 
-export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], mode }) {
+export function suggestTeams(roster, {
+  level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], emblemIds = [],
+  metaReferences = [], mode,
+}) {
   if (!Number.isInteger(level) || level < 1 || level > roster.maxLevel) {
     throw new Error('Cấp độ nằm ngoài giới hạn của bộ dữ liệu.');
   }
 
   const augments = resolveAugments(roster, augmentIds);
+  if (!Array.isArray(emblemIds) || emblemIds.length > maxManualEmblems ||
+      emblemIds.some((id) => !roster.emblemTraits?.includes(id))) {
+    throw new Error('Chọn tối đa 3 Ấn có trong dữ liệu mùa.');
+  }
   const size = level + bonusSlots(augments);
   const collad = new Set(colladIds);
   const locked = new Set(lockedIds);
@@ -47,12 +55,15 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
 
   const traitIndexes = new Map(roster.traits.map((trait, index) => [trait.id, index]));
   const emblems = new Map();
-  for (const { emblem } of augments) {
-    if (emblem) {
-      const index = traitIndexes.get(emblem);
-      emblems.set(index, (emblems.get(index) ?? 0) + 1);
-    }
+  const emblemTraits = [...emblemIds, ...augments.flatMap(({ emblem }) => emblem ? [emblem] : [])];
+  for (const emblem of emblemTraits) {
+    const index = traitIndexes.get(emblem);
+    emblems.set(index, (emblems.get(index) ?? 0) + 1);
   }
+  const references = metaReferences.map((reference) => ({
+    ...reference,
+    members: new Set(reference.champions),
+  }));
 
   function effectiveCount(index, nativeCount, teamSize) {
     return nativeCount + Math.min(emblems.get(index) ?? 0, teamSize - nativeCount);
@@ -61,14 +72,16 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
   const contributions = roster.traits.map(({ id, thresholds }) => {
     const isCollad = id === colladId;
     const baseWeight = isCollad && mode === 'collad' ? 10 : isCollad ? 4.5 : 3.4;
-    const focus = augments.filter(({ focusTrait }) => focusTrait === id).length;
+    const focus = augments.filter(({ focusTrait }) => focusTrait === id).length +
+      Number(emblemIds.includes(id));
     const weight = baseWeight + focus * 3;
+    const collabBias = isCollad && mode === 'collad' ? 1.5 : 0;
     return Array.from({ length: size + 2 }, (_, count) => {
       const reached = thresholds.filter((threshold) => threshold <= count).length;
       const next = thresholds[reached];
       const previous = thresholds[reached - 1] ?? 0;
       const progress = next ? (count - previous) / (next - previous) : 0;
-      return reached * weight + progress * (weight * 0.45) + focus * count * 0.8;
+      return reached * weight + progress * (weight * 0.45) + (focus * 0.8 + collabBias) * count;
     });
   });
   const candidates = available.map((champion, index) => {
@@ -83,11 +96,18 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
       ...champion, index, slot: championSlot(champion), focusScore,
       traitIndexes: indexes,
       affectedTraits: [...new Set([...indexes, ...emblems.keys()])],
+      referenceIndexes: references.flatMap((reference, index) => reference.members.has(champion.id) ? [index] : []),
     };
   });
 
   function canAdd(team, champion) {
     return team.indices.every((index) => candidates[index].slot !== champion.slot);
+  }
+
+  function metaScore(index, shared) {
+    const reference = references[index];
+    if (shared < 2) return 0;
+    return ((shared - 1) ** 2 / reference.champions.length) * (1.8 - reference.avg * 0.08);
   }
 
   function addChampion(team, champion) {
@@ -100,6 +120,17 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
       synergy += contributions[index][after] - contributions[index][before];
     }
     const focus = team.focus + champion.focusScore;
+    const referenceCounts = team.referenceCounts.slice();
+    let metaAffinity = team.metaAffinity;
+    let nearestReference = team.nearestReference;
+    for (const index of champion.referenceIndexes) {
+      referenceCounts[index] += 1;
+      const score = metaScore(index, referenceCounts[index]);
+      if (score > metaAffinity || (score > 0 && score === metaAffinity && index < nearestReference)) {
+        metaAffinity = score;
+        nearestReference = index;
+      }
+    }
 
     const tanks = team.tanks + Number(champion.role === 'tank');
     const carries = team.carries + Number(champion.role === 'carry');
@@ -110,7 +141,8 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
 
     return {
       indices, counts, tanks, carries, support, cost, synergy, focus,
-      score: focus + synergy + roleScore(tanks, carries, support, Math.max(2, level)) - cost * costPenalty,
+      referenceCounts, metaAffinity, nearestReference,
+      score: metaAffinity + focus + synergy + roleScore(tanks, carries, support, Math.max(2, level)) - cost * costPenalty,
     };
   }
 
@@ -122,6 +154,7 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
   const empty = {
     indices: [], counts: new Uint8Array(roster.traits.length), tanks: 0, carries: 0,
     support: 0, cost: 0, synergy: 0, focus: 0, score: 0,
+    referenceCounts: new Uint8Array(references.length), metaAffinity: 0, nearestReference: -1,
   };
   let beam = [candidates.filter(({ id }) => locked.has(id)).reduce(addChampion, empty)];
 
@@ -180,6 +213,9 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
   return selected.map((team) => {
     const traits = describeTraits(team);
     const holders = emblemHolders(team);
+    const unusedEmblems = emblemTraits.slice();
+    for (const { trait } of holders) unusedEmblems.splice(unusedEmblems.indexOf(trait), 1);
+    const reference = references[team.nearestReference];
     const upgrade = level < roster.maxLevel && candidates
       .filter((champion) => canAdd(team, champion))
       .map((champion) => ({ champion, expanded: addChampion(team, champion) }))
@@ -190,6 +226,11 @@ export function suggestTeams(roster, { level, colladIds, lockedIds, unlockedIds 
       traits,
       cost: team.cost,
       emblemHolders: holders,
+      unusedEmblems,
+      metaReference: reference ? {
+        name: reference.name, shared: team.referenceCounts[team.nearestReference],
+        total: reference.champions.length,
+      } : null,
       upgrade: upgrade ? {
         champion: upgrade.champion.id,
         emblemHolders: emblemHolders(upgrade.expanded, holders),

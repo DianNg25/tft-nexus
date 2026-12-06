@@ -58,3 +58,15 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0) {
       b.fit - a.fit || a.avg - b.avg || b.games - a.games)
     .slice(0, 6);
 }
+
+export function lineupReferences(meta, collabIds) {
+  if (!meta) return [];
+  const collab = new Set(collabIds);
+  return meta.comps
+    .map(({ name, champions, avg, games }) => ({
+      name, champions, avg, games,
+      overlap: champions.filter((id) => collab.has(id)).length,
+    }))
+    .sort((a, b) => b.overlap - a.overlap || a.avg - b.avg || b.games - a.games)
+    .slice(0, 24);
+}

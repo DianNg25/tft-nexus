@@ -199,3 +199,36 @@ test('augment selections reject unknown entries and a fourth augment', () => {
     ...match, augmentIds: ['axe-crescendo', 'cursed-crown', 'heartsteel-crown', 'branching-out'],
   }), /tối đa 3 lõi/);
 });
+
+test('manual emblems can reach a milestone with separate holders or report unused copies', () => {
+  const settings = {
+    level: 3, mode: 'balanced', colladIds: [], lockedIds: ['ziggs', 'olaf', 'taric'],
+    emblemIds: ['arcanist', 'arcanist'],
+  };
+  const [team] = suggestTeams(set19Roster, settings);
+  assert.equal(trait(team, 'arcanist').count, 3);
+  assert.deepEqual(team.emblemHolders.map(({ champion }) => champion).sort(), ['olaf', 'taric']);
+  assert.deepEqual(team.unusedEmblems, []);
+
+  const [limited] = suggestTeams(set19Roster, { ...settings, level: 1, lockedIds: ['ziggs'] });
+  assert.deepEqual(limited.emblemHolders, []);
+  assert.deepEqual(limited.unusedEmblems, ['arcanist', 'arcanist']);
+  assert.throws(() => suggestTeams(set19Roster, { ...settings, emblemIds: ['collad'] }), /Ấn có trong dữ liệu/);
+});
+
+test('Collab prioritizes available selected champions while meta overlap breaks comparable ties', () => {
+  const roster = parseRoster({
+    name: 'Meta and Collab test', maxLevel: 3,
+    traits: [{ id: 'collad', name: 'Collab', thresholds: [2, 3] }],
+    champions: ['a', 'b', 'c', 'd'].map((id) => ({
+      id, name: id, cost: 1, role: 'carry', traits: [],
+    })),
+  });
+  const [team] = suggestTeams(roster, {
+    level: 3, mode: 'collad', colladIds: ['a', 'b'], lockedIds: [],
+    metaReferences: [{ name: 'Meta D', champions: ['a', 'b', 'd'], avg: 4, games: 1000 }],
+  });
+  assert.deepEqual(team.champions, ['a', 'b', 'd']);
+  assert.equal(trait(team, 'collad').reached, 2);
+  assert.deepEqual(team.metaReference, { name: 'Meta D', shared: 3, total: 3 });
+});
