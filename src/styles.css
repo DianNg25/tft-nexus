@@ -74,7 +74,7 @@ select { padding: 0 9px; }
 .search-label input::placeholder { color: #9aaabd; }
 .search-icon { display: inline-block; width: 12px; height: 12px; flex: 0 0 12px; border: 1.5px solid #9baec1; border-radius: 50%; position: relative; }
 .search-icon::after { content: ""; width: 5px; height: 1.5px; position: absolute; bottom: -2px; right: -4px; transform: rotate(46deg); background: #9baec1; }
-.roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; height: clamp(214px, 33vh, 274px); overflow: auto; scrollbar-color: #4a5a70 #15202c; padding: 4px 5px 4px 3px; margin: 7px -3px 0; }
+.roster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; height: clamp(204px, 25vh, 256px); overflow: auto; scrollbar-color: #4a5a70 #15202c; padding: 4px 5px 4px 3px; margin: 7px -3px 0; }
 .champion-option { position: relative; display: flex; gap: 7px; align-items: center; min-width: 0; background: #172536; border: 1px solid #293c51; border-radius: 8px; padding: 6px; text-align: left; color: #edf1fa; min-height: 46px; }
 .champion-option:hover { border-color: #a18252; }
 .champion-option[aria-pressed="true"] { border-color: #c19a60; background: #30291f; }
@@ -92,7 +92,7 @@ select { padding: 0 9px; }
 .champion-option .champion-mark { width: 32px; height: 32px; flex-basis: 32px; }
 .cost { font-size: 10px; color: var(--gold); margin-inline-start: auto; }
 .empty-roster { grid-column: 1 / -1; padding: 8px; }
-.generate { position: sticky; bottom: 0; z-index: 2; border-top: 1px solid var(--line); padding: 10px 0 6px; margin-top: 10px; background: var(--panel); }
+.generate { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
 .error { color: #ffb3bc; font-size: 13px; margin-bottom: 8px; }
 .notice { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; overflow-wrap: anywhere; }
 .notice.error { border-color: #704550; background: #321f2d; }

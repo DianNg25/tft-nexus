@@ -636,12 +636,12 @@ function renderTeams(teams, settings, preview) {
   const augments = resolveAugments(roster, settings.augmentIds);
   const applied = augments.filter((augment) => augmentEffects(augment).length);
   const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
-  const basis = preview ? 'Tính từ lõi' : workflows[workflow].heading;
+  const basis = preview ? ' · Tính từ lõi' : '';
   const patch = workflow === 'collad' && settings.metaReferences.length ? ` · Meta patch ${meta.patch}` : '';
   const missingCollab = settings.ensureCollab && teams.length &&
     teams.every((team) => !team.traits.find(({ id }) => id === colladId).reached);
   const collabStatus = missingCollab ? ' · Chưa đủ tướng khả dụng hoặc ô để kích Collab' : '';
-  byId('results-caption').textContent = `${teams.length} phương án · ${basis}${detail}${patch}${collabStatus}`;
+  byId('results-caption').textContent = `${teams.length} phương án${basis}${detail}${patch}${collabStatus}`;
   byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
 }
 

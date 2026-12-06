@@ -6,8 +6,8 @@
 
 ## Giao diện và icon app
 
-- Bố cục thoáng hơn, ảnh tướng lớn hơn và có dấu Collab hoặc Ấn trên mỗi tướng liên quan.
+- Bố cục thoáng hơn, ảnh tướng lớn hơn và có dấu Collab hoặc Ấn trên mỗi tướng liên quan. Nút gợi ý nằm dưới danh sách tướng trên cả màn hình hẹp.
 - Sau khi lên đội hình Collab, đổi cấp hoặc chế độ xếp hạng sẽ cập nhật gợi ý ngay.
 - Icon TFT Nexus có trên tệp `.exe`, cửa sổ Windows và tab trình duyệt.
 
-Tải `TFT-Nexus-v0.8.0-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.8.0-Offline.html` mở được trong trình duyệt.
+Tải `TFT-Nexus-v0.8.1-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.8.1-Offline.html` mở được trong trình duyệt.
