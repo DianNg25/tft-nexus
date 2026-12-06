@@ -31,6 +31,12 @@ jobs:
           labels = [[x['name'], x['rarity'], names.get(x['apiName'])] for x in en['augments']
                     if x.get('name') and x.get('rarity') in ('Silver', 'Gold', 'Prismatic')]
           json.dump(labels, open('/tmp/nexus-augment-labels.json', 'w'), ensure_ascii=False)
+          keys = ('apiName', 'name', 'icon', 'rarity', 'desc', 'effects', 'curveValues')
+          for record in en['augments']:
+              if record.get('name') in ('Blind Box', 'Blind Box II'):
+                  match = {k: record[k] for k in keys if k in record}
+                  match['localized'] = names.get(record['apiName'])
+                  print('::notice title=Set 19 blind box variant::' + json.dumps(match, ensure_ascii=False))
           PYTHON
       - name: Read localized augment labels part 1
         shell: bash
