@@ -101,7 +101,13 @@ def main():
     without_style = [id for id, art in traits.items() if not art.get("styles")]
     print(f"Matched {len(traits) - len(missing)}/{len(traits)} icons; missing: {missing}")
     print(f"Traits without breakpoint styles: {without_style}")
-    print(f"Collab and K/DA: {[(id, data.get('source'), data.get('styles')) for id, data in traits.items() if id in ('collad', 'k-da')]}")
+    for id in ("collad", "arcanist", "synthwave", "k-da"):
+        lookup_record = next(record for record in lookup["traits"] if record["apiName"] == traits[id]["apiName"])
+        client_record = client.get(lookup_record["apiName"], {})
+        raw = [[{k: e[k] for k in ("minUnits", "min", "style", "styleName") if k in e}
+                for e in record.get("effects") or record.get("levels") or []]
+               for record in (lookup_record, client_record)]
+        print(f"{id} raw styles (lookup, client): {raw}")
     if len(missing) > 5:
         raise ValueError("Set 19 artwork coverage is too low")
     Path(sys.argv[2]).write_text(json.dumps({"lookup": LOOKUP, "traits": traits}, indent=2) + "\n")
