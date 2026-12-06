@@ -62,13 +62,18 @@ jobs:
       - name: Prepare and check release files
         shell: bash
         run: |
+          name="TFT-Nexus-v$(node -p 'require("./package.json").version')"
           mkdir release-files
-          cp dist-offline/index.html release-files/TFT-Nexus-Offline.html
-          cp desktop/release-data/* release-files/
-          cp dist-desktop/TFT-Nexus-Windows-x64.exe release-files/
+          cp dist-offline/index.html "release-files/$name-Offline.html"
+          for data in desktop/release-data/*.json; do
+            file="${data##*/}"
+            suffix="${file#TFT-Nexus-}"
+            cp "$data" "release-files/$name-$suffix"
+          done
+          cp dist-desktop/TFT-Nexus-Windows-x64.exe "release-files/$name-Windows-x64.exe"
           cd release-files
-          sha256sum ./*.html ./*.json ./*.exe > SHA256SUMS.txt
-          sha256sum --check SHA256SUMS.txt
+          sha256sum ./*.html ./*.json ./*.exe > "$name-SHA256SUMS.txt"
+          sha256sum --check "$name-SHA256SUMS.txt"
       - name: Upload and publish the release
         if: github.ref_type == 'tag'
         shell: bash

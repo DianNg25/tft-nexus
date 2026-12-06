@@ -1,4 +1,5 @@
 import './styles.css';
+import { version } from '../package.json';
 import { augmentIcons, augmentTiers, bonusSlots, maxAugments, resolveAugments } from './augments.js';
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, maxManualEmblems, modes } from './planner.js';
@@ -312,6 +313,7 @@ function planSettings() {
     ...match,
     mode: isCollab ? match.mode : 'balanced',
     colladIds: isCollab ? match.colladIds : [],
+    ensureCollab: isCollab,
     augmentIds: workflow === 'augment' ? match.augmentIds : [],
     emblemIds: workflow === 'emblem' ? match.emblemIds : [],
     metaReferences: isCollab ? lineupReferences(meta, [...collabMembers(roster, match.colladIds)]) : [],
@@ -560,7 +562,10 @@ function renderTeams(teams, settings, preview) {
   const detail = applied.length ? ` · Theo ${applied.length} lõi có quy tắc xếp đội` : '';
   const basis = preview ? 'Tính từ lõi' : workflows[workflow].heading;
   const patch = workflow === 'collad' && settings.metaReferences.length ? ` · Meta patch ${meta.patch}` : '';
-  byId('results-caption').textContent = `${teams.length} phương án · ${basis}${detail}${patch}`;
+  const missingCollab = settings.ensureCollab && teams.length &&
+    teams.every((team) => !team.traits.find(({ id }) => id === colladId).reached);
+  const collabStatus = missingCollab ? ' · Chưa đủ tướng khả dụng hoặc ô để kích Collab' : '';
+  byId('results-caption').textContent = `${teams.length} phương án · ${basis}${detail}${patch}${collabStatus}`;
   byId('result-status').textContent = `Đã tìm thấy ${teams.length} đội hình.`;
 }
 
@@ -868,11 +873,12 @@ byId('download-set19').addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const link = make('a');
   link.href = url;
-  link.download = 'TFT-Nexus-Set19-19.1.json';
+  link.download = `TFT-Nexus-v${version}-Set19-19.1.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+byId('app-version').textContent = `v${version}`;
 renderDataset();
 matchChanged();
 if (workflow === 'collad') refreshMeta();

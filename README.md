@@ -6,11 +6,11 @@ Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collab c�
 
 Mở [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases) và chọn bản phù hợp:
 
-- **Windows 64-bit** — tải và mở `TFT-Nexus-Windows-x64.exe` trực tiếp. App dùng WebView2 của Microsoft. Nếu máy chưa có runtime, app sẽ hiện nút mở trang tải.
-- **Windows, macOS hoặc Linux** — tải `TFT-Nexus-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
-- **Dữ liệu mùa 19** — tải `TFT-Nexus-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** nếu cần nhập lại dữ liệu.
+- **Windows 64-bit** — tải và mở `TFT-Nexus-v<phiên-bản>-Windows-x64.exe` trực tiếp. App dùng WebView2 của Microsoft. Nếu máy chưa có runtime, app sẽ hiện nút mở trang tải.
+- **Windows, macOS hoặc Linux** — tải `TFT-Nexus-v<phiên-bản>-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
+- **Dữ liệu mùa 19** — tải `TFT-Nexus-v<phiên-bản>-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** nếu cần nhập lại dữ liệu.
 
-Hai bản tải về chạy offline. Bạn có thể dùng `SHA256SUMS.txt` trong bản phát hành để kiểm tra các tệp đã tải.
+Hai bản tải về chạy offline. Bạn có thể dùng tệp có hậu tố `-SHA256SUMS.txt` trong bản phát hành để kiểm tra các tệp đã tải.
 
 ## Chạy mã nguồn
 
@@ -29,7 +29,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 - **Meta theo lõi** — bấm lõi để xem các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng các lõi đã chọn.
 - **Đội hình theo Ấn** — thêm tối đa 3 Ấn đang có, kể cả nhiều bản cùng loại. App chọn tướng cầm hợp lệ, tính mốc sau khi gắn và báo các Ấn cần thêm người cầm.
-- **Đội hình Collab** — chọn tướng thuộc Collab trong trận. App ưu tiên mốc kích hoạt, cân nhắc độ trùng tướng với đội hình meta và hiển thị phương án lên cấp.
+- **Đội hình Collab** — chọn tướng thuộc Collab trong trận. Chế độ **Cân bằng** đạt mốc Collab đầu tiên khi khả thi. **Ưu tiên Collab** đạt mốc cao nhất có thể. App cân nhắc meta và các tộc/hệ khác khi xếp hạng các đội hình đạt mốc.
 
 Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
 

@@ -22,7 +22,7 @@ export function championSlot({ id, exclusiveGroup }) {
 
 export function suggestTeams(roster, {
   level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], emblemIds = [],
-  metaReferences = [], mode,
+  metaReferences = [], ensureCollab = false, mode,
 }) {
   if (!Number.isInteger(level) || level < 1 || level > roster.maxLevel) {
     throw new Error('Cấp độ nằm ngoài giới hạn của bộ dữ liệu.');
@@ -100,6 +100,12 @@ export function suggestTeams(roster, {
     };
   });
 
+  const collabIndex = traitIndexes.get(colladId);
+  const collabThresholds = roster.traits[collabIndex].thresholds;
+  const collabSlots = new Set(ensureCollab
+    ? candidates.filter(({ traitIndexes }) => traitIndexes.includes(collabIndex)).map(({ slot }) => slot)
+    : []);
+
   function canAdd(team, champion) {
     return team.indices.every((index) => candidates[index].slot !== champion.slot);
   }
@@ -142,6 +148,7 @@ export function suggestTeams(roster, {
     return {
       indices, counts, tanks, carries, support, cost, synergy, focus,
       referenceCounts, metaAffinity, nearestReference,
+      openCollabSlots: team.openCollabSlots - Number(collabSlots.has(champion.slot)),
       score: metaAffinity + focus + synergy + roleScore(tanks, carries, support, Math.max(2, level)) - cost * costPenalty,
     };
   }
@@ -155,8 +162,22 @@ export function suggestTeams(roster, {
     indices: [], counts: new Uint8Array(roster.traits.length), tanks: 0, carries: 0,
     support: 0, cost: 0, synergy: 0, focus: 0, score: 0,
     referenceCounts: new Uint8Array(references.length), metaAffinity: 0, nearestReference: -1,
+    openCollabSlots: collabSlots.size,
   };
-  let beam = [candidates.filter(({ id }) => locked.has(id)).reduce(addChampion, empty)];
+  const seed = candidates.filter(({ id }) => locked.has(id)).reduce(addChampion, empty);
+  let beam = [seed];
+
+  function possibleCollab(team) {
+    const possibleNative = team.counts[collabIndex] + Math.min(team.openCollabSlots, size - team.indices.length);
+    return effectiveCount(collabIndex, possibleNative, size);
+  }
+
+  let target = 0;
+  if (ensureCollab) {
+    const maximum = possibleCollab(seed);
+    const reachable = collabThresholds.filter((threshold) => threshold <= maximum);
+    target = (mode === 'collad' ? reachable.at(-1) : reachable[0]) ?? maximum;
+  }
 
   // A bounded search keeps interactive response times usable for full-size rosters.
   for (let filled = locked.size; filled < size; filled += 1) {
@@ -165,6 +186,8 @@ export function suggestTeams(roster, {
       for (const champion of candidates) {
         if (!canAdd(team, champion)) continue;
         const expanded = addChampion(team, champion);
+        // Keep space for a reachable Collab breakpoint even when other traits score higher at this step.
+        if (target && possibleCollab(expanded) < target) continue;
         const key = expanded.indices.join(',');
         if (!next.has(key)) next.set(key, expanded);
       }
@@ -210,6 +233,11 @@ export function suggestTeams(roster, {
     return holders;
   }
 
+  function collabMilestone(team) {
+    const count = effectiveCount(collabIndex, team.counts[collabIndex], team.indices.length);
+    return collabThresholds.findLast((threshold) => threshold <= count) ?? 0;
+  }
+
   return selected.map((team) => {
     const traits = describeTraits(team);
     const holders = emblemHolders(team);
@@ -219,7 +247,8 @@ export function suggestTeams(roster, {
     const upgrade = level < roster.maxLevel && candidates
       .filter((champion) => canAdd(team, champion))
       .map((champion) => ({ champion, expanded: addChampion(team, champion) }))
-      .sort((a, b) => compare(a.expanded, b.expanded))[0];
+      .sort((a, b) => (ensureCollab ? collabMilestone(b.expanded) - collabMilestone(a.expanded) : 0) ||
+        compare(a.expanded, b.expanded))[0];
 
     return {
       champions: team.indices.map((index) => candidates[index].id),

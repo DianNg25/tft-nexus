@@ -1,9 +1,9 @@
-## Ba cách xếp đội hình
+## Kích Collab khi đủ tướng và ô
 
-- **Meta theo lõi:** bấm một lõi để xem build theo meta và lọc thêm nếu cần.
-- **Đội hình theo Ấn:** nhập tối đa ba Ấn đang có. App gợi ý người cầm và tính mốc tộc/hệ sau khi trang bị.
-- **Đội hình Collab:** chọn tướng Collab của trận. App cân nhắc mốc tộc/hệ và độ gần với các đội hình meta mùa 19, rồi chỉ rõ số tướng trùng với đội hình tham chiếu.
+- Với **Cân bằng**, đội hình đạt mốc Collab đầu tiên khi có đủ tướng khả dụng và ô trống.
+- Với **Ưu tiên Collab**, đội hình đạt mốc cao nhất khả thi. Nếu chưa đủ cho mốc đầu, app dùng số tướng Collab tối đa có thể xếp và báo trạng thái.
+- Gợi ý lên cấp ưu tiên tướng giúp kích mốc Collab kế tiếp.
 
-Cấp, tướng muốn giữ và tướng đã mở khóa dùng chung. Lõi, Ấn và danh sách Collab được lưu riêng cho từng luồng.
+## Tệp tải xuống có số phiên bản
 
-Tải `TFT-Nexus-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2, hoặc mở `TFT-Nexus-Offline.html` bằng trình duyệt.
+Tải `TFT-Nexus-v0.7.1-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bạn cũng có thể mở `TFT-Nexus-v0.7.1-Offline.html` bằng trình duyệt. Tệp JSON mùa 19 và tệp checksum đều có phiên bản trong tên.

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { demoCollad, demoRoster } from '../src/demo-roster.js';
+import { lineupReferences, parseMeta } from '../src/meta.js';
+import metaSnapshot from '../src/meta-snapshot.json' with { type: 'json' };
 import { suggestTeams } from '../src/planner.js';
 import { parseRoster } from '../src/roster.js';
 import { set19Roster } from '../src/set19-roster.js';
@@ -231,4 +233,43 @@ test('Collab prioritizes available selected champions while meta overlap breaks 
   assert.deepEqual(team.champions, ['a', 'b', 'd']);
   assert.equal(trait(team, 'collad').reached, 2);
   assert.deepEqual(team.metaReference, { name: 'Meta D', shared: 3, total: 3 });
+});
+
+const picturedCollab = ['lillia', 'illaoi', 'renata-glasc', 'briar', 'mel'];
+
+test('the pictured level 7 match activates Collab even in Balanced mode', () => {
+  const references = lineupReferences(parseMeta(metaSnapshot, set19Roster), picturedCollab);
+  const match = {
+    level: 7, colladIds: picturedCollab, lockedIds: [], ensureCollab: true, metaReferences: references,
+  };
+  for (const [mode, target] of [['balanced', 3], ['collad', 5]]) {
+    const teams = suggestTeams(set19Roster, { ...match, mode });
+    assert.equal(teams.length, 3);
+    assert.ok(teams.every((team) => trait(team, 'collad').reached >= target));
+  }
+});
+
+test('the Collab target respects locked slots and exclusive variants', () => {
+  const match = {
+    level: 3, mode: 'balanced', colladIds: picturedCollab, lockedIds: ['olaf'], ensureCollab: true,
+  };
+  const teams = suggestTeams(set19Roster, match);
+  assert.equal(teams.length, 3);
+  assert.ok(teams.every((team) => team.champions.includes('olaf') && trait(team, 'collad').count === 2));
+
+  const variants = ['akali', 'akali-td'];
+  const exclusive = suggestTeams(set19Roster, {
+    ...match, colladIds: [...variants, 'renata-glasc'], lockedIds: ['akali-td'], unlockedIds: variants,
+  });
+  assert.ok(exclusive.length);
+  assert.ok(exclusive.every((team) => !team.champions.includes('akali') && trait(team, 'collad').count === 2));
+});
+
+test('the Collab upgrade suggests the unit that can reach the next breakpoint', () => {
+  const [team] = suggestTeams(set19Roster, {
+    level: 4, mode: 'balanced', colladIds: picturedCollab, lockedIds: picturedCollab.slice(0, 4),
+    ensureCollab: true,
+  });
+  assert.equal(team.upgrade.champion, 'mel');
+  assert.ok(team.upgrade.traits.some(({ id, reached }) => id === 'collad' && reached === 5));
 });
