@@ -33,7 +33,8 @@ def key(name):
 def portrait_urls(*records):
     assets = []
     for record in records:
-        aliases = [record.get("apiName"), record.get("characterName"), record.get("character_id")]
+        aliases = [record.get("apiName"), record.get("characterName"), record.get("character_id"),
+                   *(record.get("assetNames") or [])]
         for field in ART_FIELDS:
             path = record.get(field)
             if not isinstance(path, str):
@@ -49,8 +50,7 @@ def portrait_urls(*records):
             aliases.append(Path(path).stem)
         for alias in aliases:
             if isinstance(alias, str) and re.fullmatch(r"[a-zA-Z0-9_-]+", alias):
-                assets.extend(f"{CDN}/{folder}/{alias.lower()}.{extension}"
-                              for folder in ("units", "champions") for extension in ("png", "webp"))
+                assets.extend(f"{CDN}/champions/{alias.lower()}.{extension}" for extension in ("png", "webp", "jpg"))
     return list(dict.fromkeys(assets))
 
 
@@ -65,12 +65,6 @@ def main():
               for unit in season.get("champions", [])}
     planner = {unit["character_id"].lower(): unit for unit in planner.get("TFTSet19", [])}
     units = [unit for unit in lookup["units"] if unit.get("name") and unit.get("cost") and unit["apiName"].startswith("DA_")]
-    print(f"Set 19 sources: lookup {len(units)}, client {len(client)}, planner {len(planner)}", flush=True)
-    for unit in units:
-        if unit['name'] in ('Ekko', 'Akali'):
-            asset_info = {k: v for k, v in unit.items() if re.search(r'icon|path|splash|asset|name', k, re.I)}
-            print(f"Portrait fields: {asset_info}; keys: {list(unit)}", flush=True)
-
     def collect(champion):
         id = champion["id"]
         name = key(champion["name"])
@@ -84,6 +78,11 @@ def main():
         unit = matches[0]
         api = unit["apiName"].lower()
         urls = portrait_urls(planner.get(api, {}), client.get(api, {}), unit)
+        if id == "baron-nashor":
+            print(f"Baron asset fields: { {k: unit.get(k) for k in (*ART_FIELDS, 'assetNames', 'skin')} }", flush=True)
+            for channel in ("pbe", "latest"):
+                urls.extend(f"https://raw.communitydragon.org/{channel}/game/assets/characters/{api}/{directory}/{api}_{kind}.png"
+                            for directory in ("hud", "skins/base/images") for kind in ("square", "portrait"))
         for url in urls:
             data = download(url, optional=True)
             if not data:
@@ -91,7 +90,7 @@ def main():
             try:
                 with Image.open(io.BytesIO(data)) as source:
                     width, height = source.size
-                    if min(width, height) < 96 or max(width, height) / min(width, height) > 1.2:
+                    if min(width, height) < 96 or (id != "baron-nashor" and max(width, height) / min(width, height) > 1.2):
                         continue
                     size = min(width, height, 160)
                     image = ImageOps.fit(source.convert("RGB"), (size, size), Image.Resampling.LANCZOS)
