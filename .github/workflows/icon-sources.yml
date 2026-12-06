@@ -119,7 +119,7 @@ jobs:
             echo "::error::$(tail -n 10 /tmp/trait-collect.log | tr '\n' ' ')"
             exit 1
           fi
-          echo "::notice::$(tail -n 7 /tmp/trait-collect.log | tr '\n' ' ')"
+          echo "::notice::$(tail -n 2 /tmp/trait-collect.log | tr '\n' ' ')"
       - name: Publish trait snapshot
         run: |
           output_branch=tft-icons-set19

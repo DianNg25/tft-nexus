@@ -14,8 +14,8 @@ from PIL import Image, UnidentifiedImageError
 LOOKUP = "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json"
 CDRAGON = "https://raw.communitydragon.org/latest"
 CDN = "https://cdn.metatft.com/file/metatft"
-NUMERIC_STYLES = {1: "bronze", 2: "silver", 3: "gold", 4: "chromatic"}
-STYLE_NAMES = set(NUMERIC_STYLES.values()) | {"unique"}
+NUMERIC_STYLES = {1: "bronze", 2: "silver", 3: "gold", 4: "chromatic", 6: "unique"}
+STYLE_NAMES = set(NUMERIC_STYLES.values())
 
 
 def download(url, optional=False):
@@ -101,14 +101,7 @@ def main():
     without_style = [id for id, art in traits.items() if not art.get("styles")]
     print(f"Matched {len(traits) - len(missing)}/{len(traits)} icons; missing: {missing}")
     print(f"Traits without breakpoint styles: {without_style}")
-    for id in ("collad", "arcanist", "synthwave", "k-da"):
-        lookup_record = next(record for record in lookup["traits"] if record["apiName"] == traits[id]["apiName"])
-        client_record = client.get(lookup_record["apiName"], {})
-        raw = [[{k: e[k] for k in ("minUnits", "min", "style", "styleName") if k in e}
-                for e in record.get("effects") or record.get("levels") or []]
-               for record in (lookup_record, client_record)]
-        print(f"{id} raw styles (lookup, client): {raw}")
-    if len(missing) > 5:
+    if missing:
         raise ValueError("Set 19 artwork coverage is too low")
     Path(sys.argv[2]).write_text(json.dumps({"lookup": LOOKUP, "traits": traits}, indent=2) + "\n")
 
