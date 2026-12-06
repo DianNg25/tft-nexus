@@ -144,7 +144,7 @@ jobs:
         run: |
           python -m pip install Pillow==12.2.0
           if ! python scripts/collect-portraits.py desktop/release-data/TFT-Nexus-Set19-19.1.json /tmp/set19-portraits > /tmp/portrait-collect.log 2>&1; then
-            echo "::error::$(tail -n 12 /tmp/portrait-collect.log | tr '\n' ' ')"
+            while IFS= read -r line; do echo "::error::$line"; done < /tmp/portrait-collect.log
             exit 1
           fi
           while IFS= read -r line; do echo "::notice::$line"; done < /tmp/portrait-collect.log

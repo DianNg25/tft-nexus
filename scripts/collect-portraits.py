@@ -14,8 +14,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 LOOKUP = "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json"
 CDRAGON = "https://raw.communitydragon.org/latest"
 CLIENT = f"{CDRAGON}/plugins/rcp-be-lol-game-data/global/default"
-CDN = "https://cdn.metatft.com/file/metatft/units"
-ART_FIELDS = ("squareSplashIconPath", "squareIconPath", "squareIcon", "squareSplashIcon", "iconPath", "icon", "iconSmall")
+CDN = "https://cdn.metatft.com/file/metatft"
+ART_FIELDS = ("squareSplashIconPath", "squareIconPath", "squareIcon", "squareSplashIcon", "tileIcon", "iconPath", "icon", "iconSmall")
 VARIANTS = {"akali-td": "DA_Akali_TrueDamage19", "seraphine": "DA_Seraphine19_Indie"}
 
 
@@ -49,7 +49,8 @@ def portrait_urls(*records):
             aliases.append(Path(path).stem)
         for alias in aliases:
             if isinstance(alias, str) and re.fullmatch(r"[a-zA-Z0-9_-]+", alias):
-                assets.extend(f"{CDN}/{alias.lower()}.{extension}" for extension in ("png", "webp"))
+                assets.extend(f"{CDN}/{folder}/{alias.lower()}.{extension}"
+                              for folder in ("units", "champions") for extension in ("png", "webp"))
     return list(dict.fromkeys(assets))
 
 
@@ -63,7 +64,12 @@ def main():
     client = {unit["apiName"].lower(): unit for season in patch.get("setData", []) if season.get("number") == 19
               for unit in season.get("champions", [])}
     planner = {unit["character_id"].lower(): unit for unit in planner.get("TFTSet19", [])}
-    units = [unit for unit in lookup["units"] if unit.get("name") and unit.get("cost")]
+    units = [unit for unit in lookup["units"] if unit.get("name") and unit.get("cost") and unit["apiName"].startswith("DA_")]
+    print(f"Set 19 sources: lookup {len(units)}, client {len(client)}, planner {len(planner)}", flush=True)
+    for unit in units:
+        if unit['name'] in ('Ekko', 'Akali'):
+            asset_info = {k: v for k, v in unit.items() if re.search(r'icon|path|splash|asset|name', k, re.I)}
+            print(f"Portrait fields: {asset_info}; keys: {list(unit)}", flush=True)
 
     def collect(champion):
         id = champion["id"]
@@ -97,16 +103,11 @@ def main():
 
     with ThreadPoolExecutor(max_workers=10) as executor:
         matches = dict(executor.map(collect, roster))
-    print(f"Set 19 sources: lookup {len(units)}, client {len(client)}, planner {len(planner)}")
-    samples = {unit['apiName']: {k: unit[k] for k in (*ART_FIELDS, 'characterName', 'assetNames') if k in unit}
-               for unit in units if unit['name'] in ('Ekko', 'Akali')}
-    print(f"Portrait fields: {samples}")
-    for augment in lookup['augments']:
-        if augment.get('name') in ('Pain into Passion', 'The Immortal Journey', 'Band of Thieves II', 'Blind Box'):
-            print(f"Augment: {[augment.get(k) for k in ('apiName', 'rarity', 'icon', 'iconPath')]}")
     portraits = {id: value for id, value in matches.items() if isinstance(value, dict)}
     missing = {id: value for id, value in matches.items() if isinstance(value, str)}
-    print(f"Matched {len(portraits)}/{len(roster)} portraits; missing: {missing}")
+    print(f"Matched {len(portraits)}/{len(roster)} portraits; missing: {', '.join(missing)}")
+    for id in list(missing)[:5]:
+        print(f"{id}: {missing[id]}")
     if len(portraits) < 10:
         raise ValueError("Too few verified Set 19 portraits")
     manifest = {"lookup": LOOKUP, "portraits": portraits}
