@@ -30,7 +30,42 @@ jobs:
           names = {x['apiName']: x['name'] for x in vi['augments']}
           labels = [[x['name'], x['rarity'], names.get(x['apiName'])] for x in en['augments']
                     if x.get('name') and x.get('rarity') in ('Silver', 'Gold', 'Prismatic')]
-          for i in range(0, len(labels), 18):
+          json.dump(labels, open('/tmp/nexus-augment-labels.json', 'w'), ensure_ascii=False)
+          PYTHON
+      - name: Read localized augment labels part 1
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json
+          labels = json.load(open('/tmp/nexus-augment-labels.json'))
+          for i in range(0, min(len(labels), 144), 18):
+              print(f'::notice title=Set 19 augment labels {i // 18 + 1}::' + json.dumps(labels[i:i + 18], ensure_ascii=False))
+          PYTHON
+      - name: Read localized augment labels part 2
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json
+          labels = json.load(open('/tmp/nexus-augment-labels.json'))
+          for i in range(144, min(len(labels), 288), 18):
+              print(f'::notice title=Set 19 augment labels {i // 18 + 1}::' + json.dumps(labels[i:i + 18], ensure_ascii=False))
+          PYTHON
+      - name: Read localized augment labels part 3
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json
+          labels = json.load(open('/tmp/nexus-augment-labels.json'))
+          for i in range(288, min(len(labels), 432), 18):
+              print(f'::notice title=Set 19 augment labels {i // 18 + 1}::' + json.dumps(labels[i:i + 18], ensure_ascii=False))
+          PYTHON
+      - name: Read localized augment labels part 4
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json
+          labels = json.load(open('/tmp/nexus-augment-labels.json'))
+          for i in range(432, min(len(labels), 576), 18):
               print(f'::notice title=Set 19 augment labels {i // 18 + 1}::' + json.dumps(labels[i:i + 18], ensure_ascii=False))
           PYTHON
       - name: Collect verified icons
