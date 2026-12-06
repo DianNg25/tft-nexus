@@ -6,7 +6,7 @@ Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collab c�
 
 Mở [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases) và chọn bản phù hợp:
 
-- **Windows 64-bit** — tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe` trong thư mục đã giải nén.
+- **Windows 64-bit** — tải và mở `TFT-Nexus-Windows-x64.exe` trực tiếp. App dùng WebView2 của Microsoft. Nếu máy chưa có runtime, app sẽ hiện nút mở trang tải.
 - **Windows, macOS hoặc Linux** — tải `TFT-Nexus-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
 - **Dữ liệu mùa 19** — tải `TFT-Nexus-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** nếu cần nhập lại dữ liệu.
 
@@ -23,7 +23,7 @@ npm run dev
 
 Mở địa chỉ Vite in trong terminal. Chạy `npm test` để kiểm thử thuật toán và dữ liệu nhập. Chạy `npm run build` để tạo web tĩnh trong `dist/`, sau đó dùng `npm run preview` để kiểm tra bản build.
 
-Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc `npm run package:windows` để tạo thư mục app Windows x64 trong `dist-desktop/`.
+Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy `npm run package:windows` trên Windows để tạo tệp `dist-desktop/TFT-Nexus-Windows-x64.exe`. Đóng gói EXE cần NuGet và bộ công cụ Visual Studio C++ x64.
 
 ## Sử dụng
 
@@ -38,7 +38,7 @@ App tính mốc Collab bằng số tướng có mặt trong đội hình và thu
 
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt là bản dịch của TFT Nexus, còn tên tiếng Anh có thể dùng để đối chiếu với client. App dùng icon game đã ghép theo danh mục mùa 19 từ CommunityDragon và CDN MetaTFT. Icon được đóng gói offline. Lõi chưa xác minh được icon hiển thị dấu gạch. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App dùng icon game đã ghép theo danh mục mùa 19 từ CommunityDragon và CDN MetaTFT. Icon được đóng gói offline. Lõi Bạc dùng tông bạc để phân biệt với lõi Kim Cương. Lõi chưa xác minh được icon hiển thị dấu gạch. Có 73 lõi tác động đến bộ xếp đội hiện tại:
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
@@ -54,7 +54,7 @@ Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn
 
 ## Dữ liệu mùa
 
-App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ được Việt hóa theo [bảng tham khảo cộng đồng](https://github.com/HQuan1428/tftSet19-build/blob/32805e82a7c47ad6a0dadd3ede4acd1840140e95/tft-set-19.html), với một số cách dịch bổ sung cho giao diện. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
+App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ dùng [dữ liệu tiếng Việt mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json), gồm các tên gốc như Collab, Ionic Spark và Indie. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
 
 Ảnh chân dung tướng thuộc Riot Games. App đóng gói ảnh từ [snapshot ảnh mùa 19 của claudeTFTmeloo](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units) để hiển thị cả khi offline. TFT Nexus là công cụ cộng đồng.
 

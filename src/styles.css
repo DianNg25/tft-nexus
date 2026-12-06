@@ -175,6 +175,10 @@ footer .quiet { font-size: 12px; }
 .augment-tier.gold, .augment-icon.gold { color: #f0cc81; }
 .augment-tier.prismatic, .augment-icon.prismatic { color: #d1b0ff; }
 .augment-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); border-radius: 8px; background: #121c29; color: #c6c8d8; font-size: 17px; line-height: 1; }
+.augment-icon.silver { color: #d9e4f0; border-color: #7a8798; background: linear-gradient(#2c3542, #17202d); }
+.augment-icon.silver .stock-augment-icon { filter: grayscale(1) brightness(1.2); }
+.augment-icon.gold { border-color: #a78040; background: linear-gradient(#3b3020, #231c14); }
+.augment-icon.prismatic { border-color: #9b73c9; background: linear-gradient(#362748, #201728); }
 .augment-icon .champion-mark { width: 28px; height: 28px; }
 .augment-pick, .champion-pick { display: inline-flex; gap: 5px; align-items: center; padding: 3px 6px 3px 3px; }
 .augment-pick .augment-icon, .champion-pick .champion-mark { width: 19px; height: 19px; flex-basis: 19px; border-radius: 4px; font-size: 10px; }

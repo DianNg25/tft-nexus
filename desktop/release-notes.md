@@ -1,11 +1,9 @@
-## Bấm lõi để xem đội hình
+## Một tệp EXE cho Windows
 
-- Có icon trong game cho các lõi đã ghép được từ danh mục mùa 19. Icon đi kèm bản offline.
-- Bấm một lõi để thấy build ngay. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để thêm lõi vào thiết lập của mình.
-- App kiểm tra nguồn meta mùa 19 khi xem lõi và mỗi 15 phút trong lúc xem. Giao diện ghi patch, giờ cập nhật và phân biệt thống kê của cả đội hình với số trận dùng lõi. Khi mất mạng, app dùng snapshot đi kèm.
+- Tải và mở trực tiếp `TFT-Nexus-Windows-x64.exe`. App dùng Microsoft Edge WebView2 Runtime có trên máy. Nếu thiếu runtime, app sẽ mở hướng dẫn tải của Microsoft khi bạn đồng ý.
+- Ảnh tướng và lõi được tải khi cần hiển thị. Danh sách tướng chỉ dựng khi mở **Bộ lọc trận**, còn danh sách lõi có sẵn khi mở app.
+- Giao diện xanh đậm và vàng, thu gọn cấu hình trận để chừa chỗ xem đội hình. Bấm lõi để xem các build theo meta.
+- Tên tộc/hệ và tên lõi đối chiếu theo danh mục tiếng Việt của ĐTCL mùa 19. Icon lõi Bạc có tông bạc. Tên tiếng Anh vẫn tìm được.
+- Bản Windows dùng vùng lưu WebView2 riêng. Nếu muốn nạp lại dữ liệu tùy chỉnh từ một tệp JSON cũ, dùng **Nhập dữ liệu mùa**.
 
-## Tải và chạy
-
-- **Windows x64:** tải `TFT-Nexus-Windows-x64.zip`, giải nén toàn bộ, rồi mở `TFT Nexus.exe`.
-- **Windows, macOS và Linux:** mở `TFT-Nexus-Offline.html` bằng trình duyệt.
-- Nếu đang dùng một tệp JSON từng nhập, chọn **Dùng dữ liệu mùa 19** để mở danh mục đi kèm.
+Bản `TFT-Nexus-Offline.html` tiếp tục mở được bằng trình duyệt. `SHA256SUMS.txt` có mã kiểm tra các tệp tải xuống.
