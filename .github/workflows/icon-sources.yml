@@ -11,13 +11,17 @@ on:
         description: Collect Set 19 trait icons and breakpoint styles
         type: boolean
         default: false
+      portraits_only:
+        description: Collect Set 19 champion portraits
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   icons:
-    if: '!inputs.traits_only'
+    if: '!inputs.traits_only && !inputs.portraits_only'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -129,5 +133,30 @@ jobs:
           git add game-trait-icons.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Snapshot Set 19 trait icons and breakpoint styles'
+            git push origin "HEAD:refs/heads/$output_branch"
+          fi
+  portraits:
+    if: inputs.portraits_only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Collect Set 19 champion portraits
+        run: |
+          python -m pip install Pillow==12.2.0
+          if ! python scripts/collect-portraits.py desktop/release-data/TFT-Nexus-Set19-19.1.json /tmp/set19-portraits > /tmp/portrait-collect.log 2>&1; then
+            echo "::error::$(tail -n 12 /tmp/portrait-collect.log | tr '\n' ' ')"
+            exit 1
+          fi
+          while IFS= read -r line; do echo "::notice::$line"; done < /tmp/portrait-collect.log
+      - name: Publish portrait snapshot
+        run: |
+          output_branch=tft-icons-set19
+          git fetch origin "$output_branch"
+          git switch -c "$output_branch" FETCH_HEAD
+          mkdir -p set19-portraits
+          cp /tmp/set19-portraits/* set19-portraits/
+          git add set19-portraits
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Snapshot Set 19 champion portraits'
             git push origin "HEAD:refs/heads/$output_branch"
           fi
