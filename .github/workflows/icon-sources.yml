@@ -2,6 +2,11 @@ name: Snapshot TFT Set 19 icons
 
 on:
   workflow_dispatch:
+    inputs:
+      labels_only:
+        description: Read Vietnamese labels without rebuilding art
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -18,11 +23,18 @@ jobs:
           curl -fsSL --max-time 35 https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json -o /tmp/nexus-vi.json
           python - <<'PYTHON'
           import json
-          en = json.load(open('/tmp/nexus-en.json'))['traits']
-          vi = {x['apiName']: x['name'] for x in json.load(open('/tmp/nexus-vi.json'))['traits']}
-          print('::notice title=Set 19 trait labels::' + json.dumps({x['name']: vi.get(x['apiName']) for x in en}, ensure_ascii=False))
+          en = json.load(open('/tmp/nexus-en.json'))
+          vi = json.load(open('/tmp/nexus-vi.json'))
+          traits = {x['apiName']: x['name'] for x in vi['traits']}
+          print('::notice title=Set 19 trait labels::' + json.dumps({x['name']: traits.get(x['apiName']) for x in en['traits']}, ensure_ascii=False))
+          names = {x['apiName']: x['name'] for x in vi['augments']}
+          labels = [[x['name'], x['rarity'], names.get(x['apiName'])] for x in en['augments']
+                    if x.get('name') and x.get('rarity') in ('Silver', 'Gold', 'Prismatic')]
+          for i in range(0, len(labels), 18):
+              print(f'::notice title=Set 19 augment labels {i // 18 + 1}::' + json.dumps(labels[i:i + 18], ensure_ascii=False))
           PYTHON
       - name: Collect verified icons
+        if: '!inputs.labels_only'
         run: |
           if ! python -m pip install Pillow==12.2.0 > /tmp/icon-install.log 2>&1; then
             echo "::error::$(tail -n 5 /tmp/icon-install.log | tr '\n' ' ')"
@@ -34,6 +46,7 @@ jobs:
           fi
           cat /tmp/icon-collect.log
       - name: Publish icon snapshot
+        if: '!inputs.labels_only'
         run: |
           output_branch=tft-icons-set19
           if git ls-remote --exit-code --heads origin "$output_branch"; then

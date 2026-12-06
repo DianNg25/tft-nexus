@@ -54,7 +54,7 @@ $Compile = Join-Path $Build "compile.cmd"
 @echo off
 call "$VsDev" >nul || exit /b
 rc /nologo /fo "$Res" "$Build\resources.rc" || exit /b
-cl /nologo /std:c++20 /EHsc /O2 /MT /utf-8 /DUNICODE /D_UNICODE /DNOMINMAX /I "$Build" /I "$Native\include" /Fo"$Obj" "$Source" "$Res" "$Loader" user32.lib gdi32.lib ole32.lib shell32.lib shlwapi.lib version.lib /link /SUBSYSTEM:WINDOWS /OUT:"$Exe"
+cl /nologo /std:c++20 /EHsc /O2 /MT /utf-8 /DUNICODE /D_UNICODE /DNOMINMAX /I "$Build" /I "$Native\include" /Fo"$Obj" "$Source" "$Res" "$Loader" user32.lib gdi32.lib ole32.lib shell32.lib shlwapi.lib version.lib advapi32.lib uuid.lib /link /SUBSYSTEM:WINDOWS /OUT:"$Exe"
 "@ | Set-Content $Compile -Encoding ascii
 & cmd /c $Compile
 if ($LASTEXITCODE -ne 0 -or !(Test-Path $Exe)) { throw "Native Windows build failed." }

@@ -36,8 +36,12 @@ jobs:
           $Result = $LASTEXITCODE
           Get-Content native-build.log
           if ($Result -ne 0) {
-            $Errors = Get-Content native-build.log -Tail 22
-            Write-Output ("::error::" + ($Errors -join " "))
+            $Errors = Get-Content native-build.log | Select-String -Pattern "error |failed|not recognized"
+            $Details = $Errors | Select-Object -Last 12 | ForEach-Object {
+              $Line = $_.Line
+              $Line.Substring(0, [Math]::Min(240, $Line.Length))
+            }
+            Write-Output ("::error::" + ($Details -join " | "))
             exit $Result
           }
       - name: Smoke test the standalone executable
