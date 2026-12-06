@@ -21,7 +21,8 @@ $Sources = [ordered]@{
   ".png" = "image/png"
 }
 
-$Resources = @()
+$Icon = (Join-Path $PSScriptRoot "nexus.ico").Replace("\", "/")
+$Resources = @("1 ICON `"$Icon`"")
 $Routes = @()
 $ResourceId = 101
 foreach ($Asset in Get-ChildItem $Dist -File -Recurse | Sort-Object FullName) {

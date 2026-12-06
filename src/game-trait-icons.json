@@ -1,0 +1,452 @@
+{
+  "lookup": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+  "traits": {
+    "freestyle": {
+      "apiName": "DA_Akali_TrueDamage19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_freestyle.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRkwBAABXRUJQVlA4TD8BAAAvHMAFEHVAaiRJklT8Sdujjh4IMTUduxFwbFs79jz9b9S2bTN2KtucgAZg28kEbNvp7dKunglIIt45bJ2JGvBZw12rO+maJ+LhVv7q/z1yvpE1gGYiqNZJFU8nuL65nczWxcSTwPJ0dXM7iWhLp3+XhazctqoSF209dMszwBFsZeV2ZomOHvNEDKys3C59/A2wtdIu+PvxoCZ6ZOXCrROkeJvcYg3Y88BDW2HzBmcP2gVXCY7Syay2VvUAKZP/ezXuEk6/rbbIbKVE02SSYMDxz377DjBcz8wDLNajsDxFNtuqetuLeuUPeMyCEHVdWskHbXhhiBQfUw0/U9D2Pwyupip4gvBtW3VBtzSV4oH6trVCkcTw5BvliLitSwVZympbR++JjVY9ZrbsvlsTAw7F1PQ3p4h2decQyarkAR8GAA=="
+    },
+    "country": {
+      "apiName": "DA_Alistar19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_country.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRlwBAABXRUJQVlA4TFABAAAvHcAGEHWwjiSpivknPR8HaAjLYzDCbbVtx/NN8P9/VGYF28kiZpkqrW2Udv0tELRmZ1TWBO8EpA/ddGHmS2Qsegv5FwQB3K0poQ/g8xfc2q7z6ixHXOcFnqXO1lTXGUHFDFCZpA3FRPWiasFhCFRGkJ2ca507yeYGVNqQGTy0i9x2IlBPXp4it2ygsnzQa5bFDTWAT36YEuQTIDcA9SC6ReoPCmcVUygq18AkZ6X7oEAxKaILUHEgV4PauqCSLPAQ7xHwShODirIl64JCvelDI8S7V7P8oaX73/snEEPJj+H+LVaAonwQBE4w58JhY0pQqKxagMp2ZhgWG9URST4IFXHs6PfeOSgfRBQYARdRhRXQZBWUQN0teA22MGG3Liw2DXit4C3SDhJmeleOdaZPrUgpzd96M0qhyAzXWvNaKWQcLT2Hf7R5DY8cw9a8f/o="
+    },
+    "emo": {
+      "apiName": "DA_Amumu19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_amumu19_uniquetrait_icon.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRnoBAABXRUJQVlA4TG0BAAAvGQAHEDVAaCNJkpT8Sfuenp6BkBkhh7ZtU892bNt6X/WVsZPqS5vWtm3bRmXbtm2jtvEbZwJ6LZxo8Ll9D4y+Qx4YHQhTeWUXzTfsoLxs+4VzRYi1bF3e0WaHrm00J8ElISUe0DXOBXcP6N528Kx0r/ug1P93/vcg0P8vJrAtxv9v1qDq0FsX/rVoUxuQ8vsVGyMHv0myQ2+tBBgX/8ZO/iu6QTEH+QYOrp+kBm0ZuEKbASv/XGM/aAuOWMrQLB6EETR+sEM8sCOTQVBcxRKkxgDa/CJYYf9sEA9qB216BGHhaqAYbWaDMkSbKcJBKxEd3ZANOKFNUtB6nxrCQVvSFg58gpLdxjxoVYgIziRUeqlpFkFbtWjUgpZgQJitCP44pINbbDS8QUtevZ9om18ayV9UHGrLdJe9qAa8AdNtfqoXKVqjX2hjeoG3gQM029SCtjTtojm4aDH+1jnp4Djn/hZzU4wSNsHjlGCCIwA="
+    },
+    "one-monster-band": {
+      "apiName": "DA_BaronNashor19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_onemonsterband.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRoIBAABXRUJQVlA4THUBAAAvHAAHEJVIbBtJkqT232nt3lUVGmeBsPNidL0VAcfatuPR18dOlxXYdpZgO1PbM+EGprLt0qw8UTVWZZvvBLhKnAsgnkl4LkSyDdm5n0Ke/713lfd/7s7hiPz9QKeC3ZtydEDoXAXIE5lY6FwhRB5ABxTN59ABNOh2BnFgxi0YFT9no+vxF88Lgff9U4XaKi6JKrDAov60EpcQZHKBSsW89l8pX4AP/ilLFUWYslptUcB6zDiUOFlh8x7nENWrUMs2LbI/YUm6okGGAGYOpNIX0wfCEbPSMuFQ4pEVS5xDVK9w+IgqmZ0kxsgKu5iBKFP1kumwyddf7AFFowyTFDdQ6K0ekmTET8U6OLC/FaIDQZadGVmIdxFwU7yBO5CIuasnZBkGZr3v910b5YHUq2KHYaCoo/g8EGfEq/e7+jikpCFrQs9kBhjicUpm0C9O6GF9A0NGXaR/sHxzFQK6iF+za6ML0tKQ0hEJT6bxr4+nowvNDfIaAA=="
+    },
+    "record-mogul": {
+      "apiName": "DA_DrMundo19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_recordmogul.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRjYBAABXRUJQVlA4TCkBAAAvE8AGEFVIaCRJkqTiT9r2rdMx8IqNgGNt2zHn6cee6bwExPm6sEtnDLYQ27aN0lmFk/c76aYKS6t9JqDfbRPWg38ejrwLn7or27iNvIPUe6AqnE/dtvFH8jxsP/3r/3GiSUH1nNwY4Dz4lXM/0XLiNOcat/XHefDob5wHBvDSQJysB/UIXrtjPSgGgpfe3G3voEztVjWFm+4Dkd1aPMjdpj7TNy5jTQIlivzijBJ9zyXHkzgo3OZhc1ale0Yrdue4qadw1IE1l6wqUabk+t/8yT1IZmoOHLhgE9uUS3vFuRKoJNBAlX2cV9xWSXA89ywTe/bxZ3KQBBqNJQd4aTr1G13a8Jb/QPc2RSrw1nRF42hfN+Sg4qPxmrB+K9M3f/3O/0e+9cd/8B0A"
+    },
+    "synthwave": {
+      "apiName": "DA_Garen19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_synthwave.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4TNkAAAAvHEAGEDVAaCNJklT8SXt37/pjkBnhttr2VPnZIEPcAe4A9uGkwwZgARvBKocRcqjoWIOTitpT49Lnm4CsgeGwLcdAzmuPm4ETKzy02rPG4+xY9GJWgFdhwd3hFnB58ZbDy9w/eP0P9Qiu/3kvYnHJt8W2rGhlhJurNv8IWayRWLN1pFNeOw5YLYlRywpHoo/1FI3EFisYSXl6ROCGdiMReWL1R/Bfvi1ehEetXOLPlw60WD1o64PuCi2UGklijDwtk5EEC0lSrM3IErBM/l3ECqv6B5/Co7cUAA=="
+    },
+    "melodic-heart": {
+      "apiName": "DA_Gwen19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_melodicheart.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4TPcAAAAvGoAGEHVAjCRJaoT/Ttc9K3bxoHhKREDRtu2Y9uZJqlyCJxlV0UaeDRjJSOYGprtNtT2/beOZAD+C9UAegY8r8B5xHeFbWEQ4wx7h4OIdYD5XZCGoEi0sC+IVkwqGs54VRRfqhiRalJcUXr+c1YK3iiFSXEuERr+KzL+LNbUdY7zt/Y4Q/oemvgx3hGxAuaUkBj5L6I/UFyGC9+UeiD0mZsVr1Y4hoe+lWIAelDwCFd5dQxwVOYg0Kq7ATTEBKogbQncX6SnC/54NCY42cIOdERHfFdwNKWkA55QX9eJWFc49p7i4BVCpgl0hTHrcgt/QelwdINR/AA=="
+    },
+    "windblessed": {
+      "apiName": "DA_Janna19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_windblessed.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRgABAABXRUJQVlA4TPMAAAAvF4AGEJU4biRJkdZ/p+MxaEIdQx9EQBUAgHB1bfXivH2Bq71oMy3bVrftLa0uGRnPftH+gJuAJEjcqpZ+QMOLNi/qAbTMnmvdE0Xyqr0OB1C70V67IHL7bvGfJEjcZ8sJi1Oj3oyxktxOoKp6QyTl/CyMh1UBVrFq+wJ12ZI41PqZ6ACSSK+pwaZFmjvbfl8Zmnc8s2L+/2kROMzcAZP8O1Ve7PUldMwdQVVFktagN6uYvvnKJWOeOe3MAvk1LC+XjknGNjL416BSWlbLkslHTfrAyyzWhOk1W9zQZXEgBZZV4kYbPuvSVa9Tdn4/4Nl7zlYA"
+    },
+    "composer": {
+      "apiName": "DA_Malzahar19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_composer.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4TGkBAAAvGoAGEJU4jiTJUc5/p+txChMKDVssEQEFAAADzr1t20z+2V6ybdu2reytmZHJW7fSEptuAlRMrAMrZv+qyL+8Vy+83SQbuEvwAiSa77bpX5FdfIp7DAPjYwHyXXTh+qCwIlehX+MYnLBxv7MCjGCLbXFFqVwWcmkrHMp9a21TURZjch2zCxBEa46U5Q1MC5CZeLSI0Bu71ReuQmEZWHMBSlhZeOnthuam4kwolAUI7aOKqP5baJiY7U6m/yr2DaqUlk6+Qb8oK1mPH4RWvDNDPD4Y/wRNhkaFHjQ3cSDewJhbkeHub8VkEaaPulaDGeLxeRE0JwujoqzYU6FzXKOTo3gDq/oYXfCOzU08xrn7dPc9Kl7x5aR+t1kNbB4ksSLNZz19VlcPvwpvkQPD2ysw9j0+jo0TONdTwurps24nkBSvN07qd5uFxwn8O3yG8WOMnuDhGE+wjzFxjCnIx0RNMQdbd+rRLWAXAA=="
+    },
+    "8-bit": {
+      "apiName": "DA_MissFortune19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_missfortune19_uniquetrait_icon.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4TBkBAAAvGYAGEHWojiSZkn/S8+E8QljOnggo1rYti148Ez29GXd3qHRW4OzB3Tfh7g6b0Jlp3obmTIAmYZNia8FusBMtzxDdBoh8RBfiGiKew7t2RmcNOhde4f1rIhQd7TzXvkd7qdpfm2nbuQMkDy+CV+AcWNxzxD0LHMGozLnM+gFlXiEO4U1uR88hwU54+OzoK6TX8UdQkmBKJsyZl7mzx4vjHXZlizDcBnoSn8wxSyLMOTOzqkq/gYSdDX8CbbNG2UAwyGdYX3rHNoibV8/4NRBYmaUGekzc46Yd2BdsIFANBDJxnCD1yNzpq4HAm46pq4GQsglsUzke/qcQJ6dofHBqDA0Xp5lzn6YfUf6jm0/LMKqj8LX1V37NAgA="
+    },
+    "mariachi": {
+      "apiName": "DA_Nidalee19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_mariachi.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRjwBAABXRUJQVlA4TC8BAAAvGYAGEHU4bttIkib/pPnoa0Lw7K53IqDatnVsez5/zdYt2P6yjd827gDRSPZfbdu205/MZJwJyJrHwYVuVwscoE4+nyMLrQO0C4VGl4cL3VEH4h201u6ZKj5TsqI5I1nZwdtjRElcLWoHbfaTbrqtrAuFd9Bhp63DCb0bMHohSUy05cHz1VbCYKFzryzBcNB6Y/qCVvcANi3L/XkD9ckkry3qwVqTzVZ3Em83THUnSkHr/33fo4pJdj7ZcoYcnlbh19WQ1ICkjST/ssN/XbUlTZIVWZLoYEuEQcszMSw4KMqara2OASfUQzYNtC1xxsHhhjAYHfyGp62UBbYmsPaAHs2g7rISMb3iulBs1B3pKgm2Os+DngQdeH8vdCiurcokmm2wXujUNTDAmiSSsgQA"
+    },
+    "disco": {
+      "apiName": "DA_Nunu19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_disco.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4TGoBAAAvHMAGEDVAaCTJkdT8ScebWcegMwJubNuqmzMvE/8SxJApUyQz43MDzBQy/nkFvFEFpgLYzujHPzSznTlitugwcts2knTq3s44n9hbtXvE3GsYvJBhiRpox0ODA8oS4x7Sv5OBNF4UIVzIknfQmPTASeV4KxeEelmkr1DlZKAHK3orWfWEC4y6jGLpWetY6dp/7BBGsciHDdQrJrylfnCrpKqSWH5l2VN0PVjX2VMW/0BCVUkNloGVrQETU8zYbophzLWF5ZljoLPK7ID1j/BghQtjDcxW6R3Yr9Kl0ReWzGB3w/KlURdWNgee8KoM4/hH4VVvAzyIbVxgL2acjYfxYjmmdQkMHkwX7fg7Hxv3U/Z5yteNdFYxByysxAcbVqwBEyudx2/L5nGLTO923tEmVvc5tBZ7sKG1wTu1lXjYPkBiGSXsyL4NGXXm9WU8d+njIm+DvUvKuiBEHkriuZgM3hfTCzW4fyrDBQ=="
+    },
+    "boy-band": {
+      "apiName": "DA_Rakan19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_rakan19_uniquetrait_icon.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4THEBAAAvHIAHEHVAaiRJklT8Sfsj61gIUVntsxFQtm1b1jxEd4/8A5q7k2ju7tJh9uW5+1ZJ7B+4u+9t0+SJpR3PBGQTVpadP2Qdd6DwTr4+Iwt+CEBZxVcke4KIbzGTACsdRNhBesgOKCtmBiZycZXmAdugmEkULpRl5fhAZRusaOhY4e1BwCWWVyAHb4NaeTlkeMGG6jfgEAIeQnqvuQQN3fLPFWh6wGFzqTSuQtHQ9IDj5tJlesAfNpczrnrAJqnfIujplaAfsCSZAdy/VSgVSlnzzgl6UKgkyiUN2AOY1xfYl0sdkEApYpVIUKpyAHsAemGnQfUbQEQNv6AyRrfIbJIwaX0/ld+QAjf5KHxPpr8EI08rUSSowTVPN0lYKzSein32bvmSBB5zhRYqDhRD8pRNzAwU5kpCgT9wPpv+bpZoesI1suS+SX/ZhM5nwTAgySs8QR+wTZX/e8VcLPizDw0P45AVF0ziz8m9F16X7pyX/CEA"
+    },
+    "beat-master": {
+      "apiName": "DA_Rell19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_synchmancer.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4TI0AAAAvE8AGEFUwbCTFDf03vY5wDgUcfAST2rYq3QhEgBqoZ3FXIolCBNKMfn6+fkr89VXgto2S4TG+wiYxo0w4KQHbkB8VwkQMMKYWLjp6JGxkyFFDDRjWQAkOOEZ/F5yGTbugAxfpymrFA4ngeVwzKw+YTUCH2MY0tILWRZpIuivtTp8IQzLhrzV0+Senlw0A"
+    },
+    "indie": {
+      "apiName": "DA_Seraphine19_IndieTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_indie.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4TMwAAAAvD8AHEDU4aiNJkoo/6IxHdfceCDIiHEWSJDc9ESIgAreHgQD4aDD7tBH4qacRWAQWgg8C+xICMVgIPRPQtth1cP0MT46wmoyfGAYwWsIBw6AYntpbU/E2JTrQrigFIykLjGSBkdDI5qOtttpqib8ffIxD5XyFipMiJa6RFkt5K1Y89SUV76BM7ISyVWVnGhwJpak6uHKcOG78T/xvPCPzZiPkdeMeKaF53DifcrnRndLfsNPgIZ9FeUle5Jesi/WFtJJe4Apf2g6e3wA="
+    },
+    "rising-star": {
+      "apiName": "DA_Seraphine19_RisingStarTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_risingstar.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRhgBAABXRUJQVlA4TAwBAAAvGcAHEDU4aiNJkoo/6IxHX7NaAhkRbmprj6LvZxCQOJgtDuhn+yXQ0mMjVSxQjYFfAosBvGwGvn8CekaOgw9/QYqFSI2R3rgO0HARHXC9Q0jZemo2Uq+yhhviEma9olcaNJQGDUUN7U1GbbXVVnuDP18Q/qK81XzSceI2XT681R3SdtAWKTGGJQy2SNsBISVUXA1jRGSQgOFrqCmEAYJm25mNNi07vsuGIoMiJcZ2ih9LRDrY0mcLxS/Z0w8uEVLGhX8XxjwHV+1C3WVwj7QZT4wPbcm4puISKvmNF64MGULl9VZcDdV+yLTL+AUZ35K/4LPrF9S7fsKysHyCpITiUgafoEv0m7aDjz8A"
+    },
+    "superstar": {
+      "apiName": "DA_Seraphine19_SuperstarTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_superstar.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRmYBAABXRUJQVlA4TFoBAAAvH8AHEHUwjiQpiPkHvfMAATO4Q26JcFRbe+IEKmDAAI+CCkAJ3eJuJDSrcrtjSD2gANyjAHaQfxT8mYAYhr7G8u8ItRZm+idchfMQCsLGFTgrklAq3/IS5gLdhB3MxrGA2CZdQpMuoavsnNPB3tve297b3m/QxNgNerrZOzNzS2kg4yHBaoZVhIwr1UntfTUIMUUSwNs9Wyw0kPKfXWq275FVhzbQ3P+IHQkp25GZD4nAQKKrikRNGXBshN68jywxTJoCIboKuR/yqnq1JIgfXmJ1JARCG12qx6gKQFWVUAoBFzsAWmj7/jGugGdjveFiiW70VBCzmLoIXUWJ1B9VVUfGQ+YEDdP/Z9iQLKDppsgUuqvmFIagx5VXj2TP0EIXgKRRXYoXqKI1wx+p4kOCTC8i9uU/0x1Z/Z3ytr8JqQb4QrJBfqGgUfABNHUQFof4hNil+JvM+HQN"
+    },
+    "producer": {
+      "apiName": "DA_Sona19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_producer.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRlwBAABXRUJQVlA4TE8BAAAvHQAGEHU4aiTJkYY/6XjM7BkGtaZ2IuBs23a8eX5AbP2Abwt229aUfHM0O213u9042+5ka7Jtbt8zATnkgzWElflun3ztu63WqRC1N943Em3rFSN570n0k+tKTE2He2+zCda1QLaWsBx94/Q6W+Tkoq21fuyx7dvWxdRD/UdPDw/cTLR2V6Ge3g8MMLQ1H42rN1bangZWlsoQ8XpABMsJau/9XkEUiuespQlpeMCaanVlbRg5HSNQh4jVtx6O+hE7rFN5vHyNK/e014A47qybI1gfUPHo6XwOSP8a9v9cBCvVdK2qlVqmVsHfgmDAZHfAEs1Gaz1LQmtTYqwtX7K7E7GWO1GoNowwwdZYIrzS2BftuzOJ3dYy3oCQDQiuNVibAxK05LQMa3dAEgpfbZQZybesf9g2apioKhnYUEyh8wV/GroBazxdvr7LfQ5IAgA="
+    },
+    "hype-man": {
+      "apiName": "DA_Teemo19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_hypeman.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRmQBAABXRUJQVlA4TFgBAAAvHAAHEHW4jiQriMg/6fl4D8/LYAVGIyBZ23a8eTeQP9yAbdteBIfagJ0Mkx2gtt2ObNu221FH/wTkOhn8+SfX7y1gCjXQlnoB/13AyzG4JKFWTpKA5ZDyhU+214Asti6w5p6hUNkGt9iyPQNCq4pqQk6VbXADEk2So0p6wkyR7TU5VmYn3DWyvZpjy9fEm/+0rpDCvjFN9yZV0DeQlXfY+VG+Z8GTdwApJROqSnOI6w76vcF1VRUEp+KOKkh6627gBucC38BCbEXUUAgZ/dJ+SmUAqSZsFz5hDnjAB64q/MACycdPYXsA0SJvxBA+ZPgufH9IFkk+QCvRQOKv3Ps+yXfflyQMlHNYmLFM0rIHVHBsqIwOCImOTMK4yu5qsl6VHZI8dJxRYFvda8B00Q7askbwfWzpBperBPgo5yXDf+GV0IAfwVEHvXhWfl+E2CsPoZW7oWXAjw=="
+    },
+    "tango": {
+      "apiName": "DA_TwistedFate19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_tango.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4TBABAAAvGgAGEJU4jiTJifDf6XwAy5rQp0WfiIBCbdsx6W9jO9m2PRPtNudvg7RsRtpmm32TbW/caNtpzjcBGaWX1/Kjy1QZW8DaHuIxZg/A7ul6ANNsW1vvGGlbdWOsPlvnvLk769oz1Ai4rebcDXZX28Ct9fmUtdDBvzIXrQfRhAZozdyAiR4SS8B0BuJOtxfBQz52TgiJyzGj4G6/EJLcBvzrx47NDb8S2XSxdVKETbCBtWPybIPbfnSyL9D6vNKaQR6u7HsB6lsgE7EcIkm21hAzimpBTZKfit5irqoz/qkPKinj/tvXAl3pMi7X3c8vSBmHUbpcthhzWOWOt1eOX7d0Q2TiTelyca0bb4Hm4tBkOg=="
+    },
+    "goth": {
+      "apiName": "DA_Zeri19_UniqueTrait",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_goth.png",
+      "styles": {
+        "1": "unique"
+      },
+      "icon": "data:image/webp;base64,UklGRmIBAABXRUJQVlA4TFYBAAAvHEAGEAWjto0EhT9pP2Zm7yBEyLmt7dijq0qXlTelbdtO2u8XpLXtpLNtY1jZtmeeeirb5rvOBKSbxUo7K31kqXLQF7h/OcFmO6GR26XKNwC+pJuTR2w2/NK4WcTU/6KezQZgfZjEKudF2AKTKQnALu0hycQuK1k4jL8oO+xNXhyecbm4enN4nwCAAQCnLzMAwADA0OLggE2ei21MF3QDkAu4lrC7xzMlQe5i5+bCIk/eAb81a/cDp3RuQAKTFAE+uzRuxmdAd2KQnDWU9MJLscybx2IBPUknk9TJSnqhIAFwRJ5aQJ9CKwASB/QkuTpTSkmv62nIS0mtupREAxCbXNOTdgWKr7lxcBwTgPZND4D01SHAD0GLd4BDn+QCcHe4AUDup+QQANsp2QLgUPrOmwFgyyYADzn/kHj7itU7ielXob4O78Smn4W6A3gnNv3OYhhWegc="
+    },
+    "arcanist": {
+      "apiName": "DA_Arcanist19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_arcanist19.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRmIBAABXRUJQVlA4TFYBAAAvGwAHEHVAbhtJklT+O81HVffUehB9xHYElG3bjknPMdFonkm2bbeZ3W1OZrM32/YPsL3JiFYyo58JyHmqJ9uVeYK9/jcZ7vJ/C01rJ2377VDb8kievk12+hfrLTRH347oWWnLWSeMB1HoGdat/By+TgbEpE/JE41awQQHPxH8aKbeJhMZsLoQE87WhOj9SDLdsg8Igjm/j4wBQXfZ/nPm9gEP3WAOYHfq9/nuAYkYbH3Ize1upR8zGuHzPERJgmipba8B5AvTwTQP+zyiCFMIp6odoGDiiRPYVvGAQ7VTsesJtknbGsn89lh3vhPLNzKOrij44U7C7mvVAVwT1upmHzAj2zvHvnjvAWt9CwcDlLS2I3VxDVhfXWqPyVbqANuLXgsjXUuMe+g6bD18p+XbUqVVGWtt3/z6Lu7pze+vxLiHKmOtb3bSxHitRcObzTTeZYYiZwE="
+    },
+    "bodyguard": {
+      "apiName": "DA_Bodyguard19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_bodyguard.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRpgBAABXRUJQVlA4TIwBAAAvHsAHEHVAjiRJULP+O52PnTvAg16h5iLg3LZt6jmfEauy/Qds205l26xs27Zt27btVE7uBOSdMOecfPJjBKV/hrK/832LTkMbGdlQW1WvkbTRKk0iu6NdpvfwCexuiGhC5msR2u3yIol2wifWE3QpG9eCBJW5yAO19WI8IchIXVt/55yt1S+ABPyCuNjaMOp4Z/+S6Ghpgagr+9JvWFqgauIaORffhIXLi2dBx4Mc5Zt1IdiTBIatBO9Q+7eAwyT3nIHdguuNw4K/iTDMkfKChLYNpY6GYc7hu/0ujpu2qmNlIgxzDtXW/yMDduLftpjwdTS5IMmg58JLW50xN1HZsHuC/D/PxL9tMT0dTS4YTWy0NnxtqzP/E4GJX9s62mxuIdFRdOZnK7tEc9tKibXB84Jrx5sPcprb1lfodqRwg992SSod5eYm8h1F0TIYzW0+V5YWcOvuAds9xAu/aKJoO9jywm8ivSBo3LYPtrxscqOdJHh9W/0teB2DN8ghYbgtv7yVjF64Tu/u2wA="
+    },
+    "choreographer": {
+      "apiName": "DA_Choreographer19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_choreographer.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "gold",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4TCcBAAAvGAAHEHU4aiTJkZY/6XyM2YGQZ1ITAQcAANPK+7Zt21xZbbax2rXbtrW1uTbbu23X3E2AJ1F5mHJ+AXGC9QTjTfG8o7Y5nzDeIG1N9htqN1h/ICWKl+KJ/AkfG+ltyrAKry2MvMwiRAnaY6T6EckTIP7g73ElF8WgkliRIZodJmFUuFVW6iMITjcIxVfBUkmsBEHnimUxV7hVPBM0K2xakaV+B2VzRoV666rEzgi5A8eqZAGKWGW2WHGESMafcyjDn98KDu6KAkV4P98HWpNS/N97C6rSVnFL40KmZ/Q8kLLXuALD6cASdpWvgcOV2Dijj1hojiwMlG4I8vdDSwdrKlRWAH3cvXRyWpH5QAfRNjJ14jdh7YRMDvQdAcU+IPqgHlFMX98CAA=="
+    },
+    "collad": {
+      "apiName": "DA_Collab19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_collab.png",
+      "styles": {
+        "3": "bronze",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRgABAABXRUJQVlA4TPQAAAAvG4AFEFVIaCRJkqTkT9r27urZYxAVHeG21rY1ebNATnA6p/1b3B1GoE4PG3AYQKq0eO/U7vaXdBkA+weITECCSzLAE3VQ+jIfET/AJRlkwafTy4/vQJvS6/dtvN5O13j3vn/Y0B5KDLBVW/QN4twz0kG/gXAvCLYHFTa6CYF0YNRzycG/+pvbNyAk0fy1WgWj32PqiKQWMqCfG23UsjwzEd7I/Ab/wHmlsuA8MhmEDV0U+Uf1BGUfJMzkBabBn9cDJ8JgSf7n1mmwtfx/mMcKvWlbb54khJdEwZfediNBb215cshh11ZiQfB8Osq5VNB5j5AA"
+    },
+    "rock": {
+      "apiName": "DA_DemonVision19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_rock.png",
+      "styles": {
+        "3": "bronze",
+        "4": "gold",
+        "5": "gold",
+        "7": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRpIBAABXRUJQVlA4TIUBAAAvH8AHEHVIbBtJkqT232hpd6+/8iDzaiInwmlt7W0jnRPuXzvYE0QjeISfprHOeoM5YqFGCewjdNwrsneQWHp+MXLbNhI9c9zjfKJuI7+kbvNMsYruXqTkM8oVxnQ8aeP9sxfYTxLHCyzlFDuvmdZe8v/V/9zbTJJovkliYu/u7nunM86B+pyOF+wlCfUC6mCTJA6e6LBO4glZ+Ea9K261CWvh7DRoJTsoUQGNmklUB1OgZuIOWX2JiJ7RgIXLDhpCI23c6ck3OtGAF5ahGebAwch+Z8ZsJUG3XOE8ieV/BIY8oLHegDNthplZ+cFAA83MVhT1hAdD4SShXt8NjcYArBYJ0No4A9r6jE+HOP8usKxNPoo2i05CtqEZTR0MYD4zlC+XgZoEvVvPXWJECA073IOBGmjQuy4K6U47g1KUKplBNaBKhp3yxVxGrk94nYsbnKrnuULWW3Gd64vemEmgYf699uJdr2YGfe3VYi+Xe72+F+t7tbaXfolXre213VrUwLJ6UgA="
+    },
+    "edm": {
+      "apiName": "DA_EDM19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_edm.png",
+      "styles": {
+        "2": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRmIBAABXRUJQVlA4TFUBAAAvH4AHEHU4biNJiMg/6K4HuwOXwTRcDxFuI9t2k/fnK2V46gE6UI57KUS/ADKpDLr4Gd5TAiVcvPdQgci8m4Deomx3d9t231pAktvw2Z/0m6F1z6utPvw3PGldsY3PhX9y6pwp4lxB9OF/IRR/FloF+CaetFa2rG1EvwW2knzt5cgW8pXybUa2kFpU3owsMvyZKaEsKHGVkbykiaB8UCcJk+Q5qJEZ78KYKI69ywJTC+P/BSDzCBfCGK4lmSvRCLZtYXZJDvLM7CLptokrXIBXBmwexZ6SkYVM97sSxAeJQckUNs9CwD2oW8xkc7Z6M2Gi3DBLpK0FbByK/X6CflP4hMla2rYpJu1PqBhPYUnNJCFA4QoVE6yoSqM8uiWhaPsDmzP2RL9bmmKS9HtQd8Nd/ieRdEsnCcV3cVHMtUDxvaXl7Si+NzX5U/Ok1fdjT+kfig+6EwA="
+    },
+    "encore": {
+      "apiName": "DA_Encore19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_encore.png",
+      "styles": {
+        "2": "bronze",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRiABAABXRUJQVlA4TBQBAAAvGEAGELVAjiRJkbT6C535aJgWIRfymCGtbI0inNbatjYhTxOwi8qJh7YjxNf+spIZPlv+dDX7jFDy3Anyb5BvAjTLpZaTWFsX7qCJou0VIQdbluDCyjIUhSfZEtQvSXJBA1I2oYKQr7S8wtgmaMya8Epjgc6XJOGwoWi7x5jKBangfpGSywzdDil/O0FfSToMAcjSbYjSU4/mc1XNkEv75GSfkac9EZ4YM5BIicxKFfumhxxFksuT+kn2BhRQThUp5PTVZ9zBBWC5GnbeBqwmkal79CHblvScnNTdcqmEyzlCZw+sIoXuALsmREaHG2Z4VlXuGjDtTPIBdWTg3NezJnyZIEddk7Z945b/JBecwfY7YRY="
+    },
+    "frontman": {
+      "apiName": "DA_Frontman19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_frontman.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRj4BAABXRUJQVlA4TDEBAAAvHEAGEHVAjCQ5boP8k24/AIrOYCl4CxFQbW07Nj35t21kM5lHYMexlYzmmWgcgm2j2zbbPBOQTQ41eh1CtAFPu4et3QGP62trbINKp0cdW7RtxRaCxmH7Iv2Sdq42SdzDMiWoFlvv8PdBSmTdtb7wkyiA7pK8nV+OJNF2YatoQEJcC0k61448YIqgrfWFPyA5CnbYsma20TeJAt4kFmfukFeJkG3EJJhJcMxNamAnQcxhv5wHJ8G+v0q+FXavbevtJJno2xKCS+GFjy31K82LCu2YXVlYKdtx1daA9rb+VnZ32ipKpNvKcTTzMOHUYtE7bCs8IKfbCbUWH116P6d7qCp99Q/Z+6cUNuv/3vtQBqDZfC6fAfnoeErfZ8BvqvOAT33kAzZplJr4X1kxqvXNHAA="
+    },
+    "hyperpop": {
+      "apiName": "DA_GlitterBomb19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_hyperpop.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "gold",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRloBAABXRUJQVlA4TE0BAAAvGcAGEHVAbttIkNT5J81HV/feZeDdPd9EQNm2bVnzHMeXcHciHZI7RHdnnvYT3JfcJblr4yDNNb1tLs0FyzwTkHthBS151Zu6yRKsgi7cO1g3bJsCbOvbGNpd65zs0Po2gn7y2908mYWp9W7kf3IzVMHRqX10De/pRf+/YGmw8CPUg662fwqD0QOy4IIWXyds7YZPZdB8I53gG4BqEio3G+HE11bngiS4nyR8ba0smDlPo8W2fIODemtr9EK59ZKdpaOjDY1uQaTaGt1EHFzFr6aYaUuRBOkxg8M+yq1ckhhsiwj8pR10dFe30bT9S/4OXENbC1e4Yf/Kw6OFBbHcFhH4S8u+QJ1beNSVBOmZfkHC6amqz/NUDtVE3OYVZadyoxYkzLD15fKDLEhipPX0PPImPL63OIO+WDL/G6HEUn2EUO3wsn6Ikx+3mxEA"
+    },
+    "heartsteel": {
+      "apiName": "DA_Heartsteel19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_heartsteel.png",
+      "styles": {
+        "1": "bronze",
+        "3": "gold",
+        "5": "gold",
+        "7": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4TNkAAAAvG0AGEDUgaNs240860td1h9BFOK5tW2nuDLdC3OmDmddABdoGRJpxeSsNpIPAKDKCgdtGitLmGPbgFUlQIVYJ20KSc2MYjoGIo0MTtk9TcYnv878y+IJGgQqZ192BUOXZd6bSlaG2sYO0JmeK0LQL+pZ54ReS50a0LOiJFRXSK1BpSexWGEivOHsUBnxm95mxWGQM1Js0iZS//VmoeLM2pIURNC6mFPpkeMnaQhj0RVuTKIzX8EQq/MD+GsZCVkwYssN2QpE15tUzYxb+QsxHbvkbeA6Qv2UAAA=="
+    },
+    "gu-feng": {
+      "apiName": "DA_Heavenscale19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_heavenscale.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4TOkAAAAvF8AHEDU4bttGkK7/oqXHJJPBXgNxhNva2tPGNIA8AdtrMO1iB0prApVhqHK0T7jmCeQNvp+R27aR6FNnnyT9xF6jvrs/reUDUgISy++og0RKKM9V8xX9gnfD4miLO63E9JyaD6cosXz3vhjqDkKxUmxH2ojKjfbAAQWqoByuOIB0IBwK9d2V156QtNfC1Wt0wST6FVsQzhw7Lx6lICveIMaa/htiDF8Sqj5QSnwqT50vXwC7Vb9qoXwGK3zNHGvdWMzfrKx0ZzqtznYZAu/11/J05xHj1kfnqM6R+bAfZArPxyrw/7V/FgA="
+    },
+    "hitmaker": {
+      "apiName": "DA_Hitmaker19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_hitmaker.png",
+      "styles": {
+        "2": "bronze",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRk4BAABXRUJQVlA4TEEBAAAvFsAGELVIbiTJkaTVX2l/VHXK4Mvp8Ttf2ocIKBAAEIx2a3a1t2S7GtXbM9m2/dnJ/mrbtm37fwIc4+VQFS7jIB1DZIB/2tQ/3JDkGBp3hZ/C4aqv0dttpd5Fj2OiK1KUxcI9w1iM6Y8K4OhB8GgVbsWBU0Q0glFlZveN+R2OnlVJbf34iO4NjQVSBc/zpsK5UFt0qjLaIYeqpFXEqZcdo1DR8F9hV9j/Kop+V3SofizMosb6r6JbbNWV/sDT9OM8qasUKmsvo2/nyUD1QilfNiX33OWOB7roq1j9cZ7n4+5PxQWcC4BfBV+k+nMp/CoaVJ/J8YXrn0rYwjEwlovkRa/rPxWXG4p9LZY3gNjsmGNgguWtsCyUNfxSCSmufupTQ7yuVFZ3TDe8dP+nMfeoPEbH3oD6B8cEM7AwSRY4DwEA"
+    },
+    "illbeats": {
+      "apiName": "DA_Illbeats19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_illbeats.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRnQBAABXRUJQVlA4TGcBAAAvG8AGEHVAjCTJUYT/TueL3UVY0MFcQwQUbNuOZ8tWX/riVL3Vtw3ZZmO0meztV7Rtoy/9jHP8juNR4LaN0mzHDJ/IBganTVPQ1nS+GLnD1wo4cp0TlMa9g9l1kHBXTBmgN6/RsgTlk+/Gm4TM28mutsZsyK6WhH3YjZBItu2VBA0+MwRJ+CyXwv+1fN2CWmAm2jPDkyTB9rQU2kwSldZG0Aofu1mB2u69CN0WkwXMwO6qNhGTjyyPnh0h/M3RfXbHF8nx1N+0Yj7BGSWsRR8arVPdqZDiRqCWdwUeRvnzeMqFOHkorkfkSBxaR8NSuiOfqtQox1FIrlMKfVsLDrttTR5ZxORjcxe0OQw+ZcEEbgn/H8Fd2Z0pWmy0KkmyFnrCXsQDn9FOMC1A3RL8Fy5v2JLv/23MzKDtvSSTwOwvhY6RmfdHkCzH7o0sCa8p2BFOTlYjXujNYHrXk8usd/B/veDPPPXXAgA="
+    },
+    "ionic-spark": {
+      "apiName": "DA_IonicSpark19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_ionicspark.png",
+      "styles": {
+        "3": "bronze",
+        "5": "gold",
+        "7": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRuABAABXRUJQVlA4TNQBAAAvHwAHEJVAbhtJktT+Gx16dFXP7FqQk3tXxFZHwJW2PZXyr5S7kHADHiqH0+GwUvoNUC1eaecQOoefktmKmZQ4Kxewh4qh01oTKof8E1BTPN1db/oO6GXwrYjpsYsjOt6ghLLKNKEY0eMnqCQrDW+GEiOeJCabSHUv6cT0P0WpJGG2G/6T6EM3TMKudXezD5krW0MHdDOlJ9tGKVTV3T25MRC3qsC1NYSnm/aTTU7OlVuuzZq8a0PWTjfJkU1mBn/Jeqte3lob0le3lmf6IzUSUylB1gEKcQDZriI3M7c1FEZaqVIdOWhYtS94QGXuVRranix7a/aH+L7wd68SQvPSkHFVd0Dh/x3h6dY7TgtzBcTAqqoJJfxyPNB8S8oG4lZDPz8vjH0Arpw6SSb8Eh00jmwC1nlhXK86/98JmzVSLvms8do1pOVOhDWiErJpmJRWxA6o7o/bBmtCl80j/tkZISUbjGZLjOJIc5ApXhLTShKh6g5QejMxUgyy4TPV6lA/kZZE9D8KAmtMlW2yfYZ/KGdySKW7I4S8D5iTtS28e3hAVZGWkg3msy4S4BpypIUfhNZaCr1QO4lQ7IBLn6xDmdr2LYnoAx6lijHOuPWQHFLpugw="
+    },
+    "jazz": {
+      "apiName": "DA_Jazz19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_jazz.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRlQBAABXRUJQVlA4TEgBAAAvGwAHEJU4biRJkdZ/p/PRPWBCHUMeRMARALCQlCes0dl8gHcr2zbvrrfvKttGZdtqbdZmnwnImBAvQPmmLHsZtKVxC3kOQW6A7BjZBoYmyFmDpPripFC5Rq3Kc1gquNd4VUl0qBrkvADF1GBQBXsAZen8kxkQCWKgykvDhMpyoMn9AfJT2nLls4ipfFXUQQ7kNqGmUKjSyaGvJIhU3hJqlXnsrMhAovILihwgJ/Z0HyAvVfKSEFHpDDJlp4OccFsQJ2EKqOQUEJwUogcIRGUdM07pBnNVRZG7JoQo+yNKgkYuE/KBnskU+N2QosIG0DPt5b7ApD4x8yjdYPguBBY4UUV5gJytdC84YLzh70KunK5BtqebI+lfYfzD8UDFPMF/GfOifjPJ2hS/wfT1OUN06pnl7wS9WYfF94Cy7ITFoMr/GVJ2g848"
+    },
+    "juggernaut": {
+      "apiName": "DA_Juggernaut19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_juggernaut.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRiABAABXRUJQVlA4TBQBAAAvG0AHEDUwDqA0DPsPnXuIaboBRDiurT1R/sVXxuywnZThdTh0kGROCsDSBw5DDa4778Dd/gnIpbDm6U8AbptX+EZeIJIQGoSSID4UTkJ2RJQUcYWGB2ZgRtEX6BqcgWOKXtB1TEZc0QbdhcPgsBQ9umDVZukF4g7xASVKiLuIkiOvEElCzpFLEsQFIpOCywjiC1VH9UuxB5Pzb+H2jIW22PBFKYqSc3AchJY87AgMHhRFOX9XIJCHJ5YoFA1LEa4Nn0DPIERhNfiQFQjDKyGBDI+BI8INGyCQ3cgIwBQ3xmCEYjZKQikZsqwMPqF0N1pCCRkc0c5sY5aHXDYuL0hseZETZD/YH7/oLRZ9uPQjek4lons="
+    },
+    "k-da": {
+      "apiName": "DA_KDA19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_kda.png",
+      "styles": {
+        "3": "bronze",
+        "5": "gold",
+        "7": "gold",
+        "10": "gold",
+        "13": "gold",
+        "15": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRooAAABXRUJQVlA4TH0AAAAvGsAFEF8w//M//4raSIGju9wI4Q1yCOCNAHEwPAyKQWHhqLYdqPm7IAMJsYQD1kQCOyxgYWrz7CUdDUT0X2HaNow79IskyfXP2QHreUL81fmN9xt5Iy+doDiUTvCEVVKtOC6thNCGSToAME+iF/IEa5m0Q9RCahzVxlHsAAA="
+    },
+    "manager": {
+      "apiName": "DA_Manager19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_manager.png",
+      "styles": {
+        "2": "bronze",
+        "3": "chromatic",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRlgBAABXRUJQVlA4TEsBAAAvHMAGEJVAbCRJkoL/TofEzkwjLCj+p+4gAo4AAAabbLadjMZqTnmAjfoFboOptm23m63Jtm236zFy28YRteU29Rc5RE6/licEZw449IY3stJjzhAHAh2SOnA36fsRf0fCRy5nvuDzXNHT/q++Dus4ASqSJH93V9Tb1o9M1g3oI1fdJ7CSE7mt/ESo3SdQekTT9kVm230CthzrGPaZ6YnNYSilExUDygn7ATy3bqueYK4VaAFqc7lq7y6MSkBOElCbbVVfK9DZtjbgkshv6wItifG2pZjgt625hGg7FYjr2d6fWGhbyqi8aPnzJynhdNBWDC5SAAOGL5riv2tOEmdtW+TY7ZoHGEGHXWOOxLYVDtP+iod5gITF9MLI+kOOuoVlnqxRaW9btOsnHOS21c+UU69agSpIXHpMhIFqws/Uq5w7bISEE4//ENkKAA=="
+    },
+    "slayer": {
+      "apiName": "DA_Mosher19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_slayer.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4TBABAAAvGkAGEFU4aiNJkoo/aT+mLwi5uRFwa9tWVZ0GcHd3KEFDBiU4RO7WApm7QxGuETGhw3f3X8CdgDxm5Bl47wz9DpgUHH33b6WKvuBsnTFX+IbQXhV9IHFtK7tKiAUdV7UbCAvU1jfKJom4pw2N+095dsQhy+/DMCADLc0+8MKG0F4zNO5XHgeCoQkd4w/odhtOvz+bmnrYGAzgd+ufQQRj4ItEq+cPavEHDHYmA6ck0pUJfvfcRwk+yYDFAf5Fwty9WM7h8Qfc72wHzvFbi25tkS/SQyv43BIbblQH7okdV9bYDxS69Qp/hefj45lSp8W/0mjbP95AKGEGbvH6Fc5TjQXem0j7a4v4KCR6fvlzCg=="
+    },
+    "beach-pop": {
+      "apiName": "DA_OceanSong19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_beachpop.png",
+      "styles": {},
+      "icon": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4THEBAAAvH8AGEDVAbNtIkrT5By1hp6qn+p4AyhFwI0mWFf3nAMzDBjCAiKdzfQPAhC/tF7/45L2eCSNiwOXAXgZwyqwLywwGbHQzcNu2kXr70igdr9ijGXb3roZ/g4KCxL3jIu5BgipTBGdZTSd9CQZkEi8TNn70g2EwUPhBM/cgqXWoZZIq6S4DYtFlQDAKcpXRvh0/QJ7NHzp64zz6hINE6mSZCk982EzwD5JYEGqZRdoEYBP8geBOP9UWn2qZ+LiAtfSAPAIzkOSnDiMH4HoKcfmcDyiQagmMbFhdrHmBAakf6z6D0LrBQFsznY2tcSa+cAeRL807z8YhxIyBvJNg+4JiQEFmQNC3C4cGR6+d9djgYDgzrCM+gNQtiIGCleBTGUvgB9L/rQmtEOSo8RCkBGg/ABtjzQGioqfA0ARuQIdbMLM1idZfCbjZWlMfApJFlxy6wedcN7ve04GHzs6CMxGi6jK6um1j6/tSx+vSMkRuBQsA"
+    },
+    "pentakill": {
+      "apiName": "DA_Pentakill19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_pentakill.png",
+      "styles": {
+        "3": "bronze",
+        "5": "gold",
+        "7": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4TCcBAAAvGsAGEFUwbts2UPdfmo+2uRvB54uAYlvbsurNuLu1/48smrvDFNwjDMBGwCJCswFAJJLcNekEYDncm94JyI7lZS+SYOUsYv9nKg+ri5Xjp9vKj5CwtcDe0G3bIkdRh+2XBN22rfqCMdJ95o6cUBe2ZU0SwbZ1/29YXrCtTo56beuf8KIP27pSnUi3mp5U4a6Qq9JWuY2xR60LqeWhHAsSi1PVD1iW8GyxIDJ9XQzT7T13TAZhzXcizLQgCbMDrPZEG/ZnzlWo5UW4n9zzwf4L7sztF7HTn69lHgi1VogFCtsXhBXsP3Bp664mYAobgc8dtvY33O3hIAzPqAdReaKUKY7LzHTBnL6/0cnAqzQPoixB5r35oihmwYvcG21eloUVWfC6ejMGAA=="
+    },
+    "prodigy": {
+      "apiName": "DA_Prodigy19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_prodigy.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "gold",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4TP0AAAAvG8AGEFVAbNtGkLT9Ny3gJuPZ/wo82gi2tbU1YQRKpWMAQ5kVWyxdxBkcwSr/rWVOC8gstLAACty2UbJjvsEnGgQKoDDefg96I/jXIfd7ATZat/SiyWgQ4Aw6cc99VTaYF6MeAaucbcv3hqoUCwL1qE/3p2CpDv1u+txhomvD8V+h1wCjfgEvFHBe9KCWGqP2Qe28RwA18oPaQsYTLqRtR5pjsAUCI2KNL2DJAvg/4CpeVcpA6PApTXuVP3TmEj44rrrpHkeWuSQe1AUQD4o6p1qYdJ5tRbIw2WoTmKF4a3/Wha/4k08VmSyAPEOb6BkwMtT3X2Nm6Fc1xloBAA=="
+    },
+    "renegade": {
+      "apiName": "DA_Renegade19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_renegade.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "gold",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4TOQAAAAvGcAGEHVAaiRJksQftT3yqISQPavURjgNAABNLph01zOs+tZWl3CX5tDcSU6CRHPr1EX8ATgBBm7bNpLltrfHM7YNR2KnQXr5IqZw/c96iMzdnc4I7KWQW9QlELsL5mbcfruLUDYM+O9ceTCWV2KClHe5Ywdgv3ru910NLm0a1O5WzfMBfNNGwuY4BCqbohl41YulA3qGL+BUAOnkBMQ9QDa/UjOwaN7ApPvJpPS5rF3hC4gJ+euyCJ9r8vVa6bZ9LR8Nh334fV0ffu0LPHTZ3f3Lfaqw+587sXRk7sTSmalT+y4="
+    },
+    "r-b": {
+      "apiName": "DA_RnB19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_rnb.png",
+      "styles": {
+        "1": "bronze",
+        "2": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4TMwAAAAvHcADEDUwaNtI0vIn7Xtm5g7CNMJtbNuq8r5l7j+0GLeM+TlOEUSUQhFuVbh7CS/HKziK3LZtmNlT844dQqSLQhJUV3J/BNcShrAVftL2hDG8lT5owWcojwTehbGqpKKmbuEvnFjk4cqqR0i7QhLH6aNSnH4GsaRUp/sqxaLs7sq8dDr0YXbIroJ5YvEuxvMTHuq76wBJLB7qkKSRfPFuvKRdI5pQPf7SbfX3Ed2hYnDIrqQFZKkPo5TwoHYRO2QIGeiG4UzoSM69DgE="
+    },
+    "swiftstriker": {
+      "apiName": "DA_Swiftstriker19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_swiftstriker.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "gold",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4TPgAAAAvHIAFEHU4aiTJkY4/6Xj0OAi1pvcinAgAoCZoc9Ii7v6CaYdGdBKPsESz6g5/sJG9urs78SYg25h02QYjHqFLBHkZANVCBrzGbg7saoFWEm7zibZ8aWe+FfSmMB7hZdDNPoOLX8A0Mw/CAld1BVYXGll4tftQg1NpJQ69gwTsccS6sL52PbdIvlmHRebuZZYEvMD8ytiuYSXhNJwloZewXZDCoiL4UVrYf5Ax2GJSX4KQygPd1oNHojcNORN5oN8kbNp9UI3z6gYXRa8DFfmjjJnEjQ84Ek6C3hTGW18W2S1605kv8/vrXS1QFsHd/P8/8roGnww4Yw=="
+    },
+    "trickshot": {
+      "apiName": "DA_Trickshot19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_trickshot.png",
+      "styles": {
+        "2": "bronze",
+        "3": "gold",
+        "4": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRkwBAABXRUJQVlA4TD8BAAAvFUAHEDVAaCNJklT8SfuertqFkBkBBdu2Y8/zm7Nt28lL//HF2fbWFhltI5nJW0RSs43ktU/3BCQCTPqoKxtqeQ7dKX1AS0iil+VJPLQ+XBES8Cz2oqa1QBKxRqH1I+SmbCiJ3LZ+WG/SlmiA1tQmCmrhEQfQCl9ofULYPZQTCxaXGIXaH0oohuKSCOW3SIbWBMUQhXIJJUItLjEKrV0BQzqJVl1Cy+9FEpd4qGcxQ9j+17rxwkNbZdoffpksYfhXZ4/q2yLVc48+mPx71sqhug6JPK+bV7oDE9H2tip+MRNtxQlcvQ4lrGWZcA9tiW1flS3Tsnt4n/QQ0pNXO9GtXrZ4WiGWH/6tW9CiSCJ3RkM7g0t8wA1m6FPSqsNDi/msvA1Aq/azBmMLquu2SnEM5r8R5nLBMacvJMzNa1wAAA=="
+    },
+    "true-damage": {
+      "apiName": "DA_TrueDamage19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_truedamage.png",
+      "styles": {
+        "3": "bronze",
+        "5": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvG8AGEG8w//M//2oCgGCj9rpEoIA8AvCCgaFYOAQPwaCBOECttm1584QZRohPGRwuUFVd+7lfl3Xtt0BggaKPqmYI39PkTd4VIvqvyG3bxpd0eiS/UPMihH3pLIQgSWN4z2zNobNABNqvQElKSRMYzExt3tti6+WoZIqp8W7YkeJSnSRDw9SZGLpkaGhL0VAnQxZlSTf5h47FBM7fgFJr+pCNwMHWDEp9KEcYZPRKRz9wqgltGfxBzcDbmCcn04e0eeIRrU7tdsTtltdJr8veBLzprJ6cP1Vn4gIA"
+    },
+    "classical": {
+      "apiName": "DA_Virtuosos19",
+      "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_virtuoso.png",
+      "styles": {
+        "2": "bronze",
+        "4": "gold",
+        "6": "chromatic"
+      },
+      "icon": "data:image/webp;base64,UklGRhwBAABXRUJQVlA4TA8BAAAvFwAHEJVAbCRJkrL+G115BzO9iwet4qcabYSb2trbRr+PZxUGrgzEwN47iFQcApDyTyl737IFgRGkJwCkIPA/AV0Gtn36bchRV9wyuqmfkRUSlAAbzR3aalBDyaaotiQcKOzpVtxL94S7PGirZNc9Ew0OdoX0TP7bK3dR2QwkebCP1UdFOAN9dKvgl1htLwHbCLmZcMX/su3evtJ5ZqAwPYXSbhZhhawx0G02kdWWojKfd/bcNZAs2B/MNuwkD1a07Way4NzlRXNJwl98Z9PqlvBRAfhbfYLpwvdMknwbNYnyim4rA6RnZjV+n6QviDzuUHAl3VZ07JOAJdrVa5xkye877tJ9kgDEJTFG8mBlAA=="
+    }
+  }
+}

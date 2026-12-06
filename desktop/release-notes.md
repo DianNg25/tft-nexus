@@ -1,9 +1,13 @@
-## Kích Collab khi đủ tướng và ô
+## Tộc hệ Mùa 19
 
-- Với **Cân bằng**, đội hình đạt mốc Collab đầu tiên khi có đủ tướng khả dụng và ô trống.
-- Với **Ưu tiên Collab**, đội hình đạt mốc cao nhất khả thi. Nếu chưa đủ cho mốc đầu, app dùng số tướng Collab tối đa có thể xếp và báo trạng thái.
-- Gợi ý lên cấp ưu tiên tướng giúp kích mốc Collab kế tiếp.
+- Đóng gói đủ 49 icon game để hiển thị trong bộ chọn tướng, đội hình và phần Ấn khi dùng offline.
+- Màu theo mốc game đã đối chiếu, ví dụ Collab mốc 3 màu Đồng và mốc 5 đa sắc. Mốc thiếu kiểu màu dùng nền trung tính.
+- Hiện các tộc/hệ đang kích hoạt trước. Mở chi tiết để xem các tộc/hệ còn thiếu mốc.
 
-## Tệp tải xuống có số phiên bản
+## Giao diện và icon app
 
-Tải `TFT-Nexus-v0.7.1-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bạn cũng có thể mở `TFT-Nexus-v0.7.1-Offline.html` bằng trình duyệt. Tệp JSON mùa 19 và tệp checksum đều có phiên bản trong tên.
+- Bố cục thoáng hơn, ảnh tướng lớn hơn và có dấu Collab hoặc Ấn trên mỗi tướng liên quan.
+- Sau khi lên đội hình Collab, đổi cấp hoặc chế độ xếp hạng sẽ cập nhật gợi ý ngay.
+- Icon TFT Nexus có trên tệp `.exe`, cửa sổ Windows và tab trình duyệt.
+
+Tải `TFT-Nexus-v0.8.0-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.8.0-Offline.html` mở được trong trình duyệt.

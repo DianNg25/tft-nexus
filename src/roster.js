@@ -29,6 +29,12 @@ export function collabMembers(roster, selectedIds) {
   return new Set([...fixedIds, ...selectedIds]);
 }
 
+export function traitProgress({ id, name, thresholds, countBy }, count) {
+  const reached = thresholds.findLast((threshold) => threshold <= count) ?? 0;
+  const next = thresholds.find((threshold) => threshold > count) ?? null;
+  return { id, name, count, reached, next, countBy };
+}
+
 export function parseRoster(data) {
   if (!data || !label(data.name, 64) || !Number.isInteger(data.maxLevel) ||
       data.maxLevel < 2 || data.maxLevel > 12) {

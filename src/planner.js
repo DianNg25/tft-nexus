@@ -1,5 +1,5 @@
 import { bonusSlots, resolveAugments } from './augments.js';
-import { colladId } from './roster.js';
+import { colladId, traitProgress } from './roster.js';
 
 export const modes = {
   balanced: 'Cân bằng',
@@ -211,9 +211,7 @@ export function suggestTeams(roster, {
   function describeTraits(team) {
     return roster.traits.map((trait, index) => {
       const count = effectiveCount(index, team.counts[index], team.indices.length);
-      const reached = trait.thresholds.findLast((threshold) => threshold <= count) ?? 0;
-      const next = trait.thresholds.find((threshold) => threshold > count) ?? null;
-      return { id: trait.id, name: trait.name, count, reached, next, countBy: trait.countBy };
+      return traitProgress(trait, count);
     });
   }
 

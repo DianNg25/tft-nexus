@@ -7,8 +7,9 @@ import { portraitFor } from './portraits.js';
 import { buildsForAugment, lineupReferences, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
 import bundledMeta from './meta-snapshot.json';
 import { gameAugmentIcon } from './augment-art.js';
+import set19TraitArt from './game-trait-icons.json';
 import PlannerWorker from './planner.worker.js?worker&inline';
-import { collabMembers, colladId, parseRoster, roles } from './roster.js';
+import { collabMembers, colladId, parseRoster, roles, traitProgress } from './roster.js';
 
 const storageKey = 'tft-nexus-v1';
 const augmentPageSize = 12;
@@ -143,8 +144,32 @@ function championMark(champion) {
   return mark;
 }
 
+function traitArt(id) {
+  return roster.portraitSet === 'tft-set-19' && Object.hasOwn(set19TraitArt.traits, id)
+    ? set19TraitArt.traits[id] : undefined;
+}
+
+function traitIcon(id) {
+  const name = traitNames.get(id);
+  const mark = make('span', 'trait-icon');
+  mark.title = name;
+  mark.setAttribute('aria-hidden', 'true');
+  mark.append(make('span', 'trait-fallback', acronym(name)));
+  const url = traitArt(id)?.icon;
+  if (url) {
+    const image = make('img');
+    image.alt = '';
+    image.decoding = 'async';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = url;
+    mark.append(image);
+  }
+  return mark;
+}
+
 function normalized(text) {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replaceAll('đ', 'd').trim();
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+    .replaceAll('đ', 'd').replace(/[-\s]+/g, ' ').trim();
 }
 
 function modeLabel(mode) {
@@ -164,6 +189,8 @@ function augmentEffects(augment) {
 function augmentIcon(augment) {
   const champion = championsById.get(augment.portraitChampion ?? augment.focusChampion);
   const kind = augment.iconKind ?? (augment.emblem || augment.focusTrait ? 'trait' : 'utility');
+  const trait = augment.emblem ?? augment.focusTrait;
+  const fallback = () => champion ? championMark(champion) : trait ? traitIcon(trait) : augmentIcons[kind];
   const mark = make('span', `augment-icon ${augment.tier}`);
   mark.setAttribute('aria-hidden', 'true');
   const gameIcon = roster.portraitSet === 'tft-set-19' ? gameAugmentIcon(augment.id) : undefined;
@@ -171,14 +198,11 @@ function augmentIcon(augment) {
     const icon = make('img', 'stock-augment-icon');
     icon.alt = '';
     icon.decoding = 'async';
-    icon.loading = 'lazy';
+    icon.addEventListener('error', () => mark.replaceChildren(fallback()), { once: true });
     icon.src = gameIcon;
     mark.append(icon);
-  } else if (roster.portraitSet === 'tft-set-19') {
-    mark.textContent = '—';
-    mark.title = 'Chưa xác minh được icon trong game';
   } else {
-    mark.append(champion ? championMark(champion) : augmentIcons[kind]);
+    mark.append(fallback());
   }
   return mark;
 }
@@ -250,13 +274,15 @@ function renderRoster() {
   if (!matchFilters.open) return;
   const query = normalized(search.value);
   const selected = new Set(selectionIds());
+  const collab = collabMembers(roster, match.colladIds);
   const matchesPicker = {
     collad: (champion) => champion.colladEligible,
     locked: () => true,
     unlocked: (champion) => champion.unlockRequired,
   };
   const available = roster.champions.filter((champion) => {
-    const labels = champion.traits.flatMap((id) => traitSearchNames.get(id));
+    const traits = visibleChampionTraits(champion, collab);
+    const labels = traits.flatMap((id) => traitSearchNames.get(id));
     return matchesPicker[picker](champion) &&
       normalized([champion.name, ...labels].join(' ')).includes(query);
   });
@@ -266,15 +292,26 @@ function renderRoster() {
     button.type = 'button';
     button.dataset.champion = champion.id;
     button.setAttribute('aria-pressed', selected.has(champion.id));
-    button.title = [roles[champion.role], ...champion.traits.map((id) => traitNames.get(id))].join(' · ');
+    const traits = visibleChampionTraits(champion, collab);
+    const notes = [roles[champion.role], ...traits.map((id) => traitNames.get(id))];
+    if (champion.unlockRequired) notes.push('Cần mở khóa');
+    button.title = notes.join(' · ');
+    button.setAttribute('aria-label', `${champion.name}, ${champion.cost} vàng · ${button.title}`);
     const text = make('span', 'champion-text');
-    const role = champion.unlockRequired ? `${roles[champion.role]} · Mở khóa` : roles[champion.role];
-    text.append(make('strong', '', champion.name), make('small', '', role));
+    const icons = make('span', 'champion-traits');
+    icons.append(...traits.map(traitIcon));
+    if (champion.unlockRequired) icons.append(make('span', 'unlock-note', 'Mở khóa'));
+    text.append(make('strong', '', champion.name), icons);
     button.append(championMark(champion), text, make('span', 'cost', `${champion.cost}g`));
     return button;
   }));
 
   if (available.length === 0) rosterList.append(make('p', 'empty-roster', 'Không tìm thấy tướng phù hợp.'));
+}
+
+function visibleChampionTraits(champion, collab) {
+  return collab.has(champion.id) && !champion.traits.includes(colladId)
+    ? [...champion.traits, colladId] : champion.traits;
 }
 
 function renderSelection() {
@@ -325,7 +362,8 @@ function renderEmblems() {
   for (const id of match.emblemIds) selected.set(id, (selected.get(id) ?? 0) + 1);
   pickedEmblems.replaceChildren(...[...selected].map(([id, count]) => {
     const name = traitNames.get(id);
-    const chip = make('button', 'pick', `Ấn ${name}${count > 1 ? ` ×${count}` : ''} −`);
+    const chip = make('button', 'pick emblem-pick');
+    chip.append(traitIcon(id), make('span', '', `Ấn ${name}${count > 1 ? ` ×${count}` : ''} −`));
     chip.type = 'button';
     chip.dataset.emblem = id;
     chip.setAttribute('aria-label', `Bớt một Ấn ${name}`);
@@ -413,6 +451,13 @@ function toggleChampion(id) {
   const key = selectionFields[picker];
   const ids = match[key];
   match[key] = ids.includes(id) ? ids.filter((saved) => saved !== id) : [...ids, id];
+  if (picker === 'collad') {
+    const scroll = rosterList.scrollTop;
+    const focused = rosterList.contains(document.activeElement);
+    renderRoster();
+    if (focused) (rosterList.querySelector(`[data-champion="${id}"]`) ?? search).focus({ preventScroll: true });
+    rosterList.scrollTop = scroll;
+  }
   renderSelection();
   matchChanged();
 }
@@ -449,6 +494,48 @@ function renderDataset() {
   renderValidation();
 }
 
+function traitChip(trait, emblems = 0) {
+  const { id, name, count, reached, next, countBy } = trait;
+  const label = id === colladId
+    ? `${count} ${name} · ${reached ? `mốc ${reached}` : 'chưa kích'}`
+    : countBy === 'stars' ? `${name} · ${count} sao ước tính` : `${count} ${name}`;
+  const chip = make('li', 'trait');
+  chip.dataset.trait = id;
+  chip.dataset.style = reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
+  chip.append(traitIcon(id), make('span', 'trait-label', label));
+  chip.title = `${name} · ${reached ? `Mốc ${reached}` : 'Chưa kích hoạt'}${next ? ` · Mốc tiếp theo ${next}` : ''}`;
+  if (emblems) chip.append(make('span', 'trait-emblems', `+${emblems} Ấn`));
+  return chip;
+}
+
+function lineupTraits(traits, { showCollab = false, emblemHolders = [], showInactive = true } = {}) {
+  const block = make('div', 'lineup-traits');
+  const active = make('ul', 'trait-list');
+  const inactive = make('ul', 'trait-list');
+  active.setAttribute('aria-label', 'Tộc hệ chính');
+  inactive.setAttribute('aria-label', 'Tộc hệ chưa kích hoạt');
+  for (const trait of traits) {
+    const pin = showCollab && trait.id === colladId;
+    if (!pin && (!trait.count || (!trait.reached && !showInactive))) continue;
+    const emblems = emblemHolders.filter(({ trait: id }) => id === trait.id).length;
+    const chip = traitChip(trait, emblems);
+    if (pin) {
+      active.prepend(chip);
+    } else if (trait.reached) {
+      active.append(chip);
+    } else {
+      inactive.append(chip);
+    }
+  }
+  if (active.children.length) block.append(active);
+  if (inactive.children.length) {
+    const details = make('details', 'other-traits');
+    details.append(make('summary', '', `${inactive.children.length} tộc hệ chưa kích hoạt`), inactive);
+    block.append(details);
+  }
+  return block;
+}
+
 function renderTeam(team, index, settings) {
   const card = make('article', 'panel lineup');
   const header = make('div', 'lineup-heading');
@@ -470,52 +557,41 @@ function renderTeam(team, index, settings) {
     const champion = championsById.get(id);
     const unit = make('li', 'lineup-unit');
     const notes = [roles[champion.role]];
+    const badges = make('span', 'unit-badges');
     if (collad.has(id)) {
       unit.classList.add('is-collad');
       notes.push(traitNames.get(colladId));
+      badges.append(traitIcon(colladId));
     }
     const emblems = team.emblemHolders.filter(({ champion }) => champion === id)
-      .map(({ trait }) => traitNames.get(trait));
+      .map(({ trait }) => trait);
     if (emblems.length) {
       unit.classList.add('has-emblem');
-      notes.push(`Cầm Ấn ${emblems.join(', ')}`);
+      notes.push(`Cầm Ấn ${emblems.map((trait) => traitNames.get(trait)).join(', ')}`);
+      badges.append(...emblems.map(traitIcon));
     }
     if (locked.has(id)) {
       unit.classList.add('is-locked');
       notes.push('Đã giữ');
     }
-    const name = make('span', '', champion.name);
+    const name = make('span', 'unit-name', champion.name);
     name.append(make('span', 'sr-only', ` (${notes.join(', ')})`));
-    unit.title = notes.join(' · ');
-    unit.append(championMark(champion), name);
+    unit.title = [champion.name, `${champion.cost} vàng`, ...notes].join(' · ');
+    const portrait = make('span', 'unit-portrait');
+    portrait.append(championMark(champion));
+    if (badges.children.length) portrait.append(badges);
+    unit.append(portrait, name);
     units.append(unit);
   }
 
-  const traits = make('ul', 'trait-list');
+  const traits = lineupTraits(team.traits, { showCollab: settings.ensureCollab, emblemHolders: team.emblemHolders });
   const colladTrait = team.traits.find(({ id }) => id === colladId);
-  const visibleTraits = team.traits.filter(({ id, reached, countBy, count }) =>
-    (id === colladId && (workflow === 'collad' || count > 0)) || reached || (countBy === 'stars' && count));
-  for (const trait of visibleTraits) {
-    const current = trait.id === colladId ? trait.count : trait.reached;
-    const label = trait.id === colladId
-      ? `${current} ${trait.name}${trait.reached ? ` · mốc ${trait.reached}` : ' · chưa kích'}`
-      : trait.countBy === 'stars'
-        ? `${trait.name} · ${trait.count} sao ước tính`
-        : `${current} ${trait.name}`;
-    const chip = make('li', trait.id === colladId ? 'trait collad-trait' : 'trait', label);
-    const emblems = team.emblemHolders.filter((holder) => holder.trait === trait.id).length;
-    if (emblems) {
-      chip.append(` · +${emblems} Ấn`);
-      chip.classList.add('emblem-trait');
-    }
-    if (trait.id === colladId && !trait.reached) chip.classList.add('inactive-trait');
-    traits.append(chip);
-  }
   const unlocked = new Set([...settings.unlockedIds, ...settings.lockedIds]);
   const availableCollabSlots = new Set([...collad].map((id) => championsById.get(id))
     .filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id)).map(championSlot));
   if (colladTrait.next && availableCollabSlots.size >= colladTrait.next) {
-    traits.append(make('li', 'next-trait', `Cần thêm ${colladTrait.next - colladTrait.count} cho mốc ${colladTrait.next} ${colladTrait.name}`));
+    const next = make('p', 'next-trait', `Thêm ${colladTrait.next - colladTrait.count} tướng để đạt mốc ${colladTrait.next} ${colladTrait.name}`);
+    traits.insertBefore(next, traits.querySelector('.other-traits'));
   }
 
   card.append(header, units, traits);
@@ -617,16 +693,23 @@ function renderMetaBuild(build) {
   heading.append(make('h3', '', build.name),
     make('span', 'lineup-meta', `${build.champions.length} ô · Hạng TB ${average}`));
   const units = make('ul', 'lineup-units');
+  const counts = new Map();
   for (const id of build.champions) {
     const champion = championsById.get(id);
     const unit = make('li', 'lineup-unit');
-    unit.append(championMark(champion), make('span', '', champion.name));
+    unit.title = `${champion.name} · ${champion.cost} vàng · ${roles[champion.role]}`;
+    unit.append(championMark(champion), make('span', 'unit-name', champion.name));
     units.append(unit);
+    for (const trait of champion.traits) counts.set(trait, (counts.get(trait) ?? 0) + 1);
   }
   const games = build.augmentGames
     ? `${build.augmentGames.toLocaleString('vi-VN')} trận có lõi này trong mẫu`
     : `${build.games.toLocaleString('vi-VN')} trận của đội hình · Thống kê chung`;
-  card.append(heading, units, make('p', 'lineup-meta', games));
+  const traits = roster.traits.map((trait) => traitProgress(trait, counts.get(trait.id) ?? 0));
+  const active = lineupTraits(traits, { showInactive: false });
+  card.append(heading, units);
+  if (active.children.length) card.append(active);
+  card.append(make('p', 'lineup-meta meta-reference', games));
   if (build.carry && build.items.length) {
     card.append(make('p', 'emblem-plan', `${build.carry} · ${build.items.join(' · ')}`));
   }
@@ -819,12 +902,16 @@ pickedAugments.addEventListener('click', (event) => {
   (pickedAugments.querySelector('button') ?? byId('augment-picker').querySelector('summary')).focus();
 });
 levelInput.addEventListener('change', () => {
+  const updateTeams = submittedCollab || (workflow === 'emblem' && match.emblemIds.length);
   match.level = Number(levelInput.value);
   matchChanged();
+  if (updateTeams) generate();
 });
 modeInput.addEventListener('change', () => {
+  const updateTeams = submittedCollab;
   match.mode = modeInput.value;
   matchChanged();
+  if (updateTeams) generate();
 });
 generateButton.addEventListener('click', () => {
   viewedAugment = null;

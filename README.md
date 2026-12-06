@@ -33,6 +33,8 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
 
+Thẻ đội hình hiển thị icon và màu của mốc tộc/hệ đang kích hoạt. Mở dòng **tộc hệ chưa kích hoạt** để xem các tộc/hệ còn thiếu mốc. Đội hình meta tính các mốc từ danh sách tướng trong thống kê. Các tộc/hệ thay đổi theo trận cần lựa chọn của người chơi ở tab Collab hoặc tab Ấn.
+
 ## Gợi ý theo lõi
 
 Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App dùng icon game đã ghép theo danh mục mùa 19 từ CommunityDragon và CDN MetaTFT. Icon được đóng gói offline. Lõi Bạc dùng tông bạc để phân biệt với lõi Kim Cương. Lõi chưa xác minh được icon hiển thị dấu gạch. Có 73 lõi tác động đến bộ xếp đội hiện tại:
@@ -53,7 +55,7 @@ Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn
 
 App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ dùng [dữ liệu tiếng Việt mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json), gồm các tên gốc như Collab, Ionic Spark và Indie. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
 
-Ảnh chân dung tướng thuộc Riot Games. App đóng gói ảnh từ [snapshot ảnh mùa 19 của claudeTFTmeloo](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units) để hiển thị cả khi offline. TFT Nexus là công cụ cộng đồng.
+Ảnh tướng và icon tộc/hệ thuộc Riot Games. App đóng gói ảnh tướng, đủ 49 icon tộc/hệ cùng kiểu màu mốc đã đối chiếu để hiển thị cả khi offline. Các mốc thiếu kiểu màu trong nguồn dùng nền trung tính. [Ảnh tướng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units) · [Dữ liệu mốc và mã icon mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_en_us.json)
 
 Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ liệu mùa 19** đưa app trở lại snapshot đi kèm. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị.
 

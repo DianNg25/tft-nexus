@@ -134,6 +134,18 @@ HRESULT configureBrowser() {
         }).Get(), &token);
 
     if (app.smoke) {
+        app.webView->add_WebMessageReceived(Callback<ICoreWebView2WebMessageReceivedEventHandler>(
+            [](ICoreWebView2*, ICoreWebView2WebMessageReceivedEventArgs* args) -> HRESULT {
+                LPWSTR message = nullptr;
+                if (SUCCEEDED(args->TryGetWebMessageAsString(&message))) {
+                    const std::wstring_view status(message);
+                    if (status == L"assets-loaded" || status == L"assets-missing") {
+                        PostMessageW(app.window, WM_APP, status == L"assets-loaded" ? 0 : 5, 0);
+                    }
+                    CoTaskMemFree(message);
+                }
+                return S_OK;
+            }).Get(), &token);
         app.webView->add_NavigationCompleted(Callback<ICoreWebView2NavigationCompletedEventHandler>(
             [](ICoreWebView2* sender, ICoreWebView2NavigationCompletedEventArgs* args) -> HRESULT {
                 BOOL success = FALSE;
@@ -143,13 +155,22 @@ HRESULT configureBrowser() {
                     return S_OK;
                 }
                 return sender->ExecuteScript(
-                    L"Boolean(document.querySelector('.augment-option') && document.querySelector('#augment-count').textContent)",
-                    Callback<ICoreWebView2ExecuteScriptCompletedHandler>(
-                        [](HRESULT result, PCWSTR value) -> HRESULT {
-                            const bool loaded = SUCCEEDED(result) && value && std::wstring_view(value) == L"true";
-                            PostMessageW(app.window, WM_APP, loaded ? 0 : 5, 0);
-                            return S_OK;
-                        }).Get());
+                    LR"JS((async () => {
+                        try {
+                            const augment = document.querySelector('.stock-augment-icon');
+                            const logo = document.querySelector('.brand-mark');
+                            await Promise.all([augment.decode(), logo.decode()]);
+                            document.querySelector('#workflows input[value="collad"]').click();
+                            const trait = document.querySelector('#roster .trait-icon img');
+                            const champion = document.querySelector('#roster .champion-mark img');
+                            champion.loading = 'eager';
+                            await Promise.all([trait.decode(), champion.decode()]);
+                            chrome.webview.postMessage('assets-loaded');
+                        } catch {
+                            chrome.webview.postMessage('assets-missing');
+                        }
+                    })())JS",
+                    nullptr);
             }).Get(), &token);
     }
     return app.webView->Navigate(appUrl);
@@ -248,6 +269,12 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR arguments, int show) {
     windowClass.lpfnWndProc = windowProcedure;
     windowClass.hInstance = module;
     windowClass.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    windowClass.hIcon = LoadIconW(module, MAKEINTRESOURCEW(1));
+    if (app.smoke && !windowClass.hIcon) {
+        DeleteObject(brush);
+        CoUninitialize();
+        return 7;
+    }
     windowClass.hbrBackground = brush;
     windowClass.lpszClassName = L"TFTNexusDesktop";
     if (RegisterClassW(&windowClass)) {

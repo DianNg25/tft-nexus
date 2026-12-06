@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0c121c">
+    <meta name="theme-color" content="#0b111b">
     <meta name="description" content="Lên đội hình TFT theo danh sách Collab của từng trận.">
+    <link rel="icon" type="image/png" href="/src/nexus-icon.png?inline">
     <title>TFT Nexus — Công cụ lên đội hình</title>
   </head>
   <body>
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#page-title">
-          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <img class="brand-mark" src="/src/nexus-icon.png" width="33" height="33" alt="">
           <span>TFT <strong>Nexus</strong></span>
         </a>
         <div class="top-actions">
@@ -47,14 +48,10 @@
             <button id="reset-match" class="button quiet" type="button">Trận mới</button>
           </div>
 
-          <section id="augment-setup" class="augment-setup" aria-labelledby="augments-title" hidden>
-            <div class="augment-heading">
-              <h3 id="augments-title">Đội hình theo lõi</h3>
-              <span id="augment-count"></span>
-            </div>
+          <section id="augment-setup" class="augment-setup" aria-label="Danh sách lõi" hidden>
             <div class="picked" id="picked-augments" aria-label="Lõi dùng để lọc theo trận"></div>
             <details id="augment-picker">
-              <summary class="button outline">Danh sách lõi</summary>
+              <summary class="augment-heading"><span>Danh sách lõi</span><small id="augment-count"></small></summary>
               <label class="search-label">
                 <span class="sr-only">Tìm lõi theo tên hoặc tộc/hệ</span>
                 <span class="search-icon" aria-hidden="true"></span>
