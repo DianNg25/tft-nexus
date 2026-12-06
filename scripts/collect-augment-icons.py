@@ -12,6 +12,10 @@ from pathlib import Path
 from PIL import Image
 
 CDRAGON = "https://raw.communitydragon.org/latest"
+BASE_VARIANTS = {
+    "blind-box": "DA_VIPAccess",
+    "blind-box-ii": "DA_VIPAccessII",
+}
 
 
 def normalized(name):
@@ -75,12 +79,13 @@ def main():
             urls.extend(f"https://cdn.metatft.com/file/metatft/{folder}/{key}.{extension}"
                         for folder in ("augments", "items") for extension in ("png", "webp"))
         if isinstance(item.get("name"), str) and urls:
-            by_name[normalized(item["name"])].append(tuple(dict.fromkeys(urls)))
+            by_name[normalized(item["name"])].append((item["apiName"], tuple(dict.fromkeys(urls))))
 
     def collect(entry):
         matches = by_name.get(normalized(entry.get("englishName", entry["name"])), [])
+        variant = BASE_VARIANTS.get(entry["id"])
         images = set()
-        for urls in Counter(matches):
+        for urls in Counter(urls for api_name, urls in matches if not variant or api_name == variant):
             data = None
             for url in urls:
                 data = download(url, optional=True)
