@@ -1,6 +1,7 @@
-## Sửa vị trí tướng chống chịu
+## Xếp hạng đội hình meta theo lõi và sức mạnh hai tuyến
 
-- Đội hình tự ghép dùng vị trí tham chiếu phù hợp với vai trò. Annie đứng tuyến trước khi đảm nhiệm chống chịu trong phương án theo Ấn.
-- Gợi ý trang bị cho tướng chống chịu của đội hình tự ghép ưu tiên đồ phòng thủ. Các đội hình trong tab Meta theo lõi hiển thị cách xếp đã ghi nhận của đội hình nguồn.
+- Kiểm tra lõi đổi vai trò trước khi đưa đội hình vào danh sách. Annie chủ lực đi cùng Tibbers. Olaf chủ lực tầm xa cần lõi tương ứng.
+- Xếp hạng theo chống chịu, chủ lực tầm xa và cận chiến, trang bị, số sao, tộc/hệ và thống kê xếp hạng Mùa 19. Mục **Đánh giá đội hình** cho biết điều kiện của từng phương án.
+- **Lọc theo trận hiện tại** xét số ô, lõi đã chọn, tướng muốn giữ và trạng thái mở khóa, đồng thời tìm các biến thể được ghi nhận ở cấp đó.
 
-Tải `TFT-Nexus-v0.11.1-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.11.1-Offline.html` mở được trong trình duyệt.
+Tải `TFT-Nexus-v0.12.0-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.12.0-Offline.html` mở được trong trình duyệt.

@@ -1,4 +1,6 @@
 import { boardColumns, boardRows } from './positioning.js';
+import { assessMetaBuild, heroAugmentForm, heroAugmentUnlocks, heroDependencies } from './meta-assessment.js';
+import { bonusSlots, resolveAugments } from './augments.js';
 
 export const metaSource = 'https://raw.githubusercontent.com/clutch-ai1/claudeTFTmeloo/HEAD/docs/data.json';
 export const metaProject = 'https://github.com/clutch-ai1/claudeTFTmeloo';
@@ -12,6 +14,9 @@ function itemNames(items) {
   return Array.isArray(items) ? items.filter(shortName).slice(0, 3) : [];
 }
 
+const validAverage = (avg) => Number.isFinite(avg) && avg >= 1 && avg <= 8;
+const validSample = (games) => Number.isInteger(games) && games >= 100;
+
 export function parseMeta(data, roster) {
   const patch = data?.euw?.patch;
   if (data?.euw?.season !== 'set19' || typeof patch !== 'string' ||
@@ -19,49 +24,72 @@ export function parseMeta(data, roster) {
       !Number.isFinite(Date.parse(data.updated)) || !Array.isArray(data.comps)) return null;
 
   const known = new Map(roster.champions.map((champion) => [champion.name, champion.id]));
+  const byId = new Map(roster.champions.map((champion) => [champion.id, champion]));
   const bestGear = new Map();
   const melee = new Set();
   const magic = new Set();
+  const roles = new Map();
   for (const unit of Array.isArray(data.units) ? data.units : []) {
     const id = known.get(unit?.n);
     const role = unit?.role?.raw;
     if (!id || typeof role !== 'string') continue;
     if (/Fighter|Assassin/.test(role)) melee.add(id);
     if (role.startsWith('Magic')) magic.add(id);
+    roles.set(id, role);
   }
   for (const [name, id] of known) {
     const items = itemNames(data.best?.[name]);
     if (items.length) bestGear.set(id, items);
   }
+  function lineup(names) {
+    if (!Array.isArray(names) || names.length < 1 || names.length > roster.maxLevel || !names.every((name) => known.has(name))) return null;
+    const ids = names.map((name) => known.get(name));
+    const slots = new Set(ids.map((id) => byId.get(id).exclusiveGroup ?? id));
+    return slots.size === names.length ? ids : null;
+  }
+
   const comps = [];
   for (const entry of data.comps.slice(0, 100)) {
-    if (!shortName(entry?.name) || !Array.isArray(entry.core) ||
-        entry.core.length < 1 || entry.core.length > roster.maxLevel ||
-        !entry.core.every((name) => known.has(name)) ||
-        !Number.isFinite(entry.avg) || entry.avg < 1 || entry.avg > 8 ||
-        !Number.isInteger(entry.n) || entry.n < 100) continue;
+    if (!shortName(entry?.name) || !validAverage(entry.avg) || !validSample(entry.n)) continue;
+    const champions = lineup(entry.core);
+    if (!champions) continue;
 
-    const champions = [...new Set(entry.core.map((name) => known.get(name)))];
-    if (champions.length !== entry.core.length) continue;
-    const teamIds = (names) => Array.isArray(names) ? names.filter((name) => entry.core.includes(name)).map((name) => known.get(name)) : [];
+    const teamIds = (names) => Array.isArray(names) ? [...new Set(names.filter((name) => known.has(name)).map((name) => known.get(name)))] : [];
     const gear = new Map();
     const positions = new Map();
-    for (const name of entry.core) {
+    const stars = new Map();
+    for (const [name, id] of known) {
       const items = itemNames(entry.items?.[name]?.i);
-      if (items.length) gear.set(known.get(name), items);
+      if (items.length) gear.set(id, items);
+      const star = entry.stars?.[name];
+      if (Number.isInteger(star) && star >= 1 && star <= 4) stars.set(id, star);
       const pos = entry.pos?.[name];
       if (Array.isArray(pos) && pos.length === 2 && pos.every(Number.isInteger)) {
         const [row, column] = pos;
-        if (row >= 0 && row < boardRows && column >= 0 && column < boardColumns) positions.set(known.get(name), pos);
+        if (row >= 0 && row < boardRows && column >= 0 && column < boardColumns) positions.set(id, pos);
       }
     }
     const augments = Array.isArray(entry.augs) ? entry.augs
       .filter((augment) => shortName(augment?.a) && Number.isInteger(augment.n) && augment.n >= 80)
-      .slice(0, 30).map(({ a, n }) => ({ name: a, games: n })) : [];
-    comps.push({ name: entry.name, champions, avg: entry.avg, games: entry.n,
-      carries: teamIds(entry.carry), tanks: teamIds(entry.tank), gear, positions, augments });
+      .slice(0, 30).map(({ a, n, avg }) => ({ name: a, games: n, avg: validAverage(avg) ? avg : undefined })) : [];
+    const variants = [];
+    for (let level = 1; level <= roster.maxLevel; level++) {
+      const options = entry.opts?.[level];
+      if (!Array.isArray(options)) continue;
+      for (const option of options.slice(0, 3)) {
+        const members = lineup(option?.u);
+        if (members && validAverage(option.avg) && validSample(option.n)) {
+          variants.push({ champions: members, avg: option.avg, games: option.n, level });
+        }
+      }
+    }
+    const top4 = Number.isFinite(entry.top4) && entry.top4 >= 0 && entry.top4 <= 1 ? entry.top4 : undefined;
+    const build = { name: entry.name, champions, avg: entry.avg, top4, games: entry.n,
+      carries: teamIds(entry.carry), tanks: teamIds(entry.tank), gear, positions, stars, augments, variants };
+    build.requiredAugments = heroDependencies(build, roster, byId);
+    comps.push(build);
   }
-  return comps.length ? { patch, updated: data.updated, comps, bestGear, melee, magic } : null;
+  return comps.length ? { patch, updated: data.updated, comps, bestGear, melee, magic, roles } : null;
 }
 
 export function closestBuild(meta, championIds) {
@@ -73,29 +101,84 @@ export function closestBuild(meta, championIds) {
     .sort((a, b) => b.shared - a.shared || a.comp.avg - b.comp.avg)[0]?.comp;
 }
 
-export function buildsForAugment(meta, roster, augment, boardSize = 0) {
+export function buildsForAugment(meta, roster, augment, boardSize = 0, match) {
   if (!meta) return [];
   const champions = new Map(roster.champions.map((champion) => [champion.id, champion]));
+  const active = resolveAugments(roster, [...new Set([...(match?.augmentIds ?? []), augment.id])]);
+  const activeIds = new Set(active.map(({ id }) => id));
+  const unlocked = new Set([...(match?.unlockedIds ?? []), ...(match?.lockedIds ?? []), ...heroAugmentUnlocks(roster, active)]);
+  const size = match ? match.level + bonusSlots(active) : boardSize;
   const trait = augment.focusTrait ?? augment.emblem;
   const milestone = roster.traits.find(({ id }) => id === trait)?.thresholds[0] ?? 1;
+  const hero = heroAugmentForm(roster, augment.id);
 
-  return meta.comps
-    .filter((build) => !boardSize || build.champions.length === boardSize)
+  const ranked = meta.comps
+    .filter(({ requiredAugments }) => requiredAugments.every(({ id }) => activeIds.has(id)))
+    .flatMap((build) => [build, ...(size ? build.variants.filter(({ level }) => !match || level === match.level)
+      .map((option) => ({ ...build, ...option, top4: undefined })) : [])])
+    .filter((build) => (!size || build.champions.length === size) &&
+      (!augment.focusChampion || build.champions.includes(augment.focusChampion)) &&
+      build.requiredAugments.every((required) => {
+        const partner = heroAugmentForm(roster, required.id)?.partner;
+        return build.champions.includes(required.focusChampion) && (!partner || build.champions.includes(partner));
+      }) && (!hero?.partner || build.champions.includes(hero.partner)) &&
+      (!match || (match.lockedIds.every((id) => build.champions.includes(id)) &&
+        build.champions.every((id) => !champions.get(id).unlockRequired || unlocked.has(id)))))
     .map((build) => {
       const members = build.champions.map((id) => champions.get(id));
-      const measured = build.augments.find(({ name }) =>
+      const measured = !build.level && build.augments.find(({ name }) =>
         name === (augment.englishName ?? augment.name));
       const native = trait ? members.filter(({ traits }) => traits.includes(trait)).length : 0;
-      const matchesTrait = native > 0 && native + Number(Boolean(augment.emblem)) >= milestone;
+      const matchesTrait = native > 0 && native + Number(Boolean(augment.emblem) && native < members.length) >= milestone;
       const matchesHero = augment.focusChampion && build.champions.includes(augment.focusChampion);
       const costMatches = augment.focusCost ? members.filter(({ cost }) => cost === augment.focusCost).length : 0;
-      const fit = (matchesHero ? 20 : 0) + (matchesTrait ? native + 5 : 0) + costMatches;
-      return { ...build, fit, augmentGames: measured?.games };
+      const sameHeroPlan = build.requiredAugments.some(({ id }) => id === augment.id);
+      if (hero && !sameHeroPlan && !measured) return null;
+      const fit = (sameHeroPlan ? 6 : matchesHero ? 1 : 0) + (matchesTrait ? Math.min(native, 6) * 0.36 + 1 : 0) + costMatches * 0.2;
+      if ((trait || augment.focusChampion) && !fit && !measured) return null;
+      const assessment = assessMetaBuild(build, members, meta, active, roster);
+      const emblemHolders = [];
+      const counts = new Map();
+      for (const member of members) {
+        for (const id of member.traits) counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+      let synergies = 0;
+      for (const { emblem: id } of active) {
+        if (!id) continue;
+        const holders = members.filter((member) => !member.traits.includes(id) &&
+          !emblemHolders.some(({ champion, trait }) => champion === member.id && trait === id) &&
+          emblemHolders.filter(({ champion }) => champion === member.id).length < 3);
+        const holder = holders.find(({ id }) => !assessment.carries.includes(id) && !assessment.tanks.includes(id)) ?? holders[0];
+        if (!holder) continue;
+        emblemHolders.push({ champion: holder.id, trait: id });
+        counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+      for (const { id, thresholds, countBy } of roster.traits) {
+        const count = countBy === 'stars'
+          ? members.filter(({ traits }) => traits.includes(id)).reduce((sum, member) => sum + (build.stars.get(member.id) ?? 1), 0)
+          : counts.get(id) ?? 0;
+        synergies += thresholds.filter((step) => step <= count).length;
+      }
+      const games = Math.min(measured?.games ?? 0, build.games);
+      const evidence = Math.min(0.7, games / 500);
+      const avg = measured?.avg !== undefined ? build.avg + (measured.avg - build.avg) * games / (games + 240) : build.avg;
+      const sample = Math.min(1, Math.log10(build.games) / 5);
+      const missingUnlocks = members.filter(({ id, unlockRequired }) => unlockRequired && !unlocked.has(id)).map(({ id }) => id);
+      const cost = members.reduce((sum, { cost }) => sum + cost, 0);
+      const score = fit + assessment.score + evidence + (4.5 - avg) * (1.2 + sample) +
+        (build.top4 === undefined ? 0 : (build.top4 - 0.5) * 1.6) + Math.min(7, synergies) * 0.10 -
+        missingUnlocks.length * 0.24 - (match ? Math.max(0, cost - size * 3) * 0.06 : 0);
+      return { ...build, fit, assessment, emblemHolders, missingUnlocks, cost, score, augmentGames: measured?.games };
     })
-    .filter(({ fit, augmentGames }) => (!trait && !augment.focusChampion) || fit > 0 || augmentGames)
-    .sort((a, b) => Number(Boolean(b.augmentGames)) - Number(Boolean(a.augmentGames)) ||
-      b.fit - a.fit || a.avg - b.avg || b.games - a.games)
-    .slice(0, 6);
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || b.games - a.games);
+  const seen = new Set();
+  return ranked.filter(({ champions }) => {
+    const key = [...champions].sort().join(',');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0, 6);
 }
 
 export function lineupReferences(meta, collabIds) {

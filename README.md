@@ -27,7 +27,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 ## Sử dụng
 
-- **Meta theo lõi** — bấm lõi để xem các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng các lõi đã chọn.
+- **Meta theo lõi** — bấm lõi để xem các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng cấp, lõi, tướng muốn giữ và trạng thái mở khóa.
 - **Đội hình theo Ấn** — thêm tối đa 3 Ấn đang có, kể cả nhiều bản cùng loại. App chọn tướng cầm hợp lệ, tính mốc sau khi gắn và báo các Ấn cần thêm người cầm.
 - **Đội hình Collab** — chọn tướng thuộc Collab trong trận. Chế độ **Cân bằng** đạt mốc Collab đầu tiên khi khả thi. **Ưu tiên Collab** đạt mốc cao nhất có thể. App cân nhắc meta và các tộc/hệ khác khi xếp hạng các đội hình đạt mốc.
 
@@ -43,7 +43,7 @@ Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL.
 
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Các lõi có quy tắc xếp đội gồm những nhóm sau.
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
@@ -55,7 +55,11 @@ Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trậ
 
 Bấm một lõi để xem đội hình ngay. App dùng [nguồn thống kê cộng đồng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo), hiện patch và giờ dữ liệu, kiểm tra nguồn khi mở phần xem lõi và kiểm tra lại mỗi 15 phút trong lúc phần này đang mở. Khi mất mạng, app vẫn có snapshot đi kèm.
 
-Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn chỉ có thống kê chung, app ghép đội hình theo tướng và tộc/hệ phù hợp, hoặc đánh dấu kết quả là meta chung của patch. Khi thiếu đội hình phù hợp, app sinh phương án theo quy tắc của lõi. Các bộ lọc của bàn hiện tại được áp dụng khi chọn **Lọc theo trận hiện tại**. Tab Collab dùng meta làm tham chiếu để xếp hạng đội hình sinh từ tướng và mốc tộc/hệ. Số tướng trùng mô tả độ gần với đội hình tham chiếu.
+App đối chiếu các lõi đổi vai trò với trang bị, vị trí và số sao trong mẫu để nhận diện đội hình phụ thuộc lõi tướng. Ví dụ, Annie chủ lực cần lõi **Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu** và Tibbers trên bàn. Các đội hình dùng Annie để chống chịu vẫn có thể phù hợp với lõi khác. Phần **Đánh giá đội hình** hiện điều kiện lõi, tuyến trước, chủ lực tầm xa và cận chiến, cùng các hiệu ứng giảm hồi máu, giáp hoặc kháng phép tìm thấy trong bộ đồ mẫu.
+
+Xếp hạng cân nhắc cả hai tuyến, mốc tộc/hệ, số sao, trang bị, hạng trung bình, tỉ lệ top 4 và số trận khi có dữ liệu. Mức **Mạnh**, **Khá** và **Mỏng** là ước tính từ vai trò, vị trí và trang bị. Số trận ghi nhận lõi được hiển thị riêng khi nguồn cung cấp. Hạng của nhóm đội hình và hạng của phương án theo cấp lấy từ các mẫu tương ứng.
+
+Khi chọn **Lọc theo trận hiện tại**, app tìm cả các phương án được ghi nhận ở cấp đó và kiểm tra số ô, tướng muốn giữ và tướng đã mở khóa. Nếu thiếu phương án phù hợp, app tự ghép theo lõi. Tab Collab dùng meta làm tham chiếu để xếp hạng đội hình sinh từ tướng và mốc tộc/hệ. Số tướng trùng mô tả độ gần với đội hình tham chiếu.
 
 ## Dữ liệu mùa
 

@@ -3288,6 +3288,7 @@
       "id": "tibbers-i-can-t-see-the-stage",
       "name": "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
       "tier": "gold",
+      "focusChampion": "annie",
       "englishName": "Tibbers! I Can't See the Stage",
       "iconKind": "utility",
       "portraitChampion": "annie"

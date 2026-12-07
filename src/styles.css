@@ -277,6 +277,12 @@ footer .quiet { font-size: 12px; }
 .emblem-setup .picked:empty { display: none; }
 .meta-reference, .unassigned-emblems { margin-top: 7px; }
 .meta-reference { color: var(--muted); }
+.meta-assessment { margin-top: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.meta-assessment h3 { margin: 0 0 7px; font-size: 14px; }
+.meta-assessment dl { display: grid; grid-template-columns: minmax(0, 135px) minmax(0, 1fr); gap: 4px 9px; margin: 0; font-size: 12px; }
+.meta-assessment dt { color: var(--muted); }
+.meta-assessment dd { margin: 0; overflow-wrap: anywhere; }
+.meta-assessment p { margin: 6px 0 0; }
 .unassigned-emblems { color: #e3bd80; }
 .switcher:has(#collad-picker-field[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 

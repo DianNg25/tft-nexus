@@ -1,16 +1,12 @@
 import gameData from './set19-game-data.json' with { type: 'json' };
 import { closestBuild } from './meta.js';
+import { defensiveGear, tankGear } from './item-roles.js';
 
 function itemKey(name) {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
 const itemsByName = new Map(Object.values(gameData.items).map((item) => [itemKey(item.en), item]));
-const tankGear = ['Gargoyle Stoneplate', "Warmog's Armor", 'Spirit Visage'];
-const defensiveGear = new Set([
-  ...tankGear, 'Adaptive Helm', 'Bramble Vest', 'Crownguard', "Dragon's Claw", 'Evenshroud', 'Ionic Spark',
-  "Protector's Vow", 'Radiant Gargoyle Stoneplate', 'Steadfast Heart', "Sterak's Gage", 'Sunfire Cape', "Titan's Resolve",
-]);
 
 export function recommendEquipment(roster, team, meta, exactBuild) {
   if (roster.portraitSet !== 'tft-set-19') return [];
@@ -28,6 +24,7 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
       if (slots <= 0) continue;
       const fromClient = (gameData.champions[id]?.recommendedItems ?? []).map((item) => gameData.items[item]?.en).filter(Boolean);
       const candidates = [
+        [team.hero?.id === id ? team.hero.gear : undefined, 'Theo mẫu lõi tướng'],
         [match?.gear?.get(id), exactBuild ? 'Theo đội hình meta' : 'Theo đội hình meta gần nhất'],
         [meta?.bestGear?.get(id), 'Theo thống kê của tướng'],
         [fromClient, 'Theo dữ liệu mùa'],
@@ -47,8 +44,8 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
 
   const byRole = (role) => ranked.filter((champion) => champion.role === role).map(({ id }) => id);
   const referenceRole = (ids, role) => (ids ?? []).filter((id) => exactBuild || known.get(id)?.role === role);
-  addGroup([...referenceRole(match?.carries, 'carry'), ...byRole('carry')], 'Chủ lực');
-  addGroup([...referenceRole(match?.tanks, 'tank'), ...byRole('tank')], 'Chống chịu', tankGear);
+  addGroup(exactBuild?.assessment?.carries ?? [...referenceRole(match?.carries, 'carry'), ...byRole('carry')], 'Chủ lực');
+  addGroup(exactBuild?.assessment?.tanks ?? [...referenceRole(match?.tanks, 'tank'), ...byRole('tank')], 'Chống chịu', tankGear);
   if (!result.length) addGroup(byRole('support'), 'Hỗ trợ');
   return result;
 }

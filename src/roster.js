@@ -121,7 +121,9 @@ export function parseRoster(data) {
           (typeof augment.iconKind !== 'string' || !Object.hasOwn(augmentIcons, augment.iconKind)))) {
       throw new Error('Mỗi lõi cần id riêng, tên và bậc hợp lệ.');
     }
-    const { emblem, focusTrait, focusChampion, focusCost, bonusSlots, portraitChampion } = augment;
+    const { emblem, focusTrait, focusCost, bonusSlots, portraitChampion } = augment;
+    const focusChampion = augment.focusChampion ?? (data.portraitSet === 'tft-set-19' &&
+      augment.id === 'tibbers-i-can-t-see-the-stage' && championIds.has('annie') ? 'annie' : undefined);
     if ((emblem !== undefined && !traitIds.has(emblem)) ||
         (focusTrait !== undefined && !traitIds.has(focusTrait)) ||
         (focusChampion !== undefined && !championIds.has(focusChampion)) ||
