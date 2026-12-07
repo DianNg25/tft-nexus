@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { demoCollad, demoRoster } from '../src/demo-roster.js';
-import { lineupReferences, parseMeta } from '../src/meta.js';
+import { emblemReferences, lineupReferences, parseMeta } from '../src/meta.js';
 import metaSnapshot from '../src/meta-snapshot.json' with { type: 'json' };
 import { suggestTeams } from '../src/planner.js';
 import { parseRoster } from '../src/roster.js';
@@ -272,4 +272,26 @@ test('the Collab upgrade suggests the unit that can reach the next breakpoint', 
   });
   assert.equal(team.upgrade.champion, 'mel');
   assert.ok(team.upgrade.traits.some(({ id, reached }) => id === 'collad' && reached === 5));
+});
+
+test('emblem builds reach the focused trait and give defensive emblems to legal tanks', () => {
+  const meta = parseMeta(metaSnapshot, set19Roster);
+  const champions = new Map(set19Roster.champions.map((unit) => [unit.id, unit]));
+  const level = 7;
+  for (const emblem of ['arcanist', 'bodyguard']) {
+    const emblemIds = [emblem];
+    const [team] = suggestTeams(set19Roster, {
+      level, mode: 'balanced', colladIds: [], lockedIds: [], emblemIds,
+      metaReferences: emblemReferences(meta, set19Roster, emblemIds, level, []),
+      magicIds: [...meta.magic],
+    });
+    const members = team.champions.map((id) => champions.get(id));
+    const [holder] = team.emblemHolders;
+    const before = members.filter(({ traits }) => traits.includes(emblem)).length;
+    assert.ok(trait(team, emblem).reached >= 4 && trait(team, emblem).reached > before);
+    assert.equal(trait(team, emblem).count, before + 1);
+    assert.equal(champions.get(holder.champion).role, emblem === 'arcanist' ? 'carry' : 'tank');
+    assert.ok(members.filter(({ role }) => role === 'tank').length >= 2);
+    assert.ok(members.filter(({ cost }) => cost > 4).length <= 1);
+  }
 });

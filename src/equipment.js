@@ -1,4 +1,5 @@
 import gameData from './set19-game-data.json' with { type: 'json' };
+import { closestBuild } from './meta.js';
 
 function itemKey(name) {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -6,15 +7,6 @@ function itemKey(name) {
 
 const itemsByName = new Map(Object.values(gameData.items).map((item) => [itemKey(item.en), item]));
 const tankGear = ['Gargoyle Stoneplate', "Warmog's Armor", 'Spirit Visage'];
-
-function closestBuild(meta, championIds) {
-  if (!meta) return undefined;
-  const ids = new Set(championIds);
-  const minimum = Math.max(3, Math.ceil(ids.size / 2));
-  return meta.comps.map((comp) => ({ comp, shared: comp.champions.filter((id) => ids.has(id)).length }))
-    .filter(({ shared }) => shared >= minimum)
-    .sort((a, b) => b.shared - a.shared || a.comp.avg - b.comp.avg)[0]?.comp;
-}
 
 export function recommendEquipment(roster, team, meta, exactBuild) {
   if (roster.portraitSet !== 'tft-set-19') return [];
