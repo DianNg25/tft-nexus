@@ -6,6 +6,10 @@ function shortName(name) {
   return typeof name === 'string' && name.length > 0 && name.length <= 96;
 }
 
+function itemNames(items) {
+  return Array.isArray(items) ? items.filter(shortName).slice(0, 3) : [];
+}
+
 export function parseMeta(data, roster) {
   const patch = data?.euw?.patch;
   if (data?.euw?.season !== 'set19' || typeof patch !== 'string' ||
@@ -13,6 +17,11 @@ export function parseMeta(data, roster) {
       !Number.isFinite(Date.parse(data.updated)) || !Array.isArray(data.comps)) return null;
 
   const known = new Map(roster.champions.map((champion) => [champion.name, champion.id]));
+  const bestGear = new Map();
+  for (const [name, id] of known) {
+    const items = itemNames(data.best?.[name]);
+    if (items.length) bestGear.set(id, items);
+  }
   const comps = [];
   for (const entry of data.comps.slice(0, 100)) {
     if (!shortName(entry?.name) || !Array.isArray(entry.core) ||
@@ -23,15 +32,19 @@ export function parseMeta(data, roster) {
 
     const champions = [...new Set(entry.core.map((name) => known.get(name)))];
     if (champions.length !== entry.core.length) continue;
-    const carries = Array.isArray(entry.carry) ? entry.carry.filter((name) => entry.core.includes(name)) : [];
-    const carry = carries[0];
-    const items = Array.isArray(entry.items?.[carry]?.i) ? entry.items[carry].i.filter(shortName).slice(0, 3) : [];
+    const teamIds = (names) => Array.isArray(names) ? names.filter((name) => entry.core.includes(name)).map((name) => known.get(name)) : [];
+    const gear = new Map();
+    for (const name of entry.core) {
+      const items = itemNames(entry.items?.[name]?.i);
+      if (items.length) gear.set(known.get(name), items);
+    }
     const augments = Array.isArray(entry.augs) ? entry.augs
       .filter((augment) => shortName(augment?.a) && Number.isInteger(augment.n) && augment.n >= 80)
       .slice(0, 30).map(({ a, n }) => ({ name: a, games: n })) : [];
-    comps.push({ name: entry.name, champions, avg: entry.avg, games: entry.n, carry, items, augments });
+    comps.push({ name: entry.name, champions, avg: entry.avg, games: entry.n,
+      carries: teamIds(entry.carry), tanks: teamIds(entry.tank), gear, augments });
   }
-  return comps.length ? { patch, updated: data.updated, comps } : null;
+  return comps.length ? { patch, updated: data.updated, comps, bestGear } : null;
 }
 
 export function buildsForAugment(meta, roster, augment, boardSize = 0) {

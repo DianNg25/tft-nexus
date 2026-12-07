@@ -133,8 +133,13 @@
             <div class="panel board-panel">
               <div class="board-heading">
                 <h2 id="results-title" tabindex="-1">Bàn đấu đề xuất</h2>
-                <span id="board-info" class="lineup-meta" hidden></span>
+                <div class="board-actions">
+                  <span id="board-info" class="lineup-meta" hidden></span>
+                  <button id="copy-lineup" class="button outline" type="button" hidden>Sao chép mã</button>
+                </div>
               </div>
+              <p id="copy-status" class="copy-status" role="status"></p>
+              <input id="lineup-code" class="lineup-code" type="text" readonly aria-label="Nội dung đội hình để sao chép" hidden>
               <fieldset id="lineup-choices" class="lineup-choices" hidden>
                 <legend class="sr-only">Chọn phương án đội hình</legend>
                 <div id="lineup-options" class="lineup-options"></div>

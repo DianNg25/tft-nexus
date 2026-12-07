@@ -10,6 +10,8 @@ import { gameAugmentIcon } from './augment-art.js';
 import set19TraitArt from './game-trait-icons.json';
 import PlannerWorker from './planner.worker.js?worker&inline';
 import { collabMembers, colladId, parseRoster, roles, traitProgress } from './roster.js';
+import { recommendEquipment } from './equipment.js';
+import { teamCode } from './team-code.js';
 
 const storageKey = 'tft-nexus-v1';
 const augmentPageSize = 12;
@@ -98,6 +100,9 @@ const lineupChoices = byId('lineup-choices');
 const lineupOptions = byId('lineup-options');
 const resultTraits = byId('result-traits');
 const boardInfo = byId('board-info');
+const copyLineup = byId('copy-lineup');
+const copyStatus = byId('copy-status');
+const lineupCode = byId('lineup-code');
 const generateButton = byId('generate');
 const matchFilters = byId('match-filters');
 const rosterFile = byId('roster-file');
@@ -431,6 +436,7 @@ function setResultState(title, detail) {
   lineupChoices.hidden = true;
   lineupChoices.onchange = null;
   boardInfo.hidden = true;
+  setLineupCopy([]);
   byId('result-status').textContent = title;
   resultsCaption.hidden = true;
 }
@@ -594,6 +600,39 @@ function renderBoard(ids, { collab, locked = new Set(), emblemHolders = [] }) {
   return board;
 }
 
+function renderEquipment(team, exactBuild) {
+  const groups = recommendEquipment(roster, team, meta, exactBuild);
+  if (!groups.length) return null;
+  const section = make('section', 'equipment');
+  const heading = make('h3', '', 'Trang bị gợi ý');
+  const list = make('ul', 'equipment-groups');
+  for (const { champion, role, source, items } of groups) {
+    const unit = championsById.get(champion);
+    const group = make('li', 'equipment-group');
+    const header = make('div', 'equipment-holder');
+    const labels = make('div');
+    labels.append(make('strong', '', unit.name), make('span', 'equipment-role', `${role} · ${source}`));
+    header.append(championMark(unit), labels);
+    const gear = make('ul', 'equipment-items');
+    for (const item of items) {
+      const slot = make('li', 'equipment-item');
+      slot.title = item.en;
+      if (item.icon) {
+        const image = make('img');
+        image.alt = '';
+        image.src = item.icon;
+        slot.append(image);
+      }
+      slot.append(make('span', '', item.name));
+      gear.append(slot);
+    }
+    group.append(header, gear);
+    list.append(group);
+  }
+  section.append(heading, list);
+  return section;
+}
+
 function renderTeam(team, index, settings) {
   const card = make('article', 'lineup');
   card.setAttribute('aria-label', `Phương án ${index + 1}`);
@@ -602,6 +641,8 @@ function renderTeam(team, index, settings) {
   const info = `Cấp ${settings.level}${slots} · ${team.cost} vàng`;
   const collab = collabMembers(roster, settings.colladIds);
   card.append(renderBoard(team.champions, { collab, locked: new Set(settings.lockedIds), emblemHolders: team.emblemHolders }));
+  const equipment = renderEquipment(team);
+  if (equipment) card.append(equipment);
 
   const traits = lineupTraits(team.traits, { showCollab: settings.ensureCollab, emblemHolders: team.emblemHolders });
   const colladTrait = team.traits.find(({ id }) => id === colladId);
@@ -651,6 +692,42 @@ function renderTeam(team, index, settings) {
   return { card, traits, info };
 }
 
+function setLineupCopy(ids) {
+  const code = teamCode(roster, ids);
+  lineupCode.hidden = true;
+  lineupCode.value = code ?? ids.map((id) => championsById.get(id).name).join(', ');
+  copyLineup.hidden = !ids.length;
+  copyLineup.dataset.format = code ? 'code' : 'names';
+  copyLineup.textContent = code ? 'Sao chép mã' : 'Sao chép danh sách';
+  copyLineup.title = code ? 'Dán mã tướng vào Công Cụ Lập Đội của ĐTCL.'
+    : 'Sao chép tên các tướng trong phương án.';
+  copyStatus.textContent = '';
+}
+
+copyLineup.addEventListener('click', async () => {
+  const value = lineupCode.value;
+  const format = copyLineup.dataset.format;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(value);
+    copied = true;
+  } catch {
+    if (lineupCode.value !== value) return;
+    lineupCode.hidden = false;
+    lineupCode.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      // The selected field stays available when automatic copying is blocked.
+    }
+    if (copied) copyLineup.focus({ preventScroll: true });
+  }
+  if (lineupCode.value !== value) return;
+  lineupCode.hidden = copied;
+  copyStatus.textContent = !copied ? 'Bấm Ctrl+C để sao chép nội dung đã chọn.'
+    : format === 'code' ? 'Đã sao chép mã. Dán vào Công Cụ Lập Đội của ĐTCL.' : 'Đã sao chép danh sách tướng.';
+});
+
 function renderLineupChoices(entries, render, { reset = false } = {}) {
   const focused = lineupChoices.contains(document.activeElement);
   const previous = Number(lineupOptions.querySelector('input:checked')?.value ?? 0);
@@ -675,6 +752,7 @@ function renderLineupChoices(entries, render, { reset = false } = {}) {
     resultTraits.replaceChildren(traits.children.length ? traits : make('p', 'tray-empty', 'Chưa có mốc tộc hệ kích hoạt.'));
     boardInfo.textContent = info;
     boardInfo.hidden = false;
+    setLineupCopy(entries[index].champions);
     byId('result-status').textContent = `Đang xem phương án ${index + 1} trong ${entries.length} đội hình. ${info}`;
   }
 
@@ -760,10 +838,9 @@ function renderMetaBuild(build) {
   const traits = lineupTraits(progress, { showInactive: false });
   card.append(make('h3', 'board-build-name', build.name),
     renderBoard(build.champions, { collab: collabMembers(roster, []) }));
+  const equipment = renderEquipment(build, build);
+  if (equipment) card.append(equipment);
   card.append(make('p', 'lineup-meta meta-reference', games));
-  if (build.carry && build.items.length) {
-    card.append(make('p', 'emblem-plan', `${build.carry} · ${build.items.join(' · ')}`));
-  }
   return { card, traits, info };
 }
 

@@ -16,6 +16,43 @@ BASE_VARIANTS = {
     "blind-box": "DA_VIPAccess",
     "blind-box-ii": "DA_VIPAccessII",
 }
+PALETTES = {
+    "silver": ((34, 47, 62), (105, 136, 151), (211, 232, 237), (249, 253, 255)),
+    "gold": ((77, 43, 11), (169, 110, 28), (248, 202, 68), (255, 245, 166)),
+    "prismatic": ((38, 75, 102), (79, 181, 190), (153, 240, 224), (239, 255, 249)),
+}
+PRISM_HIGHLIGHT = ((77, 47, 95), (174, 101, 183), (245, 171, 230), (255, 231, 250))
+
+
+def gradient(palette, strength):
+    position = strength * (len(palette) - 1)
+    index = min(int(position), len(palette) - 2)
+    blend = position - index
+    return tuple(round(a + (b - a) * blend) for a, b in zip(palette[index], palette[index + 1]))
+
+
+def augment_palette(image, tier):
+    """Apply tier colors to the shared neon art, retaining art already colored by tier."""
+    pixels = image.get_flattened_data()
+    visible = [(r, g, b) for r, g, b, a in pixels if a >= 100 and max(r, g, b) > 95]
+    neon = sum(b > 146 and b > g * 1.55 and (r > g * 1.45 or b > r * 1.65) for r, g, b in visible)
+    if not visible or neon < len(visible) * .55:
+        return image
+
+    toned = []
+    for red, green, blue, alpha in pixels:
+        strength = min(1, max(0, (max(red * .94, green, blue * .39) - 16) / 220))
+        rgb = gradient(PALETTES[tier], strength)
+        if tier == "prismatic":
+            # The cyan edge and pale rose core follow the blue and red channels of the source art.
+            highlight = gradient(PRISM_HIGHLIGHT, strength)
+            blend = min(1, red / (blue * .92 + 1))
+            rgb = tuple(round(a + (b - a) * blend) for a, b in zip(rgb, highlight))
+        toned.append((*rgb, round(alpha * min(1, strength * 2.7))))
+
+    result = Image.new("RGBA", image.size)
+    result.putdata(toned)
+    return result
 
 
 def normalized(name):
@@ -96,7 +133,7 @@ def main():
                     image = image.convert("RGBA")
                     image.thumbnail((64, 64), Image.Resampling.LANCZOS)
                     encoded = io.BytesIO()
-                    image.save(encoded, format="WEBP", quality=90, method=4)
+                    augment_palette(image, entry["tier"]).save(encoded, format="WEBP", quality=90, method=4)
                 images.add(encoded.getvalue())
         if len(images) != 1:
             return entry["id"], None

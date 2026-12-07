@@ -35,9 +35,13 @@ Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chu
 
 Chọn **Phương án** ngay trên bàn đấu để đổi đội hình đang xem. Bàn đấu xếp tướng thành nhóm chống chịu và nhóm sát thương, hỗ trợ. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Đội hình meta tính mốc từ danh sách tướng trong thống kê. Các tộc/hệ thay đổi theo trận cần lựa chọn của người chơi ở tab Collab hoặc tab Ấn.
 
+**Trang bị gợi ý** ưu tiên chủ lực và tướng chống chịu trên bàn hiện tại. App dùng bộ đồ của đội hình meta khi có dữ liệu phù hợp, rồi dùng thống kê của từng tướng. Gợi ý chừa chỗ cho Ấn đã gán. Tên và icon trang bị có sẵn offline.
+
+Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL. Mã Mùa 19 lưu danh sách tối đa 10 tướng. Với dữ liệu mùa tùy chỉnh hoặc đội hình nhiều hơn 10 tướng, dùng **Sao chép danh sách** để lấy tên các tướng. Trang bị và cách nhóm vai trò xem ngay trên bàn đấu trong app.
+
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App dùng icon game đã ghép theo danh mục mùa 19 từ CommunityDragon và CDN MetaTFT. Icon được đóng gói offline. Lõi Bạc dùng tông bạc để phân biệt với lõi Kim Cương. Lõi chưa xác minh được icon hiển thị dấu gạch. Có 73 lõi tác động đến bộ xếp đội hiện tại:
+Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Có 73 lõi tác động đến bộ xếp đội hiện tại:
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
@@ -55,7 +59,7 @@ Khi nguồn có số trận theo lõi, app hiển thị số đó. Nếu nguồn
 
 App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ dùng [dữ liệu tiếng Việt mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json), gồm các tên gốc như Collab, Ionic Spark và Indie. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
 
-Ảnh tướng và icon tộc/hệ thuộc Riot Games. App đóng gói ảnh tướng, đủ 49 icon tộc/hệ cùng kiểu màu mốc đã đối chiếu để hiển thị cả khi offline. Các mốc thiếu kiểu màu trong nguồn dùng nền trung tính. [Ảnh tướng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo/tree/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units) · [Dữ liệu mốc và mã icon mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_en_us.json)
+Ảnh tướng và các icon thuộc Riot Games. App đóng gói ảnh lớn đã đối chiếu cho 93 tướng, cùng đủ 49 icon tộc/hệ và kiểu màu mốc có trong nguồn. Baron Nashor dùng ảnh cũ 38 × 38 px. Các mốc thiếu kiểu màu dùng nền trung tính. [Nguồn ảnh tướng và mã Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_en_us.json) · [Ảnh Baron Nashor](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units/baronnashor.png)
 
 Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ liệu mùa 19** đưa app trở lại snapshot đi kèm. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị.
 

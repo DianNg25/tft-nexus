@@ -1,0 +1,470 @@
+{
+  "lookup": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+  "portraits": {
+    "elise": {
+      "apiName": "DA_Elise19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_elise19.png",
+      "size": 128
+    },
+    "gnar": {
+      "apiName": "DA_Gnar19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_gnar19.png",
+      "size": 128
+    },
+    "katarina": {
+      "apiName": "DA_Katarina19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_katarina19.png",
+      "size": 128
+    },
+    "kayn": {
+      "apiName": "DA_Kayn19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_kayn19.png",
+      "size": 128
+    },
+    "kennen": {
+      "apiName": "DA_Kennen19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_kennen19.png",
+      "size": 128
+    },
+    "kobuko": {
+      "apiName": "DA_Kobuko19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_kobuko19.png",
+      "size": 128
+    },
+    "lillia": {
+      "apiName": "DA_Lillia19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_lillia19.png",
+      "size": 128
+    },
+    "neeko": {
+      "apiName": "DA_Neeko19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_neeko19.png",
+      "size": 128
+    },
+    "olaf": {
+      "apiName": "DA_Olaf19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_olaf19.png",
+      "size": 128
+    },
+    "sett": {
+      "apiName": "DA_Sett19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_sett19.png",
+      "size": 160
+    },
+    "taric": {
+      "apiName": "DA_Taric19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_taric19.png",
+      "size": 128
+    },
+    "varus": {
+      "apiName": "DA_Varus19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_varus19.png",
+      "size": 128
+    },
+    "yunara": {
+      "apiName": "DA_Yunara19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_yunara19.png",
+      "size": 128
+    },
+    "ziggs": {
+      "apiName": "DA_Ziggs19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_ziggs19.png",
+      "size": 128
+    },
+    "zoe": {
+      "apiName": "DA_Zoe19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_zoe19.png",
+      "size": 128
+    },
+    "annie": {
+      "apiName": "DA_Annie19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_annie19.png",
+      "size": 128
+    },
+    "ashe": {
+      "apiName": "DA_Ashe19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_ashe19.png",
+      "size": 128
+    },
+    "camille": {
+      "apiName": "DA_Camille19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_camille19.png",
+      "size": 128
+    },
+    "ezreal": {
+      "apiName": "DA_Ezreal19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_ezreal19.png",
+      "size": 128
+    },
+    "gragas": {
+      "apiName": "DA_Gragas19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_gragas19.png",
+      "size": 128
+    },
+    "illaoi": {
+      "apiName": "DA_Illaoi19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_illaoi19.png",
+      "size": 128
+    },
+    "jax": {
+      "apiName": "DA_Jax19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_jax19.png",
+      "size": 128
+    },
+    "karthus": {
+      "apiName": "DA_Karthus19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_karthus19.png",
+      "size": 128
+    },
+    "lucian": {
+      "apiName": "DA_Lucian19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_lucian19.png",
+      "size": 128
+    },
+    "lulu": {
+      "apiName": "DA_Lulu19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_lulu19.png",
+      "size": 128
+    },
+    "lux": {
+      "apiName": "DA_Lux19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_lux19.png",
+      "size": 128
+    },
+    "nasus": {
+      "apiName": "DA_Nasus19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_nasus19.png",
+      "size": 128
+    },
+    "qiyana": {
+      "apiName": "DA_Qiyana19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_qiyana19.png",
+      "size": 128
+    },
+    "renata-glasc": {
+      "apiName": "DA_RenataGlasc19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_renataglasc19.png",
+      "size": 128
+    },
+    "renekton": {
+      "apiName": "DA_Renekton19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_renekton19.png",
+      "size": 128
+    },
+    "samira": {
+      "apiName": "DA_Samira19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_samira19.png",
+      "size": 128
+    },
+    "seraphine": {
+      "apiName": "DA_Seraphine19_Indie",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_seraphine19_indie.png",
+      "size": 128
+    },
+    "tristana": {
+      "apiName": "DA_Tristana19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_tristana19.png",
+      "size": 128
+    },
+    "amumu": {
+      "apiName": "DA_Amumu19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_amumu19.png",
+      "size": 128
+    },
+    "bard": {
+      "apiName": "DA_Bard19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_bard19.png",
+      "size": 128
+    },
+    "braum": {
+      "apiName": "DA_Braum19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_braum19.png",
+      "size": 128
+    },
+    "briar": {
+      "apiName": "DA_Briar19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_briar19.png",
+      "size": 128
+    },
+    "draven": {
+      "apiName": "DA_Draven19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_draven19.png",
+      "size": 128
+    },
+    "ekko": {
+      "apiName": "DA_Ekko19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_ekko19.png",
+      "size": 128
+    },
+    "evelynn": {
+      "apiName": "DA_Evelynn19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_evelynn19.png",
+      "size": 128
+    },
+    "galio": {
+      "apiName": "DA_Galio19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_galio19.png",
+      "size": 128
+    },
+    "k-sante": {
+      "apiName": "DA_KSante19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_ksante19.png",
+      "size": 128
+    },
+    "kai-sa": {
+      "apiName": "DA_Kaisa19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_kaisa19.png",
+      "size": 128
+    },
+    "malzahar": {
+      "apiName": "DA_Malzahar19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_malzahar19.png",
+      "size": 128
+    },
+    "senna": {
+      "apiName": "DA_Senna19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_senna19.png",
+      "size": 128
+    },
+    "swain": {
+      "apiName": "DA_Swain19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_swain19.png",
+      "size": 128
+    },
+    "syndra": {
+      "apiName": "DA_Syndra19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_syndra19.png",
+      "size": 128
+    },
+    "tibbers": {
+      "apiName": "DA_Tibbers19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_tibbers19.png",
+      "size": 128
+    },
+    "viego": {
+      "apiName": "DA_Viego19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_viego19.png",
+      "size": 128
+    },
+    "ahri": {
+      "apiName": "DA_19_Ahri",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_19_ahri.png",
+      "size": 128
+    },
+    "alistar": {
+      "apiName": "DA_Alistar19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_alistar19.png",
+      "size": 128
+    },
+    "alune": {
+      "apiName": "DA_Alune19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_alune19.png",
+      "size": 128
+    },
+    "aurora": {
+      "apiName": "DA_Aurora19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_aurora19.png",
+      "size": 128
+    },
+    "garen": {
+      "apiName": "DA_Garen19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_garen19.png",
+      "size": 128
+    },
+    "graves": {
+      "apiName": "DA_Graves19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_graves19.png",
+      "size": 128
+    },
+    "jhin": {
+      "apiName": "DA_Jhin19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_jhin19.png",
+      "size": 128
+    },
+    "jinx": {
+      "apiName": "DA_Jinx19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_jinx19.png",
+      "size": 128
+    },
+    "kayle": {
+      "apiName": "DA_Kayle19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_kayle19.png",
+      "size": 128
+    },
+    "leona": {
+      "apiName": "DA_Leona19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_leona19.png",
+      "size": 128
+    },
+    "locke": {
+      "apiName": "DA_Locke19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_locke19.png",
+      "size": 128
+    },
+    "mel": {
+      "apiName": "DA_Mel19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_mel19.png",
+      "size": 128
+    },
+    "shyvana": {
+      "apiName": "DA_Shyvana19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_shyvana19.png",
+      "size": 128
+    },
+    "thresh": {
+      "apiName": "DA_Thresh19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_thresh19.png",
+      "size": 128
+    },
+    "vayne": {
+      "apiName": "DA_Vayne19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_vayne19.png",
+      "size": 128
+    },
+    "wukong": {
+      "apiName": "DA_Wukong19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_wukong19.png",
+      "size": 128
+    },
+    "xayah": {
+      "apiName": "DA_Xayah19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_xayah19.png",
+      "size": 128
+    },
+    "yasuo": {
+      "apiName": "DA_Yasuo19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_yasuo19.png",
+      "size": 128
+    },
+    "yone": {
+      "apiName": "DA_Yone19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_yone19.png",
+      "size": 128
+    },
+    "yorick": {
+      "apiName": "DA_Yorick19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_yorick19.png",
+      "size": 128
+    },
+    "yuumi": {
+      "apiName": "DA_Yuumi19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_yuumi19.png",
+      "size": 128
+    },
+    "zac": {
+      "apiName": "DA_Zac19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_zac19.png",
+      "size": 128
+    },
+    "akali": {
+      "apiName": "DA_AkaliKDA19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_akalikda19.png",
+      "size": 128
+    },
+    "akali-td": {
+      "apiName": "DA_Akali_TrueDamage19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_akali_truedamage19.png",
+      "size": 128
+    },
+    "aphelios": {
+      "apiName": "DA_Aphelios19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_aphelios19.png",
+      "size": 128
+    },
+    "dr-mundo": {
+      "apiName": "DA_DrMundo19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_drmundo19.png",
+      "size": 128
+    },
+    "gwen": {
+      "apiName": "DA_Gwen19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_gwen19.png",
+      "size": 128
+    },
+    "janna": {
+      "apiName": "DA_Janna19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_janna19.png",
+      "size": 128
+    },
+    "lee-sin": {
+      "apiName": "DA_LeeSin19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_leesin19.png",
+      "size": 128
+    },
+    "miss-fortune": {
+      "apiName": "DA_MissFortune19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_missfortune19.png",
+      "size": 128
+    },
+    "mordekaiser": {
+      "apiName": "DA_Mordekaiser19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_mordekaiser19.png",
+      "size": 128
+    },
+    "nidalee": {
+      "apiName": "DA_Nidalee19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_nidalee19.png",
+      "size": 128
+    },
+    "nunu-willump": {
+      "apiName": "DA_Nunu19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_nunu19.png",
+      "size": 128
+    },
+    "pyke": {
+      "apiName": "DA_Pyke19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_pyke19.png",
+      "size": 128
+    },
+    "rell": {
+      "apiName": "DA_Rell19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_rell19.png",
+      "size": 128
+    },
+    "taliyah": {
+      "apiName": "DA_Taliyah19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_taliyah19.png",
+      "size": 128
+    },
+    "teemo": {
+      "apiName": "DA_Teemo19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_teemo19.png",
+      "size": 128
+    },
+    "twisted-fate": {
+      "apiName": "DA_TwistedFate19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_twistedfate19.png",
+      "size": 128
+    },
+    "vi": {
+      "apiName": "DA_Vi19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_vi19.png",
+      "size": 128
+    },
+    "vladimir": {
+      "apiName": "DA_Vladimir19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_vladimir19.png",
+      "size": 128
+    },
+    "zeri": {
+      "apiName": "DA_Zeri19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_zeri19.png",
+      "size": 128
+    },
+    "rakan": {
+      "apiName": "DA_Rakan19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_rakan19.png",
+      "size": 128
+    },
+    "smeech": {
+      "apiName": "DA_Smeech19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_smeech19.png",
+      "size": 128
+    },
+    "sona": {
+      "apiName": "DA_Sona19",
+      "source": "https://cdn.metatft.com/file/metatft/champions/da_sona19.png",
+      "size": 128
+    }
+  }
+}

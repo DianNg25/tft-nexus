@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       portraits_only:
-        description: Collect Set 19 champion portraits
+        description: Collect Set 19 portraits, item icons, and team codes
         type: boolean
         default: false
 
@@ -140,7 +140,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Collect Set 19 champion portraits
+      - name: Collect Set 19 portraits and planner data
         run: |
           python -m pip install Pillow==12.2.0
           if ! python scripts/collect-portraits.py desktop/release-data/TFT-Nexus-Set19-19.1.json /tmp/set19-portraits > /tmp/portrait-collect.log 2>&1; then
@@ -148,7 +148,7 @@ jobs:
             exit 1
           fi
           while IFS= read -r line; do echo "::notice::$line"; done < /tmp/portrait-collect.log
-      - name: Publish portrait snapshot
+      - name: Publish portrait and planner snapshot
         run: |
           output_branch=tft-icons-set19
           git fetch origin "$output_branch"

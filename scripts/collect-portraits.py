@@ -1,7 +1,7 @@
-"""Snapshot authentic TFT Set 19 square portraits for the offline app."""
+"""Snapshot TFT Set 19 portraits, equipment artwork and team planner codes."""
 
-import io
 import base64
+import io
 import json
 import re
 import subprocess
@@ -121,6 +121,7 @@ def main():
     planner = {unit["character_id"].lower(): unit for unit in planner.get("TFTSet19", [])}
     units = [unit for unit in lookup["units"] if unit.get("name") and unit.get("cost") and unit["apiName"].startswith("DA_")]
     matched = {champion["id"]: unit for champion in roster if (unit := match_unit(champion, units))}
+
     def collect(champion):
         id = champion["id"]
         if id not in matched:
@@ -128,13 +129,6 @@ def main():
         unit = matched[id]
         api = unit["apiName"].lower()
         urls = portrait_urls(planner.get(api, {}), client.get(api, {}), unit)
-        if id == "baron-nashor":
-            aliases = (api, unit['icon'].lower(), unit['squareIcon'].lower(), unit['skin'].lower())
-            urls.extend(f"{CDN}/{folder}/{alias}.{extension}" for folder in ("splash", "splashes")
-                        for alias in aliases for extension in ("png", "webp", "jpg"))
-            for channel in ("pbe", "latest"):
-                urls.extend(f"https://raw.communitydragon.org/{channel}/game/assets/characters/{api}/{directory}/{api}_{kind}.png"
-                            for directory in ("hud", "skins/base/images") for kind in ("square", "portrait"))
         for url in urls:
             data = download(url, optional=True)
             if not data:
@@ -142,7 +136,7 @@ def main():
             try:
                 with Image.open(io.BytesIO(data)) as source:
                     width, height = source.size
-                    if min(width, height) < 96 or (id != "baron-nashor" and max(width, height) / min(width, height) > 1.2):
+                    if min(width, height) < 96 or max(width, height) / min(width, height) > 1.2:
                         continue
                     size = min(width, height, 160)
                     image = ImageOps.fit(source.convert("RGB"), (size, size), Image.Resampling.LANCZOS)
