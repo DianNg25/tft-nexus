@@ -72,7 +72,7 @@ def planner_data(lookup, units, output):
     wanted = {key(name) for name in meta["items"]}
     wanted_names = {name for comp in meta["comps"] for build in comp.get("items", {}).values() for name in build["i"]}
     wanted.update(key(name) for name in wanted_names)
-    recommended = {item for unit in units.values() for item in unit.get("recommendedItems", []) if isinstance(item, str)}
+    recommended = {item for unit in units.values() for item in (unit.get("recommendedItems") or []) if isinstance(item, str)}
     records = [item for item in lookup["items"] if item.get("name") and
                (key(item["name"]) in wanted or item["apiName"] in recommended)]
 
@@ -97,7 +97,7 @@ def planner_data(lookup, units, output):
     with ThreadPoolExecutor(max_workers=10) as executor:
         items = dict(executor.map(collect_item, records))
     champions = {id: {"code": unit.get("code"), "codeValue": unit.get("codeValue"),
-                      "recommendedItems": [item for item in unit.get("recommendedItems", []) if isinstance(item, str) and item in items]}
+                      "recommendedItems": [item for item in (unit.get("recommendedItems") or []) if isinstance(item, str) and item in items]}
                  for id, unit in units.items()}
     samples = {id: {"code": unit.get("code"), "codeValue": unit.get("codeValue"),
                     "recommendedItems": unit.get("recommendedItems")}
