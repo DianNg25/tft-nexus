@@ -23,3 +23,13 @@ test('retain verified positions and resolve occupied spots without dropping unit
   assert.equal(board[3 * boardColumns + 1], 'support');
   assert.deepEqual(board.filter(Boolean).sort(), units.map(({ id }) => id).sort());
 });
+
+test('use a role-compatible row when borrowing positions from a different team', () => {
+  const build = { tanks: ['tank'], positions: new Map([['tank', [3, 6]], ['ranged', [0, 3]]]) };
+  const suggested = suggestPositions(units, { build });
+  assert.equal(Math.floor(suggested.indexOf('tank') / boardColumns), 0);
+  assert.equal(Math.floor(suggested.indexOf('ranged') / boardColumns), 3);
+  const exact = suggestPositions(units, { build, exactBuild: true });
+  assert.equal(exact[3 * boardColumns + 6], 'tank');
+  assert.equal(exact[3], 'ranged');
+});

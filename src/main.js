@@ -564,7 +564,7 @@ function lineupTraits(traits, { showCollab = false, emblemHolders = [], focusTra
   return block;
 }
 
-function renderBoard(ids, { collab, locked = new Set(), emblemHolders = [], build }) {
+function renderBoard(ids, { collab, locked = new Set(), emblemHolders = [], build, exactBuild = false }) {
   const layout = make('div', 'battlefield');
   const toolbar = make('div', 'formation-toolbar');
   const reset = make('button', 'button quiet', 'Về vị trí gợi ý');
@@ -579,7 +579,7 @@ function renderBoard(ids, { collab, locked = new Set(), emblemHolders = [], buil
   layout.append(toolbar, grid, hint, status);
 
   const key = JSON.stringify([build?.name, [...ids].sort()]);
-  const initial = suggestPositions(ids.map((id) => championsById.get(id)), { build, melee: meta?.melee });
+  const initial = suggestPositions(ids.map((id) => championsById.get(id)), { build, melee: meta?.melee, exactBuild });
   let cells = manualPositions.get(key) ?? initial;
   let selected = -1;
   let dragging = -1;
@@ -959,7 +959,7 @@ function renderMetaBuild(build) {
   const progress = roster.traits.map((trait) => traitProgress(trait, counts.get(trait.id) ?? 0));
   const traits = lineupTraits(progress, { showInactive: false });
   card.append(make('h3', 'board-build-name', build.name),
-    renderBoard(build.champions, { collab: collabMembers(roster, []), build }));
+    renderBoard(build.champions, { collab: collabMembers(roster, []), build, exactBuild: true }));
   const equipment = renderEquipment(build, build);
   if (equipment) card.append(equipment);
   card.append(make('p', 'lineup-meta meta-reference', games));

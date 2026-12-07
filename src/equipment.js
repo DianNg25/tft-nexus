@@ -7,6 +7,10 @@ function itemKey(name) {
 
 const itemsByName = new Map(Object.values(gameData.items).map((item) => [itemKey(item.en), item]));
 const tankGear = ['Gargoyle Stoneplate', "Warmog's Armor", 'Spirit Visage'];
+const defensiveGear = new Set([
+  ...tankGear, 'Adaptive Helm', 'Bramble Vest', 'Crownguard', "Dragon's Claw", 'Evenshroud', 'Ionic Spark',
+  "Protector's Vow", 'Radiant Gargoyle Stoneplate', 'Steadfast Heart', "Sterak's Gage", 'Sunfire Cape', "Titan's Resolve",
+]);
 
 export function recommendEquipment(roster, team, meta, exactBuild) {
   if (roster.portraitSet !== 'tft-set-19') return [];
@@ -31,7 +35,8 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
       ];
       for (const [names, source] of candidates) {
         const items = (names ?? []).filter((name) => !/ emblem$/i.test(name))
-          .map((name) => itemsByName.get(itemKey(name))).filter(Boolean).slice(0, slots);
+          .map((name) => itemsByName.get(itemKey(name))).filter(Boolean)
+          .filter((item) => exactBuild || role !== 'Chống chịu' || defensiveGear.has(item.en)).slice(0, slots);
         if (!items.length) continue;
         used.add(id);
         result.push({ champion: id, role, source, items });
@@ -41,8 +46,9 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
   }
 
   const byRole = (role) => ranked.filter((champion) => champion.role === role).map(({ id }) => id);
-  addGroup([...(match?.carries ?? []), ...byRole('carry')], 'Chủ lực');
-  addGroup([...(match?.tanks ?? []), ...byRole('tank')], 'Chống chịu', tankGear);
+  const referenceRole = (ids, role) => (ids ?? []).filter((id) => exactBuild || known.get(id)?.role === role);
+  addGroup([...referenceRole(match?.carries, 'carry'), ...byRole('carry')], 'Chủ lực');
+  addGroup([...referenceRole(match?.tanks, 'tank'), ...byRole('tank')], 'Chống chịu', tankGear);
   if (!result.length) addGroup(byRole('support'), 'Hỗ trợ');
   return result;
 }

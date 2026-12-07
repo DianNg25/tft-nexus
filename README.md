@@ -33,7 +33,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
 
-Chọn **Phương án** để xem vị trí gợi ý trên bàn cờ 4 hàng, 7 cột. Vị trí lấy từ đội hình meta tương ứng hoặc được xếp theo vai trò. Bấm một tướng rồi chọn ô, hoặc kéo tướng sang vị trí mới. Bấm **Về vị trí gợi ý** để đặt lại. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu.
+Chọn **Phương án** để xem vị trí gợi ý trên bàn cờ 4 hàng, 7 cột. Khi tự ghép đội, app dùng vị trí tham chiếu phù hợp với vai trò của từng tướng. Bấm một tướng rồi chọn ô, hoặc kéo tướng sang vị trí mới. Bấm **Về vị trí gợi ý** để đặt lại. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu.
 
 Tab **Đội hình theo Ấn** ưu tiên mốc do Ấn kích thêm, cân đối tuyến trước và chủ lực, và giảm ưu tiên tướng đắt khi cấp còn thấp. App ưu tiên tướng chống chịu cầm Ấn phòng thủ và tướng sát thương cầm Ấn tấn công.
 
