@@ -1,5 +1,5 @@
-import { bonusSlots, resolveAugments } from './augments.js';
-import { colladId, traitProgress } from './roster.js';
+import { bonusSlots, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
+import { colladId, isNonUniqueTrait, traitProgress } from './roster.js';
 
 export const modes = {
   balanced: 'Cân bằng',
@@ -37,7 +37,7 @@ export function championSlot({ id, exclusiveGroup }) {
 }
 
 export function suggestTeams(roster, {
-  level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], emblemIds = [],
+  level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], emblemIds = [], augmentEmblems,
   metaReferences = [], magicIds = [], ensureCollab = false, mode,
 }) {
   if (!Number.isInteger(level) || level < 1 || level > roster.maxLevel) {
@@ -45,6 +45,9 @@ export function suggestTeams(roster, {
   }
 
   const augments = resolveAugments(roster, augmentIds);
+  const revealed = resolveAugmentEmblems(roster, augments, augmentEmblems);
+  if (revealed.missing.length) throw new Error('Chọn Ấn đã nhận từ lõi trước khi xếp đội hình.');
+  const ladder = traitLadderTarget(roster, augments);
   if (!Array.isArray(emblemIds) || emblemIds.length > maxManualEmblems ||
       emblemIds.some((id) => !roster.emblemTraits?.includes(id))) {
     throw new Error('Chọn tối đa 3 Ấn có trong dữ liệu mùa.');
@@ -70,14 +73,15 @@ export function suggestTeams(roster, {
   }
 
   const traitIndexes = new Map(roster.traits.map((trait, index) => [trait.id, index]));
-  const manual = emblemIds.length > 0;
+  const chosenEmblems = [...emblemIds, ...revealed.emblems];
+  const manual = chosenEmblems.length > 0;
   const magic = new Set(magicIds);
-  const manualIndexes = new Set(emblemIds.map((id) => traitIndexes.get(id)));
+  const manualIndexes = new Set(chosenEmblems.map((id) => traitIndexes.get(id)));
   const manualBreakpoints = new Map([...manualIndexes].map((index) => [index,
     Array.from({ length: size + 2 }, (_, count) => roster.traits[index].thresholds.filter((step) => step <= count).length),
   ]));
   const emblems = new Map();
-  const emblemTraits = [...emblemIds, ...augments.flatMap(({ emblem }) => emblem ? [emblem] : [])];
+  const emblemTraits = [...chosenEmblems, ...augments.flatMap(({ emblem }) => emblem ? [emblem] : [])];
   for (const emblem of emblemTraits) {
     const index = traitIndexes.get(emblem);
     emblems.set(index, (emblems.get(index) ?? 0) + 1);
@@ -91,19 +95,22 @@ export function suggestTeams(roster, {
     return nativeCount + Math.min(emblems.get(index) ?? 0, teamSize - nativeCount);
   }
 
-  const contributions = roster.traits.map(({ id, thresholds }) => {
+  const contributions = roster.traits.map((trait) => {
+    const { id, thresholds } = trait;
     const isCollad = id === colladId;
     const solo = thresholds.length === 1 && thresholds[0] === 1;
     const baseWeight = isCollad && mode === 'collad' ? 10 : isCollad ? 4.5 : manual && solo ? 1.5 : 3.4;
-    const focus = augments.filter(({ focusTrait }) => focusTrait === id).length + Number(emblemIds.includes(id));
-    const weight = baseWeight + focus * 3 + (emblemIds.includes(id) ? 2 : 0);
+    const hasChosenEmblem = chosenEmblems.includes(id);
+    const focus = augments.filter(({ focusTrait }) => focusTrait === id).length + Number(hasChosenEmblem);
+    const weight = baseWeight + focus * 3 + (hasChosenEmblem ? 2 : 0);
+    const ladderWeight = ladder && isNonUniqueTrait(trait) ? 4 : 0;
     const collabBias = isCollad && mode === 'collad' ? 1.5 : 0;
     return Array.from({ length: size + 2 }, (_, count) => {
       const reached = thresholds.filter((threshold) => threshold <= count).length;
       const next = thresholds[reached];
       const previous = thresholds[reached - 1] ?? 0;
       const progress = next ? (count - previous) / (next - previous) : 0;
-      return reached * weight + progress * (weight * 0.45) + (focus * 0.8 + collabBias) * count;
+      return reached * weight + Number(reached > 0) * ladderWeight + progress * (weight * 0.45) + (focus * 0.8 + collabBias) * count;
     });
   });
   const candidates = available.map((champion, index) => {

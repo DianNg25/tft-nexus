@@ -1,6 +1,6 @@
 import './styles.css';
 import { version } from '../package.json';
-import { augmentIcons, augmentTiers, bonusSlots, maxAugments, resolveAugments } from './augments.js';
+import { augmentEmblemChoices, augmentEmblemOptions, augmentIcons, augmentTiers, bonusSlots, maxAugments, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, maxManualEmblems, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
@@ -10,13 +10,12 @@ import bundledMeta from './meta-snapshot.json';
 import { gameAugmentIcon } from './augment-art.js';
 import set19TraitArt from './game-trait-icons.json';
 import PlannerWorker from './planner.worker.js?worker&inline';
-import { collabMembers, colladId, parseRoster, roles, traitProgress } from './roster.js';
+import { collabMembers, colladId, isNonUniqueTrait, parseRoster, roles } from './roster.js';
 import { recommendEquipment } from './equipment.js';
 import { teamCode } from './team-code.js';
 import { boardColumns, boardRows, suggestPositions } from './positioning.js';
 
 const storageKey = 'tft-nexus-v1';
-const augmentPageSize = 12;
 const byId = (id) => document.getElementById(id);
 const workflows = {
   augment: { heading: 'Đội hình meta', hint: 'Bấm một lõi để xem đội hình theo meta.' },
@@ -37,7 +36,7 @@ function make(tag, className, content) {
 }
 
 function starterMatch(roster) {
-  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], augmentIds: [], emblemIds: [], mode: 'collad' };
+  return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], augmentIds: [], augmentEmblems: {}, emblemIds: [], mode: 'collad' };
 }
 
 function restore() {
@@ -62,6 +61,10 @@ function restore() {
       match.unlockedIds = restoreIds(saved.unlockedIds, unlockable);
       match.augmentIds = restoreIds(saved.augmentIds, new Set(roster.augments.map(({ id }) => id)))
         .slice(0, maxAugments);
+      for (const augment of roster.augments.filter(({ emblemChoices }) => emblemChoices)) {
+        const choices = augmentEmblemChoices(roster, augment, saved.augmentEmblems);
+        if (choices.some(Boolean)) match.augmentEmblems[augment.id] = choices;
+      }
       const emblemIds = Array.isArray(saved.emblemIds) ? saved.emblemIds : [];
       match.emblemIds = emblemIds.filter((id) => roster.emblemTraits.includes(id)).slice(0, maxManualEmblems);
       const workflow = typeof stored.workflow === 'string' && Object.hasOwn(workflows, stored.workflow)
@@ -77,7 +80,6 @@ function restore() {
 let { imported, match, workflow } = restore();
 let picker = 'collad';
 let augmentTier = 'all';
-let augmentLimit = augmentPageSize;
 let roster;
 let championsById;
 let traitNames;
@@ -112,6 +114,7 @@ const matchFilters = byId('match-filters');
 const rosterFile = byId('roster-file');
 const augmentSearch = byId('augment-search');
 const augmentOptions = byId('augment-options');
+const metaEmblemChoices = byId('meta-emblem-choices');
 const pickedAugments = byId('picked-augments');
 const emblemSelect = byId('emblem-select');
 const pickedEmblems = byId('picked-emblems');
@@ -193,6 +196,7 @@ function modeLabel(mode) {
 function augmentEffects(augment) {
   const effects = [];
   if (augment.emblem) effects.push(`Ấn ${traitNames.get(augment.emblem)}`);
+  if (augment.emblemChoices) effects.push(`Cần chọn ${augment.emblemChoices} Ấn đã nhận`);
   if (augment.bonusSlots) effects.push(`+${augment.bonusSlots} ô đội hình`);
   if (augment.focusChampion) effects.push(`Ưu tiên ${championsById.get(augment.focusChampion).name}`);
   if (augment.focusTrait) effects.push(`Ưu tiên ${traitNames.get(augment.focusTrait)}`);
@@ -212,6 +216,7 @@ function augmentIcon(augment) {
     const icon = make('img', 'stock-augment-icon');
     icon.alt = '';
     icon.decoding = 'async';
+    icon.loading = 'lazy';
     icon.addEventListener('error', () => mark.replaceChildren(fallback()), { once: true });
     icon.src = gameIcon;
     mark.append(icon);
@@ -235,7 +240,8 @@ function renderAugmentOptions() {
       Number(b.effects.length > 0) - Number(a.effects.length > 0) ||
       a.augment.name.localeCompare(b.augment.name, 'vi'));
 
-  augmentOptions.replaceChildren(...matches.slice(0, augmentLimit).map(({ augment, effects }) => {
+  const scroll = augmentOptions.scrollTop;
+  augmentOptions.replaceChildren(...matches.map(({ augment, effects }) => {
     const button = make('button', 'augment-option');
     button.type = 'button';
     button.dataset.augment = augment.id;
@@ -247,14 +253,15 @@ function renderAugmentOptions() {
       info.append(make('small', 'augment-english', augment.englishName));
     }
     if (effects.length) info.append(make('small', 'augment-effect', effects.join(' · ')));
+    if (augment.rounds?.length === 1) info.append(make('small', '', `Vòng ${augment.rounds[0]}`));
     const tier = make('span', `augment-tier ${augment.tier}`, augmentTiers[augment.tier]);
     button.append(augmentIcon(augment), info, tier);
     return button;
   }));
+  augmentOptions.scrollTop = scroll;
 
-  byId('more-augments').hidden = matches.length <= augmentLimit;
   byId('augment-search-status').textContent = matches.length
-    ? `${Math.min(augmentLimit, matches.length)}/${matches.length} lõi`
+    ? `${matches.length} lõi`
     : 'Không tìm thấy lõi phù hợp.';
 }
 
@@ -267,7 +274,7 @@ function renderAugments() {
     button.type = 'button';
     button.dataset.augment = augment.id;
     button.setAttribute('aria-label', `Bỏ lõi ${augment.name}`);
-    button.title = augmentEffects(augment).join(' · ') || 'Chưa có quy tắc tính đội hình';
+    button.title = augmentEffects(augment).join(' · ') || augment.description || augment.name;
     return button;
   }));
 
@@ -421,16 +428,21 @@ function renderValidation() {
   const slots = new Set(match.lockedIds.map((id) => championSlot(championsById.get(id))));
   let error = '';
   const augmentIds = workflow === 'augment' ? match.augmentIds : [];
-  const size = match.level + bonusSlots(resolveAugments(roster, augmentIds));
+  const augments = resolveAugments(roster, augmentIds);
+  const size = match.level + bonusSlots(augments);
   if (match.lockedIds.length > size) {
     error = 'Số tướng muốn giữ vượt quá số ô đội hình hiện tại.';
   } else if (slots.size < match.lockedIds.length) {
     error = 'Các biến thể loại trừ nhau không thể được giữ cùng lúc.';
+  } else if (resolveAugmentEmblems(roster, augments, match.augmentEmblems).missing.length) {
+    error = 'Chọn đủ Ấn đã nhận từ các lõi đang dùng.';
   }
   message.textContent = error;
   message.hidden = !error;
+  const missingPreview = workflow === 'augment' && viewedAugment &&
+    resolveAugmentEmblems(roster, [viewedAugment], match.augmentEmblems).missing.length;
   const incomplete = (workflow === 'emblem' && !match.emblemIds.length) ||
-    (workflow === 'collad' && !match.colladIds.length);
+    (workflow === 'collad' && !match.colladIds.length) || missingPreview;
   generateButton.disabled = Boolean(error || worker || incomplete);
 }
 
@@ -511,7 +523,12 @@ function renderDataset() {
   byId('augment-picker').open = roster.augments.length > 0;
   augmentSearch.value = '';
   augmentTier = 'all';
-  augmentLimit = augmentPageSize;
+  const tierCounts = new Map();
+  for (const { tier } of roster.augments) tierCounts.set(tier, (tierCounts.get(tier) ?? 0) + 1);
+  for (const input of byId('augment-tiers').querySelectorAll('input')) {
+    const all = input.value === 'all';
+    input.nextElementSibling.textContent = all ? `Tất cả ${roster.augments.length}` : `${augmentTiers[input.value]} ${tierCounts.get(input.value) ?? 0}`;
+  }
   byId('augment-tiers').querySelector('input[value="all"]').checked = true;
   search.value = '';
   levelInput.replaceChildren(...Array.from({ length: roster.maxLevel }, (_, index) => {
@@ -801,6 +818,8 @@ function renderTeam(team, index, settings) {
     });
     if (gains.length) card.append(make('p', 'lineup-meta emblem-gains', `Ấn giúp kích ${gains.join(' · ')}`));
   }
+  const ladder = traitLadderTarget(roster, resolveAugments(roster, settings.augmentIds));
+  if (ladder) card.append(ladderProgress(team.traits, ladder));
   if (team.unusedEmblems.length) {
     card.append(make('p', 'lineup-meta unassigned-emblems',
       `Chưa có tướng phù hợp cầm ${team.unusedEmblems.map((id) => `Ấn ${traitNames.get(id)}`).join(', ')}.`));
@@ -976,28 +995,27 @@ function renderMetaBuild(build) {
   const top4 = build.top4?.toLocaleString('vi-VN', { style: 'percent', maximumFractionDigits: 1 });
   const info = `${build.champions.length} ô · Hạng TB ${average}${top4 ? ` · Top 4 ${top4}` : ''}`;
   const { assessment, emblemHolders } = build;
-  const counts = new Map();
-  for (const id of build.champions) {
-    for (const trait of championsById.get(id).traits) counts.set(trait, (counts.get(trait) ?? 0) + 1);
-  }
-  for (const { trait } of emblemHolders) counts.set(trait, (counts.get(trait) ?? 0) + 1);
   const games = `${build.games.toLocaleString('vi-VN')} trận ${build.level ? `của phương án cấp ${build.level}` : 'trong nhóm đội hình'}`;
-  const progress = roster.traits.map((trait) => {
-    const count = trait.countBy === 'stars' ? build.champions.filter((id) => championsById.get(id).traits.includes(trait.id))
-      .reduce((sum, id) => sum + (build.stars.get(id) ?? 1), 0) : counts.get(trait.id) ?? 0;
-    return traitProgress(trait, count);
-  });
-  const traits = lineupTraits(progress, { emblemHolders, showInactive: false });
+  const traits = lineupTraits(build.traits, { emblemHolders, showInactive: false });
   const planned = { ...build, carries: assessment.carries, tanks: assessment.tanks };
   card.append(make('h3', 'board-build-name', build.name),
     renderBoard(build.champions, { collab: collabMembers(roster, []), build: planned, exactBuild: true,
       locked: new Set(metaMatchFilter ? match.lockedIds : []), emblemHolders }),
     renderMetaAssessment(build));
+  if (emblemHolders.length) card.append(make('p', 'emblem-plan', emblemHolders.map(({ champion, trait }) =>
+    `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`).join(' · ')));
+  if (build.ladder) card.append(ladderProgress(build.traits, build.ladder));
   const equipment = renderEquipment(planned, planned);
   if (equipment) card.append(equipment);
   const sampled = build.augmentGames ? ` · ${build.augmentGames.toLocaleString('vi-VN')} trận ghi nhận lõi đang xem` : '';
   card.append(make('p', 'lineup-meta meta-reference', `${games}${sampled}`));
   return { card, traits, info };
+}
+
+function ladderProgress(traits, target) {
+  const reached = new Set(traits.filter(({ reached }) => reached).map(({ id }) => id));
+  const active = roster.traits.filter((trait) => reached.has(trait.id) && isNonUniqueTrait(trait)).length;
+  return make('p', 'lineup-meta emblem-gains', `${active} tộc/hệ không độc nhất đang kích · Mốc đầu ${target}`);
 }
 
 function renderMetaAssessment(build) {
@@ -1033,6 +1051,35 @@ function renderMetaSizes(value = 0) {
   select.value = sizes.includes(value) ? String(value) : '0';
 }
 
+function renderAugmentEmblemFields(augments) {
+  const previous = document.activeElement;
+  const focusId = metaEmblemChoices.contains(previous) ? previous.id : '';
+  const groups = augments.filter(({ emblemChoices }) => emblemChoices).map((augment) => {
+    const group = make('fieldset', 'augment-emblem-group');
+    group.append(make('legend', '', `Ấn nhận từ ${augment.name}`));
+    const names = augmentEmblemOptions(roster, augment).sort((a, b) => traitNames.get(a).localeCompare(traitNames.get(b), 'vi'));
+    const choices = augmentEmblemChoices(roster, augment, match.augmentEmblems);
+    const count = Math.max(augment.emblemChoices + 1, choices.findLastIndex(Boolean) + 2);
+    choices.slice(0, count).forEach((id, index) => {
+      const required = index < augment.emblemChoices;
+      const label = make('label', 'augment-emblem-field');
+      const select = make('select');
+      select.id = `augment-emblem-${augment.id}-${index}`;
+      select.dataset.augment = augment.id;
+      select.dataset.index = index;
+      select.replaceChildren(new Option(required ? 'Chọn Ấn đã nhận' : 'Chưa nhận thêm', ''),
+        ...names.map((trait) => new Option(`Ấn ${traitNames.get(trait)}`, trait)));
+      select.value = id;
+      label.append(make('span', '', required ? `Ấn ${index + 1}` : `Ấn ${index + 1} nếu đã nhận`), select);
+      group.append(label);
+    });
+    return group;
+  });
+  metaEmblemChoices.replaceChildren(...groups);
+  metaEmblemChoices.hidden = !groups.length;
+  if (focusId) byId(focusId)?.focus({ preventScroll: true });
+}
+
 function renderAugmentBuilds({ showResults = false } = {}) {
   if (!viewedAugment) return;
   cancelGeneration();
@@ -1045,8 +1092,10 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   apply.textContent = metaMatchFilter ? 'Bỏ lọc theo trận' : 'Lọc theo trận hiện tại';
   byId('meta-size').disabled = metaMatchFilter;
   const settings = metaMatchFilter ? planSettings() : { ...starterMatch(roster), mode: 'balanced', augmentIds: [viewedAugment.id], metaReferences: [] };
+  settings.augmentEmblems = match.augmentEmblems;
   const augments = resolveAugments(roster, settings.augmentIds);
-  const builds = buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined);
+  const revealed = resolveAugmentEmblems(roster, augments, settings.augmentEmblems);
+  renderAugmentEmblemFields(augments);
   const status = byId('meta-status');
   if (meta) {
     const date = new Intl.DateTimeFormat('vi-VN', {
@@ -1058,12 +1107,21 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     status.textContent = 'Chưa có dữ liệu meta cho bộ tướng đang dùng.';
   }
 
+  if (revealed.missing.length) {
+    const detail = revealed.missing.map(({ augment, remaining }) => `${augment.name} còn thiếu ${remaining} Ấn`).join(' · ');
+    setResultState('Chọn Ấn trước khi xếp đội hình', `${detail}.`);
+    if (showResults) revealResults();
+    return;
+  }
+
+  const builds = buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined, settings.augmentEmblems);
+
   if (builds.length) {
     renderLineupChoices(builds, renderMetaBuild, { reset: showResults });
     const matched = builds.some(({ augmentGames }) => augmentGames);
     const compatible = builds.some(({ fit }) => fit > 0);
     const heroPlan = builds.some(({ requiredAugments }) => requiredAugments.some(({ id }) => id === viewedAugment.id));
-    const method = matched ? 'Có thống kê dùng lõi' : heroPlan ? 'Theo điều kiện lõi tướng'
+    const method = revealed.emblems.length ? 'Xếp theo Ấn đã nhận' : matched ? 'Có thống kê dùng lõi' : heroPlan ? 'Theo điều kiện lõi tướng'
       : compatible ? 'Ghép theo tướng hoặc tộc/hệ' : 'Meta chung của patch';
     resultsCaption.textContent = `${builds.length} đội hình · ${metaMatchFilter ? `Cấp ${settings.level} · ` : ''}${method}`;
     resultsCaption.hidden = false;
@@ -1082,6 +1140,10 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   }
   const unlocks = heroAugmentUnlocks(roster, augments);
   settings.unlockedIds = [...new Set([...settings.unlockedIds, ...unlocks])];
+  if (revealed.emblems.length) {
+    settings.metaReferences = emblemReferences(meta, roster, revealed.emblems, settings.level, [...settings.unlockedIds, ...settings.lockedIds]);
+    settings.magicIds = [...(meta?.magic ?? [])];
+  }
   if (viewedAugment.focusChampion) {
     const form = heroAugmentForm(roster, viewedAugment.id);
     const id = viewedAugment.focusChampion;
@@ -1127,22 +1189,38 @@ function refreshMeta() {
     .finally(() => { pendingMeta = null; });
 }
 
-function openAugment(id) {
+function openAugment(id, { useMatch = false } = {}) {
   viewedAugment = roster.augments.find((augment) => augment.id === id);
   if (!viewedAugment) return;
-  metaMatchFilter = false;
+  metaMatchFilter = useMatch;
   byId('meta-tools').hidden = false;
   byId('meta-augment').textContent = viewedAugment.name;
+  const description = byId('meta-description');
+  description.textContent = viewedAugment.description ?? '';
+  description.hidden = !description.textContent;
+  const rounds = byId('meta-rounds');
+  rounds.textContent = viewedAugment.rounds?.length ? `Vòng có thể xuất hiện · ${viewedAugment.rounds.join(' · ')}` : 'Chưa có thông tin vòng xuất hiện.';
+  rounds.hidden = !viewedAugment.description && !viewedAugment.rounds?.length;
   byId('meta-source').href = metaProject;
   byId('meta-source').hidden = roster.portraitSet !== 'tft-set-19';
   renderMetaSizes();
   renderAugmentOptions();
-  augmentOptions.querySelector(`[data-augment="${id}"]`)?.focus();
+  augmentOptions.querySelector(`[data-augment="${id}"]`)?.focus({ preventScroll: true });
   renderAugmentBuilds({ showResults: true });
   refreshMeta();
 }
 
 byId('meta-size').addEventListener('change', () => renderAugmentBuilds());
+metaEmblemChoices.addEventListener('change', (event) => {
+  const select = event.target.closest('select[data-augment]');
+  const augment = roster.augments.find(({ id }) => id === select?.dataset.augment);
+  if (!augment) return;
+  const choices = augmentEmblemChoices(roster, augment, match.augmentEmblems);
+  choices[Number(select.dataset.index)] = select.value;
+  match.augmentEmblems[augment.id] = choices;
+  save();
+  renderAugmentBuilds();
+});
 byId('apply-meta-augment').addEventListener('click', () => {
   if (!viewedAugment) return;
   matchFilters.open = true;
@@ -1207,7 +1285,6 @@ pickedList.addEventListener('click', (event) => {
 });
 search.addEventListener('input', renderRoster);
 function resetAugmentResults() {
-  augmentLimit = augmentPageSize;
   renderAugmentOptions();
   augmentOptions.scrollTop = 0;
 }
@@ -1216,13 +1293,6 @@ augmentSearch.addEventListener('input', resetAugmentResults);
 byId('augment-tiers').addEventListener('change', (event) => {
   augmentTier = event.target.value;
   resetAugmentResults();
-});
-byId('more-augments').addEventListener('click', () => {
-  const oldLimit = augmentLimit;
-  augmentLimit += augmentPageSize;
-  renderAugmentOptions();
-  const options = [...augmentOptions.querySelectorAll('button')].slice(oldLimit);
-  (options.find((option) => !option.disabled) ?? augmentSearch).focus();
 });
 augmentOptions.addEventListener('click', (event) => {
   const option = event.target.closest('button[data-augment]');
@@ -1248,7 +1318,7 @@ modeInput.addEventListener('change', () => {
   if (updateTeams) generate();
 });
 generateButton.addEventListener('click', () => {
-  if (viewedAugment && metaMatchFilter) {
+  if (viewedAugment && (metaMatchFilter || viewedAugment.emblemChoices)) {
     renderAugmentBuilds({ showResults: true });
     return;
   }
@@ -1307,6 +1377,10 @@ byId('app-version').textContent = `v${version}`;
 renderDataset();
 matchChanged();
 if (workflow !== 'augment') refreshMeta();
-if ((workflow === 'augment' && (match.augmentIds.length || match.lockedIds.length || match.unlockedIds.length)) ||
+const incompleteAugments = workflow === 'augment' && resolveAugmentEmblems(roster,
+  resolveAugments(roster, match.augmentIds), match.augmentEmblems).missing;
+if (incompleteAugments?.length) {
+  openAugment(incompleteAugments[0].augment.id, { useMatch: true });
+} else if ((workflow === 'augment' && (match.augmentIds.length || match.lockedIds.length || match.unlockedIds.length)) ||
     (workflow === 'emblem' && match.emblemIds.length) ||
     (workflow === 'collad' && match.colladIds.length)) generate();

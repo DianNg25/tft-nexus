@@ -35,6 +35,10 @@ export function traitProgress({ id, name, thresholds, countBy }, count) {
   return { id, name, count, reached, next, countBy };
 }
 
+export function isNonUniqueTrait({ thresholds, unique }) {
+  return !(unique ?? (thresholds.length === 1 && thresholds[0] === 1));
+}
+
 export function parseRoster(data) {
   if (!data || !label(data.name, 64) || !Number.isInteger(data.maxLevel) ||
       data.maxLevel < 2 || data.maxLevel > 12) {
@@ -51,6 +55,7 @@ export function parseRoster(data) {
     const maxCount = data.maxLevel * (countBy === 'stars' ? 4 : 1);
     if (!trait || !validId(trait.id) || traitIds.has(trait.id) || !label(trait.name) ||
         (trait.englishName !== undefined && !label(trait.englishName)) ||
+        (trait.unique !== undefined && typeof trait.unique !== 'boolean') ||
         (countBy !== 'units' && (countBy !== 'stars' || trait.id === colladId)) ||
         !validThresholds(trait.thresholds, maxCount)) {
       throw new Error('Mỗi tộc/hệ cần id riêng, tên và các mốc tăng dần hợp lệ.');
@@ -60,6 +65,7 @@ export function parseRoster(data) {
     return {
       id: trait.id, name: trait.name.trim(), thresholds: [...trait.thresholds], countBy,
       ...(trait.englishName ? { englishName: trait.englishName.trim() } : {}),
+      ...(trait.unique !== undefined ? { unique: trait.unique } : {}),
     };
   });
 
@@ -121,7 +127,14 @@ export function parseRoster(data) {
           (typeof augment.iconKind !== 'string' || !Object.hasOwn(augmentIcons, augment.iconKind)))) {
       throw new Error('Mỗi lõi cần id riêng, tên và bậc hợp lệ.');
     }
-    const { emblem, focusTrait, focusCost, bonusSlots, portraitChampion } = augment;
+    const { emblem, focusTrait, focusCost, bonusSlots, portraitChampion, description, rounds, emblemChoices, maxEmblemChoices, emblemExclusions } = augment;
+    if ((description !== undefined && !label(description, 1800)) ||
+        (rounds !== undefined && (!Array.isArray(rounds) || rounds.length > 3 || !rounds.every((round) => ['2-1', '3-2', '4-2'].includes(round)))) ||
+        (emblemChoices !== undefined && (!Number.isInteger(emblemChoices) || emblemChoices < 1 || emblemChoices > 3)) ||
+        (maxEmblemChoices !== undefined && (!emblemChoices || !Number.isInteger(maxEmblemChoices) || maxEmblemChoices < emblemChoices || maxEmblemChoices > 6)) ||
+        (emblemExclusions !== undefined && (!emblemChoices || !Array.isArray(emblemExclusions) || !emblemExclusions.every((id) => traitIds.has(id))))) {
+      throw new Error('Kiểm tra mô tả, vòng chọn và số Ấn của lõi.');
+    }
     const focusChampion = augment.focusChampion ?? (data.portraitSet === 'tft-set-19' &&
       augment.id === 'tibbers-i-can-t-see-the-stage' && championIds.has('annie') ? 'annie' : undefined);
     if ((emblem !== undefined && !traitIds.has(emblem)) ||
@@ -139,6 +152,10 @@ export function parseRoster(data) {
       ...(augment.englishName ? { englishName: augment.englishName.trim() } : {}),
       ...(augment.iconKind ? { iconKind: augment.iconKind } : {}),
       ...(portraitChampion ? { portraitChampion } : {}),
+      ...(description ? { description: description.trim() } : {}),
+      ...(rounds?.length ? { rounds: [...rounds] } : {}),
+      ...(emblemChoices ? { emblemChoices, maxEmblemChoices } : {}),
+      ...(emblemExclusions?.length ? { emblemExclusions: [...emblemExclusions] } : {}),
     };
   });
 

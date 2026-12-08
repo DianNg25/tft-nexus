@@ -191,7 +191,7 @@ test('champion augments affect ranking without requiring or unlocking the unit',
   const [withAugment] = suggestTeams(set19Roster, { ...match, augmentIds: ['axe-crescendo'] });
   assert.deepEqual(withAugment.champions, ['olaf']);
   assert.notDeepEqual(prior, suggestTeams(set19Roster, { ...match, augmentIds: ['axe-crescendo'] }));
-  assert.deepEqual(prior, suggestTeams(set19Roster, { ...match, augmentIds: ['branching-out'] }));
+  assert.deepEqual(prior, suggestTeams(set19Roster, { ...match, augmentIds: ['component-buffet'] }));
 });
 
 test('augment selections reject unknown entries and a fourth augment', () => {

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildsForAugment, parseMeta } from '../src/meta.js';
 import { boardColumns } from '../src/positioning.js';
+import { suggestTeams } from '../src/planner.js';
+import { isNonUniqueTrait } from '../src/roster.js';
 import snapshot from '../src/meta-snapshot.json' with { type: 'json' };
 import { set19Roster as roster } from '../src/set19-roster.js';
 
@@ -86,4 +88,42 @@ test('require Tibbers in an Annie caster lineup and honor the augment unlock', (
   const [build] = buildsForAugment(data, roster, augment, 0, settings);
   assert.ok(build.champions.includes('tibbers'));
   assert.deepEqual(build.missingUnlocks, []);
+});
+
+test('verify catalog tiers, localized effects and round-specific Blind Box variants', () => {
+  const count = (tier) => roster.augments.filter((augment) => augment.tier === tier).length;
+  assert.deepEqual(['silver', 'gold', 'prismatic'].map(count), [94, 149, 122]);
+  assert.ok(roster.augments.every(({ description }) => description && !/<TFT|\{Augment\./i.test(description)));
+  assert.ok(roster.emblemTraits.includes('prodigy'));
+  assert.ok(!roster.augments.some(({ id }) => id.startsWith('pyramid-scheme-level-')));
+  assert.equal(getAugment('tons-of-stats-gold').tier, 'gold');
+  const blindBoxes = roster.augments.filter(({ englishName }) => englishName === 'Blind Box');
+  assert.deepEqual(blindBoxes.map(({ rounds, description }) => [rounds[0], Number(description.match(/mất (\d+) vàng/)[1])]),
+    [['2-1', 5], ['3-2', 8], ['4-2', 14]]);
+});
+
+test('Trait Ladder waits for its first emblem and builds with the revealed trait', () => {
+  const ladder = getAugment('trait-ladder');
+  assert.deepEqual(buildsForAugment(meta, roster, ladder), []);
+  const choices = { [ladder.id]: ['prodigy'] };
+  const builds = buildsForAugment(meta, roster, ladder, 0, undefined, choices);
+  assert.ok(builds.length);
+  assert.ok(builds.every(({ emblemHolders, ladder }) => emblemHolders.some(({ trait }) => trait === 'prodigy') && ladder === 2));
+  assert.ok(builds[0].normalTraits >= 2);
+  const settings = { level: 7, augmentIds: [ladder.id], colladIds: [], lockedIds: [], mode: 'balanced' };
+  assert.throws(() => suggestTeams(roster, settings), /Chọn Ấn/);
+  const [generated] = suggestTeams(roster, { ...settings, augmentEmblems: choices });
+  assert.ok(generated.emblemHolders.some(({ trait }) => trait === 'prodigy'));
+  const reached = new Set(generated.traits.filter(({ reached }) => reached).map(({ id }) => id));
+  assert.ok(roster.traits.filter((trait) => reached.has(trait.id) && isNonUniqueTrait(trait)).length >= 2);
+});
+
+test('three-Emblem augments use all actual items, and We Stick Together respects its exclusions', () => {
+  const tree = getAugment('the-trait-tree');
+  assert.deepEqual(buildsForAugment(meta, roster, tree, 0, undefined, { [tree.id]: ['bodyguard', 'bodyguard'] }), []);
+  const [build] = buildsForAugment(meta, roster, tree, 0, undefined, { [tree.id]: ['bodyguard', 'bodyguard', 'prodigy'] });
+  assert.deepEqual(build.emblemHolders.map(({ trait }) => trait), ['bodyguard', 'bodyguard', 'prodigy']);
+  assert.notEqual(build.emblemHolders[0].champion, build.emblemHolders[1].champion);
+  const together = getAugment('we-stick-together');
+  assert.deepEqual(buildsForAugment(meta, roster, together, 0, undefined, { [together.id]: ['bodyguard'] }), []);
 });

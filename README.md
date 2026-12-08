@@ -43,13 +43,16 @@ Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL.
 
 ## Gợi ý theo lõi
 
-Bộ lõi mùa 19 gồm 368 tên từ snapshot patch 19.1. Tên tiếng Việt đối chiếu theo dữ liệu ĐTCL mùa 19, còn tên tiếng Anh có thể dùng để tìm kiếm. App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Các lõi có quy tắc xếp đội gồm những nhóm sau.
+Danh mục patch 19.1 hiển thị **94 Bạc, 149 Vàng và 122 Kim Cương**. Dữ liệu có 372 mục, gồm 7 bản nâng cấp nội bộ của Mô Hình Đa Cấp Độ được đánh dấu loại khỏi danh mục. Hai lõi trong danh mục chưa có vòng xuất hiện trong nguồn. Những biến thể Hộp Mù cùng tên được phân biệt bằng vòng chọn và chi phí. Cuộn danh sách để xem toàn bộ lõi. Bấm lõi để đọc mô tả tiếng Việt và vòng có thể xuất hiện. [Nguồn dữ liệu Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json)
+
+App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Các lõi có quy tắc xếp đội gồm những nhóm sau.
 
 - **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
+- **Ấn nhận trong trận:** với lõi có Ấn ngẫu nhiên hoặc Ấn đi kèm tướng, hãy chọn loại Ấn đã nhận để hiện đội hình. Các lõi nhận thêm Ấn ở vòng sau có ô nhập khi Ấn đã về. **Thứ Hạng Tộc Hệ** ưu tiên kích nhiều tộc/hệ không độc nhất và hiển thị số tộc/hệ đang kích so với mốc đầu là 2.
 - **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
 - **Lõi định hướng:** app tăng ưu tiên cho tướng, nhóm giá vàng hoặc tộc/hệ phù hợp. Đây là điểm ưu tiên để xếp hạng đội hình; app chưa mô phỏng giao tranh.
 
-Các lõi ngẫu nhiên và hiệu ứng chưa hỗ trợ vẫn lưu trong trận, có ghi chú ở bộ chọn. App chưa suy ra Ấn ngẫu nhiên, điều kiện theo vòng, sát thương hay lợi tức vàng.
+Mô tả của lõi bao gồm hiệu ứng trao tài nguyên, điều kiện theo vòng và điều kiện combat khi có trong dữ liệu. Mô phỏng kinh tế, giao tranh và phần thưởng trong trận nằm ngoài bộ tính đội hình hiện tại.
 
 ## Đội hình meta
 
@@ -91,6 +94,6 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 
 - `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
 
-- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`) và có thể có `englishName`, `iconKind` hoặc `portraitChampion` để hiển thị. Các trường `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots` điều khiển xếp đội.
+- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`). Các trường `description`, `rounds`, `englishName`, `iconKind` và `portraitChampion` dùng để hiển thị. Các trường `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots` điều khiển xếp đội. Dùng `emblemChoices` cho số Ấn cần biết trước khi xếp đội và `maxEmblemChoices` khi lõi có thể trao thêm Ấn sau đó.
 
 - `emblemTraits` liệt kê mã các tộc/hệ có Ấn. Snapshot mùa 19 khai báo 21 loại.

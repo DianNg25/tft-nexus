@@ -1,6 +1,7 @@
 import { boardColumns, boardRows } from './positioning.js';
 import { assessMetaBuild, heroAugmentForm, heroAugmentUnlocks, heroDependencies } from './meta-assessment.js';
-import { bonusSlots, resolveAugments } from './augments.js';
+import { bonusSlots, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
+import { isNonUniqueTrait, traitProgress } from './roster.js';
 
 export const metaSource = 'https://raw.githubusercontent.com/clutch-ai1/claudeTFTmeloo/HEAD/docs/data.json';
 export const metaProject = 'https://github.com/clutch-ai1/claudeTFTmeloo';
@@ -101,16 +102,23 @@ export function closestBuild(meta, championIds) {
     .sort((a, b) => b.shared - a.shared || a.comp.avg - b.comp.avg)[0]?.comp;
 }
 
-export function buildsForAugment(meta, roster, augment, boardSize = 0, match) {
+export function buildsForAugment(meta, roster, augment, boardSize = 0, match, choices = match?.augmentEmblems) {
   if (!meta) return [];
   const champions = new Map(roster.champions.map((champion) => [champion.id, champion]));
   const active = resolveAugments(roster, [...new Set([...(match?.augmentIds ?? []), augment.id])]);
+  const revealed = resolveAugmentEmblems(roster, active, choices);
+  if (revealed.missing.length) return [];
+  const emblems = [...revealed.emblems, ...active.flatMap(({ emblem }) => emblem ? [emblem] : [])];
+  const selectedTraits = new Set(revealed.emblems);
+  const ladder = traitLadderTarget(roster, active);
   const activeIds = new Set(active.map(({ id }) => id));
   const unlocked = new Set([...(match?.unlockedIds ?? []), ...(match?.lockedIds ?? []), ...heroAugmentUnlocks(roster, active)]);
   const size = match ? match.level + bonusSlots(active) : boardSize;
   const trait = augment.focusTrait ?? augment.emblem;
   const milestone = roster.traits.find(({ id }) => id === trait)?.thresholds[0] ?? 1;
   const hero = heroAugmentForm(roster, augment.id);
+  const sourceName = augment.englishName ?? augment.name;
+  const sameNameVariants = roster.augments.filter((entry) => (entry.englishName ?? entry.name) === sourceName).length > 1;
 
   const ranked = meta.comps
     .filter(({ requiredAugments }) => requiredAugments.every(({ id }) => activeIds.has(id)))
@@ -126,8 +134,7 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0, match) {
         build.champions.every((id) => !champions.get(id).unlockRequired || unlocked.has(id)))))
     .map((build) => {
       const members = build.champions.map((id) => champions.get(id));
-      const measured = !build.level && build.augments.find(({ name }) =>
-        name === (augment.englishName ?? augment.name));
+      const measured = !build.level && !sameNameVariants && build.augments.find(({ name }) => name === sourceName);
       const native = trait ? members.filter(({ traits }) => traits.includes(trait)).length : 0;
       const matchesTrait = native > 0 && native + Number(Boolean(augment.emblem) && native < members.length) >= milestone;
       const matchesHero = augment.focusChampion && build.champions.includes(augment.focusChampion);
@@ -138,37 +145,49 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0, match) {
       if ((trait || augment.focusChampion) && !fit && !measured) return null;
       const assessment = assessMetaBuild(build, members, meta, active, roster);
       const emblemHolders = [];
-      const counts = new Map();
+      const nativeCounts = new Map();
       for (const member of members) {
-        for (const id of member.traits) counts.set(id, (counts.get(id) ?? 0) + 1);
+        for (const id of member.traits) nativeCounts.set(id, (nativeCounts.get(id) ?? 0) + 1);
       }
-      let synergies = 0;
-      for (const { emblem: id } of active) {
-        if (!id) continue;
+      for (const id of emblems) {
         const holders = members.filter((member) => !member.traits.includes(id) &&
           !emblemHolders.some(({ champion, trait }) => champion === member.id && trait === id) &&
           emblemHolders.filter(({ champion }) => champion === member.id).length < 3);
         const holder = holders.find(({ id }) => !assessment.carries.includes(id) && !assessment.tanks.includes(id)) ?? holders[0];
-        if (!holder) continue;
+        if (!holder) {
+          if (revealed.emblems.length) return null;
+          continue;
+        }
         emblemHolders.push({ champion: holder.id, trait: id });
-        counts.set(id, (counts.get(id) ?? 0) + 1);
       }
-      for (const { id, thresholds, countBy } of roster.traits) {
-        const count = countBy === 'stars'
+      let synergies = 0;
+      let emblemGains = 0;
+      let normalTraits = 0;
+      const traits = roster.traits.map((entry) => {
+        const { id, thresholds, countBy } = entry;
+        const nativeCount = countBy === 'stars'
           ? members.filter(({ traits }) => traits.includes(id)).reduce((sum, member) => sum + (build.stars.get(member.id) ?? 1), 0)
-          : counts.get(id) ?? 0;
-        synergies += thresholds.filter((step) => step <= count).length;
-      }
+          : nativeCounts.get(id) ?? 0;
+        const extra = emblemHolders.filter(({ trait }) => trait === id)
+          .reduce((sum, { champion }) => sum + (countBy === 'stars' ? build.stars.get(champion) ?? 1 : 1), 0);
+        const count = nativeCount + extra;
+        const reached = thresholds.filter((step) => step <= count).length;
+        synergies += reached;
+        if (selectedTraits.has(id)) emblemGains += reached - thresholds.filter((step) => step <= nativeCount).length;
+        if (ladder && reached && isNonUniqueTrait(entry)) normalTraits++;
+        return traitProgress(entry, count);
+      });
       const games = Math.min(measured?.games ?? 0, build.games);
       const evidence = Math.min(0.7, games / 500);
       const avg = measured?.avg !== undefined ? build.avg + (measured.avg - build.avg) * games / (games + 240) : build.avg;
       const sample = Math.min(1, Math.log10(build.games) / 5);
       const missingUnlocks = members.filter(({ id, unlockRequired }) => unlockRequired && !unlocked.has(id)).map(({ id }) => id);
       const cost = members.reduce((sum, { cost }) => sum + cost, 0);
-      const score = fit + assessment.score + evidence + (4.5 - avg) * (1.2 + sample) +
+      const ladderScore = ladder ? 0.55 * normalTraits - 1.5 * Math.max(0, ladder - normalTraits) : 0;
+      const score = fit + assessment.score + evidence + (4.5 - avg) * (1.2 + sample) + emblemGains * 1.6 + ladderScore +
         (build.top4 === undefined ? 0 : (build.top4 - 0.5) * 1.6) + Math.min(7, synergies) * 0.10 -
         missingUnlocks.length * 0.24 - (match ? Math.max(0, cost - size * 3) * 0.06 : 0);
-      return { ...build, fit, assessment, emblemHolders, missingUnlocks, cost, score, augmentGames: measured?.games };
+      return { ...build, fit, assessment, traits, emblemHolders, emblemGains, ladder, normalTraits, missingUnlocks, cost, score, augmentGames: measured?.games };
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score || b.games - a.games);

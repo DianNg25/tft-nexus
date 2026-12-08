@@ -14,7 +14,12 @@ from PIL import Image
 CDRAGON = "https://raw.communitydragon.org/latest"
 BASE_VARIANTS = {
     "blind-box": "DA_VIPAccess",
+    "blind-box-3-2": "DA_VIPAccessPlus",
+    "blind-box-4-2": "DA_VIPAccessPlusPlus",
     "blind-box-ii": "DA_VIPAccessII",
+    "blind-box-ii-3-2": "DA_VIPAccessIIPlus",
+    "tons-of-stats": "DA_TonsOfStatsII",
+    "tons-of-stats-gold": "DA_TonsOfStatsI",
 }
 PALETTES = {
     "silver": ((34, 47, 62), (105, 136, 151), (211, 232, 237), (249, 253, 255)),
