@@ -23,13 +23,14 @@
         </fieldset>
         <div class="top-actions">
           <span class="dataset" id="dataset"></span>
+          <button id="open-champion-guide" class="button outline" type="button" aria-haspopup="dialog">Kỹ năng tướng</button>
           <button id="import-roster" class="button outline" type="button">Nhập dữ liệu mùa</button>
           <input id="roster-file" type="file" accept=".json,application/json" hidden>
         </div>
       </div>
     </header>
 
-    <main class="page">
+    <main class="page" id="app-page">
       <section class="intro" aria-labelledby="page-title">
         <div>
           <h1 id="page-title">Xếp đội hình</h1>
@@ -49,9 +50,7 @@
           </div>
 
           <section id="augment-setup" class="augment-setup" aria-label="Danh sách lõi" hidden>
-            <div class="picked" id="picked-augments" aria-label="Lõi dùng để lọc theo trận"></div>
-            <details id="augment-picker">
-              <summary class="augment-heading"><span>Danh sách lõi</span><small id="augment-count"></small></summary>
+            <div id="augment-picker">
               <label class="search-label">
                 <span class="sr-only">Tìm lõi theo tên hoặc tộc/hệ</span>
                 <span class="search-icon" aria-hidden="true"></span>
@@ -59,14 +58,18 @@
               </label>
               <fieldset id="augment-tiers" class="augment-filters">
                 <legend class="sr-only">Bậc lõi</legend>
-                <label><input type="radio" name="augment-tier" value="all" checked><span>Tất cả</span></label>
-                <label><input type="radio" name="augment-tier" value="silver"><span>Bạc</span></label>
-                <label><input type="radio" name="augment-tier" value="gold"><span>Vàng</span></label>
-                <label><input type="radio" name="augment-tier" value="prismatic"><span>Kim Cương</span></label>
+                <label><input type="radio" name="augment-tier" value="all" checked><span>Tất cả <small></small></span></label>
+                <label><input type="radio" name="augment-tier" value="silver"><span>Bạc <small></small></span></label>
+                <label><input type="radio" name="augment-tier" value="gold"><span>Vàng <small></small></span></label>
+                <label><input type="radio" name="augment-tier" value="prismatic"><span>Kim Cương <small></small></span></label>
               </fieldset>
               <div id="augment-options" class="augment-options" aria-label="Danh sách lõi"></div>
               <p class="augment-list-status" id="augment-search-status" role="status"></p>
-            </details>
+            </div>
+            <section class="match-augments" id="match-augments" aria-labelledby="match-augments-title" hidden>
+              <h3 id="match-augments-title">Lõi đang dùng <small id="augment-count"></small></h3>
+              <div class="picked" id="picked-augments" aria-label="Lõi dùng để lọc theo trận"></div>
+            </section>
           </section>
 
           <section id="emblem-setup" class="emblem-setup" aria-labelledby="emblem-title" hidden>
@@ -117,15 +120,25 @@
         <section class="results" aria-labelledby="results-title">
           <section id="meta-tools" class="meta-tools panel" aria-label="Bộ lọc đội hình meta" hidden>
             <div class="meta-heading">
-              <div><h3 id="meta-augment"></h3><p id="meta-status"></p></div>
-              <a class="button quiet" id="meta-source" target="_blank" rel="noopener noreferrer">Nguồn meta</a>
+              <div id="meta-augment-icon" class="meta-augment-icon" aria-hidden="true"></div>
+              <div class="meta-augment-title">
+                <div class="meta-augment-tags"><span id="meta-tier" class="augment-tier"></span><span id="meta-rounds" class="augment-rounds" hidden></span></div>
+                <h3 id="meta-augment" tabindex="-1"></h3>
+                <p id="meta-augment-english" hidden></p>
+              </div>
             </div>
             <p class="augment-description" id="meta-description" hidden></p>
-            <p class="augment-rounds" id="meta-rounds" hidden></p>
             <div class="meta-emblem-choices" id="meta-emblem-choices" hidden></div>
-            <div class="meta-filters">
-              <label>Số ô <select id="meta-size"><option value="0">Tất cả</option></select></label>
-              <button id="apply-meta-augment" class="button outline" type="button">Lọc theo trận hiện tại</button>
+            <div class="meta-toolbar">
+              <div class="meta-filters">
+                <label>Số ô <select id="meta-size"><option value="0">Tất cả</option></select></label>
+                <button id="apply-meta-augment" class="button outline" type="button">Lọc theo trận hiện tại</button>
+                <button id="change-meta-augment" class="button quiet" type="button">Đổi lõi</button>
+              </div>
+              <div class="meta-provenance">
+                <p id="meta-status"></p>
+                <a class="button quiet" id="meta-source" target="_blank" rel="noopener noreferrer">Nguồn meta</a>
+              </div>
             </div>
           </section>
           <p id="result-status" class="sr-only" role="status"></p>
@@ -162,6 +175,23 @@
         </div>
       </footer>
     </main>
+    <dialog class="champion-guide" id="champion-guide" aria-labelledby="champion-guide-title">
+      <div class="champion-guide-heading">
+        <h2 id="champion-guide-title">Kỹ năng tướng</h2>
+        <form method="dialog"><button class="button outline" type="submit">Đóng</button></form>
+      </div>
+      <div class="champion-guide-body">
+        <div class="champion-guide-browser">
+          <label class="search-label">
+            <span class="sr-only">Tìm tướng theo tên hoặc tộc/hệ</span>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="champion-guide-search" type="search" placeholder="Tìm tướng hoặc tộc/hệ…" autocomplete="off">
+          </label>
+          <div id="champion-guide-list" class="champion-guide-list" aria-label="Chọn tướng để đọc kỹ năng"></div>
+        </div>
+        <article id="champion-guide-info" class="champion-guide-info" aria-label="Nội tại và kỹ năng"></article>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -27,7 +27,7 @@ Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy
 
 ## Sử dụng
 
-- **Meta theo lõi** — bấm lõi để xem các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng cấp, lõi, tướng muốn giữ và trạng thái mở khóa.
+- **Meta theo lõi** — chọn lõi trong danh mục để mở thẻ hiệu ứng, bậc, vòng xuất hiện và các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng cấp, lõi, tướng muốn giữ và trạng thái mở khóa.
 - **Đội hình theo Ấn** — thêm tối đa 3 Ấn đang có, kể cả nhiều bản cùng loại. App chọn tướng cầm hợp lệ, tính mốc sau khi gắn và báo các Ấn cần thêm người cầm.
 - **Đội hình Collab** — chọn tướng thuộc Collab trong trận. Chế độ **Cân bằng** đạt mốc Collab đầu tiên khi khả thi. **Ưu tiên Collab** đạt mốc cao nhất có thể. App cân nhắc meta và các tộc/hệ khác khi xếp hạng các đội hình đạt mốc.
 
@@ -38,6 +38,8 @@ Chọn **Phương án** để xem vị trí gợi ý trên bàn cờ 4 hàng, 7 
 Tab **Đội hình theo Ấn** ưu tiên mốc do Ấn kích thêm, cân đối tuyến trước và chủ lực, và giảm ưu tiên tướng đắt khi cấp còn thấp. App ưu tiên tướng chống chịu cầm Ấn phòng thủ và tướng sát thương cầm Ấn tấn công.
 
 **Trang bị gợi ý** ưu tiên chủ lực và tướng chống chịu trên bàn hiện tại. App dùng bộ đồ của đội hình meta khi có dữ liệu phù hợp, rồi dùng thống kê của từng tướng. Gợi ý chừa chỗ cho Ấn đã gán. Tên và icon trang bị có sẵn offline.
+
+Mở **Kỹ năng tướng** để tra nội tại, kỹ năng kích hoạt và điều kiện mở khóa của 94 tướng Mùa 19, kể cả khi dùng offline. Chọn cấp sao để xem giá trị tương ứng. Trên bàn đấu, chọn tướng rồi bấm **Xem kỹ năng** hoặc bấm chuột phải vào tướng. Khi đội hình dùng lõi đổi kỹ năng, app hiển thị hiệu ứng lõi bên cạnh kỹ năng gốc. [Dữ liệu kỹ năng tiếng Việt Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json)
 
 Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL. Mã Mùa 19 lưu danh sách tối đa 10 tướng. Với dữ liệu mùa tùy chỉnh hoặc đội hình nhiều hơn 10 tướng, dùng **Sao chép danh sách** để lấy tên các tướng. Trang bị và cách nhóm vai trò xem ngay trên bàn đấu trong app.
 
