@@ -204,7 +204,7 @@ function augmentEffects(augment) {
   return effects;
 }
 
-function augmentIcon(augment) {
+function augmentIcon(augment, lazy = false) {
   const champion = championsById.get(augment.portraitChampion ?? augment.focusChampion);
   const kind = augment.iconKind ?? (augment.emblem || augment.focusTrait ? 'trait' : 'utility');
   const trait = augment.emblem ?? augment.focusTrait;
@@ -216,7 +216,7 @@ function augmentIcon(augment) {
     const icon = make('img', 'stock-augment-icon');
     icon.alt = '';
     icon.decoding = 'async';
-    icon.loading = 'lazy';
+    if (lazy) icon.loading = 'lazy';
     icon.addEventListener('error', () => mark.replaceChildren(fallback()), { once: true });
     icon.src = gameIcon;
     mark.append(icon);
@@ -241,7 +241,7 @@ function renderAugmentOptions() {
       a.augment.name.localeCompare(b.augment.name, 'vi'));
 
   const scroll = augmentOptions.scrollTop;
-  augmentOptions.replaceChildren(...matches.map(({ augment, effects }) => {
+  augmentOptions.replaceChildren(...matches.map(({ augment, effects }, index) => {
     const button = make('button', 'augment-option');
     button.type = 'button';
     button.dataset.augment = augment.id;
@@ -255,7 +255,7 @@ function renderAugmentOptions() {
     if (effects.length) info.append(make('small', 'augment-effect', effects.join(' · ')));
     if (augment.rounds?.length === 1) info.append(make('small', '', `Vòng ${augment.rounds[0]}`));
     const tier = make('span', `augment-tier ${augment.tier}`, augmentTiers[augment.tier]);
-    button.append(augmentIcon(augment), info, tier);
+    button.append(augmentIcon(augment, index >= 6), info, tier);
     return button;
   }));
   augmentOptions.scrollTop = scroll;

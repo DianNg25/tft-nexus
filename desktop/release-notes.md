@@ -4,4 +4,4 @@
 - Chọn Ấn đã nhận trước khi xem đội hình cho các lõi cho Ấn ngẫu nhiên. **Thứ Hạng Tộc Hệ** ưu tiên số tộc/hệ không độc nhất đang kích và hiển thị mốc đầu là 2.
 - Bổ sung Ấn Phi Thường, phân biệt các phiên bản Hộp Mù theo vòng và đưa các nâng cấp nội bộ của Mô Hình Đa Cấp Độ ra khỏi danh mục chọn lõi.
 
-Tải `TFT-Nexus-v0.13.0-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.13.0-Offline.html` mở được trong trình duyệt.
+Tải `TFT-Nexus-v0.13.1-Windows-x64.exe` để mở trực tiếp trên Windows có WebView2. Bản `TFT-Nexus-v0.13.1-Offline.html` mở được trong trình duyệt.

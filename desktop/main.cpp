@@ -159,6 +159,7 @@ HRESULT configureBrowser() {
                         try {
                             const augment = document.querySelector('.stock-augment-icon');
                             const logo = document.querySelector('.brand-mark');
+                            augment.loading = 'eager';
                             await Promise.all([augment.decode(), logo.decode()]);
                             document.querySelector('#workflows input[value="collad"]').click();
                             const trait = document.querySelector('#roster .trait-icon img');
