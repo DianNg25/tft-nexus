@@ -103,26 +103,33 @@ def description_for(unit):
             **({'unlock': unit['unlock']['manual_conditions']} if unit.get('unlock', {}).get('manual_conditions') else {})}
 
 
+def match_units(english, roster):
+    english = [unit for unit in english if unit.get('cost') and unit['apiName'].startswith('DA_') and unit.get('shopUnit', True)]
+    matches_by_id = {}
+    for champion in roster:
+        variant = VARIANTS.get(champion['id'])
+        matches = [unit for unit in english if unit['apiName'] == variant or
+                   (not variant and unit['apiName'] not in VARIANTS.values() and
+                    unit_key(unit['name']) == unit_key(champion['name']))]
+        if len(matches) > 1:
+            matches = [unit for unit in matches if unit['cost'] == champion['cost']]
+        if len(matches) != 1:
+            raise ValueError(f"No unique Set 19 ability for {champion['id']}")
+        matches_by_id[champion['id']] = matches[0]
+    return matches_by_id
+
+
 def main():
     if len(sys.argv) == 2:
         english, vietnamese = json.loads(Path(sys.argv[1]).read_text())
     else:
         english, vietnamese = [json.loads(subprocess.check_output(['curl', '-fsSL', '--max-time', '35', LOOKUP.format(locale)]))['units']
                                for locale in ('en_us', 'vi_vn')]
-    english = [unit for unit in english if unit.get('cost') and unit['apiName'].startswith('DA_')]
     localized = {unit['apiName']: unit for unit in vietnamese}
     roster = json.loads((ROOT / 'desktop/release-data/TFT-Nexus-Set19-19.1.json').read_text())['champions']
-    profiles = {}
-    for champion in roster:
-        variant = VARIANTS.get(champion['id'])
-        matches = [unit for unit in english if unit['apiName'] == variant or
-                   (not variant and unit['apiName'] not in VARIANTS.values() and unit['cost'] == champion['cost'] and
-                    unit_key(unit['name']) == unit_key(champion['name']))]
-        if len(matches) != 1:
-            raise ValueError(f"No unique Set 19 ability for {champion['id']}")
-        unit = localized[matches[0]['apiName']]
-        profiles[champion['id']] = description_for(unit)
-    output = {'source': LOOKUP.format('vi_vn'), 'champions': profiles}
+    output = {'source': LOOKUP.format('vi_vn'), 'champions': {
+        id: description_for(localized[unit['apiName']]) for id, unit in match_units(english, roster).items()
+    }}
     (ROOT / 'src/set19-abilities.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
 
 

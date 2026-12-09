@@ -1,5 +1,5 @@
 {
-  "name": "ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · 19.1",
+  "name": "ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · 19.1c",
   "maxLevel": 10,
   "traits": [
     {
@@ -488,7 +488,17 @@
       "traits": [
         "ionic-spark",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 700,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 50,
+        "attackSpeed": 0.6,
+        "mana": 120,
+        "startMana": 60,
+        "spell": 90.0
+      }
     },
     {
       "id": "gnar",
@@ -498,7 +508,17 @@
       "traits": [
         "pentakill",
         "trickshot"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 40,
+        "attackSpeed": 0.7,
+        "mana": 3,
+        "startMana": 0,
+        "spell": 120.0
+      }
     },
     {
       "id": "katarina",
@@ -508,7 +528,17 @@
       "traits": [
         "classical",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 240.0
+      }
     },
     {
       "id": "kayn",
@@ -518,7 +548,17 @@
       "traits": [
         "heartsteel",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 42,
+        "attackSpeed": 0.75,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 120.0
+      }
     },
     {
       "id": "kennen",
@@ -528,7 +568,17 @@
       "traits": [
         "true-damage",
         "bodyguard"
-      ]
+      ],
+      "combat": {
+        "health": 700,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 45,
+        "attackSpeed": 0.65,
+        "mana": 0,
+        "startMana": 0,
+        "spell": 12.0
+      }
     },
     {
       "id": "kobuko",
@@ -539,7 +589,17 @@
         "hyperpop",
         "frontman"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 700,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 65,
+        "attackSpeed": 0.6,
+        "mana": 90,
+        "startMana": 40,
+        "spell": 0
+      }
     },
     {
       "id": "lillia",
@@ -549,7 +609,17 @@
       "traits": [
         "k-da",
         "bodyguard"
-      ]
+      ],
+      "combat": {
+        "health": 700,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 45,
+        "attackSpeed": 0.6,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 120.0
+      }
     },
     {
       "id": "neeko",
@@ -560,7 +630,17 @@
         "k-da",
         "encore",
         "prodigy"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 30,
+        "attackSpeed": 0.7,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 70.0
+      }
     },
     {
       "id": "olaf",
@@ -571,7 +651,17 @@
         "pentakill",
         "rock",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 60,
+        "attackSpeed": 0.6,
+        "mana": 0,
+        "startMana": 0,
+        "spell": 0
+      }
     },
     {
       "id": "sett",
@@ -581,7 +671,17 @@
       "traits": [
         "heartsteel",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 700,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 45,
+        "attackSpeed": 0.6,
+        "mana": 90,
+        "startMana": 30,
+        "spell": 49.0
+      }
     },
     {
       "id": "taric",
@@ -591,7 +691,17 @@
       "traits": [
         "beach-pop",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 700,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 65,
+        "attackSpeed": 0.65,
+        "mana": 90,
+        "startMana": 30,
+        "spell": 0
+      }
     },
     {
       "id": "varus",
@@ -601,7 +711,17 @@
       "traits": [
         "rock",
         "encore"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 35,
+        "attackSpeed": 0.7,
+        "mana": 70,
+        "startMana": 30,
+        "spell": 275.0
+      }
     },
     {
       "id": "yunara",
@@ -611,7 +731,17 @@
       "traits": [
         "ionic-spark",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 50,
+        "attackSpeed": 0.7,
+        "mana": 80,
+        "startMana": 50,
+        "spell": 17.0
+      }
     },
     {
       "id": "ziggs",
@@ -622,7 +752,17 @@
         "hyperpop",
         "arcanist",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 10,
+        "attackSpeed": 0.7,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 155.0
+      }
     },
     {
       "id": "zoe",
@@ -632,7 +772,17 @@
       "traits": [
         "beach-pop",
         "arcanist"
-      ]
+      ],
+      "combat": {
+        "health": 500,
+        "armor": 25,
+        "magicResist": 25,
+        "attackDamage": 30,
+        "attackSpeed": 0.7,
+        "mana": 90,
+        "startMana": 15,
+        "spell": 470.0
+      }
     },
     {
       "id": "annie",
@@ -643,7 +793,17 @@
         "ionic-spark",
         "arcanist",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 50,
+        "attackSpeed": 0.6,
+        "mana": 80,
+        "startMana": 20,
+        "spell": 80.0
+      }
     },
     {
       "id": "ashe",
@@ -654,7 +814,17 @@
         "beach-pop",
         "swiftstriker"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 50,
+        "attackSpeed": 0.75,
+        "mana": 60,
+        "startMana": 20,
+        "spell": 35.0
+      }
     },
     {
       "id": "camille",
@@ -664,7 +834,17 @@
       "traits": [
         "rock",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 750,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 45,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 240.0
+      }
     },
     {
       "id": "ezreal",
@@ -674,7 +854,17 @@
       "traits": [
         "heartsteel",
         "encore"
-      ]
+      ],
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 40,
+        "attackSpeed": 0.75,
+        "mana": 35,
+        "startMana": 0,
+        "spell": 230.0
+      }
     },
     {
       "id": "gragas",
@@ -684,7 +874,17 @@
       "traits": [
         "k-da",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 950,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 50,
+        "attackSpeed": 0.55,
+        "mana": 80,
+        "startMana": 30,
+        "spell": 117.0
+      }
     },
     {
       "id": "illaoi",
@@ -694,7 +894,17 @@
       "traits": [
         "illbeats",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 950,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 90,
+        "startMana": 30,
+        "spell": 120.0
+      }
     },
     {
       "id": "jax",
@@ -705,7 +915,17 @@
         "edm",
         "bodyguard",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 750,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 15,
+        "attackSpeed": 0.75,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 200.0
+      }
     },
     {
       "id": "karthus",
@@ -715,7 +935,17 @@
       "traits": [
         "pentakill",
         "arcanist"
-      ]
+      ],
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 50,
+        "startMana": 10,
+        "spell": 440.0
+      }
     },
     {
       "id": "lucian",
@@ -726,7 +956,17 @@
         "jazz",
         "hitmaker",
         "encore"
-      ]
+      ],
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 20,
+        "startMana": 0,
+        "spell": 98.0
+      }
     },
     {
       "id": "lulu",
@@ -737,7 +977,17 @@
         "hyperpop",
         "choreographer"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 35,
+        "attackSpeed": 0.75,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 20.0
+      }
     },
     {
       "id": "lux",
@@ -747,7 +997,17 @@
       "traits": [
         "ionic-spark",
         "prodigy"
-      ]
+      ],
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 300.0
+      }
     },
     {
       "id": "nasus",
@@ -757,7 +1017,17 @@
       "traits": [
         "classical",
         "bodyguard"
-      ]
+      ],
+      "combat": {
+        "health": 950,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 50,
+        "attackSpeed": 0.6,
+        "mana": 75,
+        "startMana": 25,
+        "spell": 30.0
+      }
     },
     {
       "id": "qiyana",
@@ -767,7 +1037,17 @@
       "traits": [
         "true-damage",
         "renegade"
-      ]
+      ],
+      "combat": {
+        "health": 750,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 45,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 240.0
+      }
     },
     {
       "id": "renata-glasc",
@@ -777,7 +1057,17 @@
       "traits": [
         "classical",
         "choreographer"
-      ]
+      ],
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 45,
+        "startMana": 0,
+        "spell": 160.0
+      }
     },
     {
       "id": "renekton",
@@ -787,7 +1077,17 @@
       "traits": [
         "beach-pop",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 950,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 110,
+        "startMana": 60,
+        "spell": 176.0
+      }
     },
     {
       "id": "samira",
@@ -799,7 +1099,17 @@
         "renegade",
         "trickshot"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 42,
+        "attackSpeed": 0.75,
+        "mana": 55,
+        "startMana": 0,
+        "spell": 35.0
+      }
     },
     {
       "id": "seraphine",
@@ -809,7 +1119,17 @@
       "traits": [
         "indie"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 700,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 550.0
+      }
     },
     {
       "id": "tristana",
@@ -820,7 +1140,17 @@
         "hyperpop",
         "hitmaker"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 550,
+        "armor": 30,
+        "magicResist": 30,
+        "attackDamage": 45,
+        "attackSpeed": 0.75,
+        "mana": 55,
+        "startMana": 0,
+        "spell": 300.0
+      }
     },
     {
       "id": "amumu",
@@ -829,7 +1159,17 @@
       "role": "tank",
       "traits": [
         "emo"
-      ]
+      ],
+      "combat": {
+        "health": 1200,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 120,
+        "startMana": 60,
+        "spell": 100.0
+      }
     },
     {
       "id": "bard",
@@ -839,7 +1179,17 @@
       "traits": [
         "jazz",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 80,
+        "startMana": 20,
+        "spell": 265.0
+      }
     },
     {
       "id": "braum",
@@ -849,7 +1199,17 @@
       "traits": [
         "illbeats",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 55,
+        "attackSpeed": 0.6,
+        "mana": 135,
+        "startMana": 75,
+        "spell": 120.0
+      }
     },
     {
       "id": "briar",
@@ -859,7 +1219,17 @@
       "traits": [
         "ionic-spark",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 50,
+        "attackSpeed": 0.8,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 95.0
+      }
     },
     {
       "id": "draven",
@@ -869,7 +1239,17 @@
       "traits": [
         "illbeats",
         "trickshot"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 45,
+        "attackSpeed": 0.75,
+        "mana": 60,
+        "startMana": 0,
+        "spell": 155.0
+      }
     },
     {
       "id": "ekko",
@@ -880,7 +1260,17 @@
         "true-damage",
         "juggernaut",
         "prodigy"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 120,
+        "startMana": 30,
+        "spell": 230.0
+      }
     },
     {
       "id": "evelynn",
@@ -891,7 +1281,17 @@
         "k-da",
         "renegade"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 850,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 230.0
+      }
     },
     {
       "id": "galio",
@@ -901,7 +1301,17 @@
       "traits": [
         "jazz",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 120,
+        "startMana": 50,
+        "spell": 120.0
+      }
     },
     {
       "id": "k-sante",
@@ -911,7 +1321,17 @@
       "traits": [
         "heartsteel",
         "bodyguard"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 140,
+        "startMana": 70,
+        "spell": 150.0
+      }
     },
     {
       "id": "kai-sa",
@@ -921,7 +1341,17 @@
       "traits": [
         "k-da",
         "trickshot"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 123.0
+      }
     },
     {
       "id": "malzahar",
@@ -931,7 +1361,17 @@
       "traits": [
         "composer",
         "prodigy"
-      ]
+      ],
+      "combat": {
+        "health": 800,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 35,
+        "attackSpeed": 0.8,
+        "mana": 55,
+        "startMana": 0,
+        "spell": 275.0
+      }
     },
     {
       "id": "senna",
@@ -941,7 +1381,17 @@
       "traits": [
         "true-damage",
         "hitmaker"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 55,
+        "attackSpeed": 0.75,
+        "mana": 20,
+        "startMana": 0,
+        "spell": 300.0
+      }
     },
     {
       "id": "swain",
@@ -952,7 +1402,17 @@
         "rock",
         "arcanist",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 40,
+        "attackSpeed": 0.6,
+        "mana": 120,
+        "startMana": 70,
+        "spell": 20.0
+      }
     },
     {
       "id": "syndra",
@@ -962,7 +1422,17 @@
       "traits": [
         "beach-pop",
         "choreographer"
-      ]
+      ],
+      "combat": {
+        "health": 650,
+        "armor": 35,
+        "magicResist": 35,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 350.0
+      }
     },
     {
       "id": "tibbers",
@@ -973,7 +1443,17 @@
         "ionic-spark",
         "bodyguard"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 910,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 50,
+        "attackSpeed": 0.65,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 0
+      }
     },
     {
       "id": "viego",
@@ -984,7 +1464,17 @@
         "pentakill",
         "choreographer",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 55,
+        "magicResist": 55,
+        "attackDamage": 55,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 290.0
+      }
     },
     {
       "id": "ahri",
@@ -994,7 +1484,17 @@
       "traits": [
         "k-da",
         "choreographer"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 235.0
+      }
     },
     {
       "id": "alistar",
@@ -1004,7 +1504,17 @@
       "traits": [
         "country"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1400,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 60,
+        "attackSpeed": 0.65,
+        "mana": 155,
+        "startMana": 70,
+        "spell": 100.0
+      }
     },
     {
       "id": "alune",
@@ -1016,7 +1526,17 @@
         "manager",
         "prodigy"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 800,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 30,
+        "attackSpeed": 0.75,
+        "mana": 65,
+        "startMana": 20,
+        "spell": 340.0
+      }
     },
     {
       "id": "aurora",
@@ -1026,7 +1546,17 @@
       "traits": [
         "ionic-spark",
         "renegade"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 35,
+        "attackSpeed": 0.75,
+        "mana": 60,
+        "startMana": 0,
+        "spell": 320.0
+      }
     },
     {
       "id": "garen",
@@ -1036,7 +1566,17 @@
       "traits": [
         "synthwave",
         "choreographer"
-      ]
+      ],
+      "combat": {
+        "health": 1300,
+        "armor": 70,
+        "magicResist": 70,
+        "attackDamage": 60,
+        "attackSpeed": 0.65,
+        "mana": 100,
+        "startMana": 30,
+        "spell": 70.0
+      }
     },
     {
       "id": "graves",
@@ -1046,7 +1586,17 @@
       "traits": [
         "beach-pop",
         "renegade"
-      ]
+      ],
+      "combat": {
+        "health": 1100,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 85,
+        "attackSpeed": 0.6,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 47.0
+      }
     },
     {
       "id": "jhin",
@@ -1056,7 +1606,17 @@
       "traits": [
         "classical",
         "encore"
-      ]
+      ],
+      "combat": {
+        "health": 804,
+        "armor": 44,
+        "magicResist": 44,
+        "attackDamage": 30,
+        "attackSpeed": 0.84,
+        "mana": 4,
+        "startMana": 4,
+        "spell": 94.0
+      }
     },
     {
       "id": "jinx",
@@ -1067,7 +1627,17 @@
         "ionic-spark",
         "hitmaker"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 55,
+        "attackSpeed": 0.8,
+        "mana": 90,
+        "startMana": 30,
+        "spell": 49.0
+      }
     },
     {
       "id": "kayle",
@@ -1078,7 +1648,17 @@
         "pentakill",
         "swiftstriker"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 10,
+        "attackSpeed": 0.8,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 180.0
+      }
     },
     {
       "id": "leona",
@@ -1089,7 +1669,17 @@
         "k-da",
         "bodyguard",
         "manager"
-      ]
+      ],
+      "combat": {
+        "health": 1300,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 60,
+        "attackSpeed": 0.65,
+        "mana": 115,
+        "startMana": 60,
+        "spell": 50.0
+      }
     },
     {
       "id": "locke",
@@ -1099,7 +1689,17 @@
       "traits": [
         "rock",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 1020,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 10,
+        "attackSpeed": 0.85,
+        "mana": 25,
+        "startMana": 0,
+        "spell": 125.0
+      }
     },
     {
       "id": "mel",
@@ -1109,7 +1709,17 @@
       "traits": [
         "r-b",
         "arcanist"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 19.0
+      }
     },
     {
       "id": "shyvana",
@@ -1119,7 +1729,17 @@
       "traits": [
         "ionic-spark",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 1020,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 55,
+        "attackSpeed": 0.65,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 100.0
+      }
     },
     {
       "id": "thresh",
@@ -1130,7 +1750,17 @@
         "classical",
         "frontman"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1200,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 50,
+        "attackSpeed": 0.6,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 0
+      }
     },
     {
       "id": "vayne",
@@ -1141,7 +1771,17 @@
         "rock",
         "trickshot"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 62,
+        "attackSpeed": 0.8,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 175.0
+      }
     },
     {
       "id": "wukong",
@@ -1151,7 +1791,17 @@
       "traits": [
         "gu-feng"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1350,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 60,
+        "attackSpeed": 0.65,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 30.0
+      }
     },
     {
       "id": "xayah",
@@ -1161,7 +1811,17 @@
       "traits": [
         "gu-feng",
         "hitmaker"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 55,
+        "attackSpeed": 0.8,
+        "mana": 60,
+        "startMana": 0,
+        "spell": 26.0
+      }
     },
     {
       "id": "yasuo",
@@ -1172,7 +1832,17 @@
         "true-damage",
         "slayer"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1100,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 60,
+        "attackSpeed": 0.85,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 400.0
+      }
     },
     {
       "id": "yone",
@@ -1182,7 +1852,17 @@
       "traits": [
         "heartsteel",
         "slayer"
-      ]
+      ],
+      "combat": {
+        "health": 1150,
+        "armor": 70,
+        "magicResist": 70,
+        "attackDamage": 58,
+        "attackSpeed": 0.85,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 235.0
+      }
     },
     {
       "id": "yorick",
@@ -1192,7 +1872,17 @@
       "traits": [
         "pentakill",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 1300,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 65,
+        "attackSpeed": 0.6,
+        "mana": 100,
+        "startMana": 50,
+        "spell": 100.0
+      }
     },
     {
       "id": "yuumi",
@@ -1202,7 +1892,17 @@
       "traits": [
         "illbeats",
         "encore"
-      ]
+      ],
+      "combat": {
+        "health": 850,
+        "armor": 40,
+        "magicResist": 40,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 20,
+        "startMana": 0,
+        "spell": 195.0
+      }
     },
     {
       "id": "zac",
@@ -1213,7 +1913,17 @@
         "beach-pop",
         "juggernaut"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1300,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 65,
+        "attackSpeed": 0.6,
+        "mana": 110,
+        "startMana": 60,
+        "spell": 250.0
+      }
     },
     {
       "id": "akali",
@@ -1224,7 +1934,17 @@
         "k-da"
       ],
       "unlockRequired": true,
-      "exclusiveGroup": "akali"
+      "exclusiveGroup": "akali",
+      "combat": {
+        "health": 1200,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 60,
+        "attackSpeed": 0.85,
+        "mana": 45,
+        "startMana": 0,
+        "spell": 260.0
+      }
     },
     {
       "id": "akali-td",
@@ -1236,7 +1956,17 @@
         "freestyle"
       ],
       "unlockRequired": true,
-      "exclusiveGroup": "akali"
+      "exclusiveGroup": "akali",
+      "combat": {
+        "health": 1200,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 50,
+        "attackSpeed": 0.9,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 560.0
+      }
     },
     {
       "id": "aphelios",
@@ -1246,7 +1976,17 @@
       "traits": [
         "heartsteel"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 60,
+        "attackSpeed": 0.8,
+        "mana": 180,
+        "startMana": 50,
+        "spell": 375.0
+      }
     },
     {
       "id": "dr-mundo",
@@ -1256,7 +1996,17 @@
       "traits": [
         "record-mogul",
         "manager"
-      ]
+      ],
+      "combat": {
+        "health": 1300,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 80,
+        "attackSpeed": 0.6,
+        "mana": 80,
+        "startMana": 20,
+        "spell": 89.0
+      }
     },
     {
       "id": "gwen",
@@ -1267,7 +2017,17 @@
         "ionic-spark",
         "melodic-heart"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1200,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 10,
+        "attackSpeed": 0.8,
+        "mana": 100,
+        "startMana": 0,
+        "spell": 870.0
+      }
     },
     {
       "id": "janna",
@@ -1279,7 +2039,17 @@
         "gu-feng",
         "prodigy"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 35,
+        "attackSpeed": 0.85,
+        "mana": 45,
+        "startMana": 0,
+        "spell": 1950.0
+      }
     },
     {
       "id": "lee-sin",
@@ -1289,7 +2059,17 @@
       "traits": [
         "gu-feng"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1300,
+        "armor": 70,
+        "magicResist": 70,
+        "attackDamage": 60,
+        "attackSpeed": 0.85,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 483.75
+      }
     },
     {
       "id": "miss-fortune",
@@ -1299,7 +2079,17 @@
       "traits": [
         "8-bit",
         "hitmaker"
-      ]
+      ],
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 85,
+        "attackSpeed": 0.85,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 165.0
+      }
     },
     {
       "id": "mordekaiser",
@@ -1309,7 +2099,17 @@
       "traits": [
         "pentakill"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1250,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 75,
+        "attackSpeed": 0.5,
+        "mana": 60,
+        "startMana": 0,
+        "spell": 315.0
+      }
     },
     {
       "id": "nidalee",
@@ -1319,7 +2119,17 @@
       "traits": [
         "mariachi",
         "choreographer"
-      ]
+      ],
+      "combat": {
+        "health": 1200,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 50,
+        "attackSpeed": 0.8,
+        "mana": 45,
+        "startMana": 20,
+        "spell": 360.0
+      }
     },
     {
       "id": "nunu-willump",
@@ -1329,7 +2139,17 @@
       "traits": [
         "disco",
         "frontman"
-      ]
+      ],
+      "combat": {
+        "health": 1200,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 15,
+        "attackSpeed": 0.5,
+        "mana": 75,
+        "startMana": 20,
+        "spell": 120.0
+      }
     },
     {
       "id": "pyke",
@@ -1340,7 +2160,17 @@
         "rock",
         "renegade"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1200,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 70,
+        "attackSpeed": 0.85,
+        "mana": 30,
+        "startMana": 0,
+        "spell": 300.0
+      }
     },
     {
       "id": "rell",
@@ -1350,7 +2180,17 @@
       "traits": [
         "r-b",
         "beat-master"
-      ]
+      ],
+      "combat": {
+        "health": 1400,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 50,
+        "attackSpeed": 0.7,
+        "mana": 100,
+        "startMana": 40,
+        "spell": 187.2
+      }
     },
     {
       "id": "taliyah",
@@ -1361,7 +2201,17 @@
         "beach-pop",
         "encore"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 950,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 200.0
+      }
     },
     {
       "id": "teemo",
@@ -1372,7 +2222,17 @@
         "hyperpop",
         "hype-man"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 55,
+        "attackSpeed": 0.8,
+        "mana": 100,
+        "startMana": 0,
+        "spell": 460.0
+      }
     },
     {
       "id": "twisted-fate",
@@ -1382,7 +2242,17 @@
       "traits": [
         "tango",
         "trickshot"
-      ]
+      ],
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 30,
+        "attackSpeed": 0.8,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 110.0
+      }
     },
     {
       "id": "vi",
@@ -1392,7 +2262,17 @@
       "traits": [
         "edm",
         "juggernaut"
-      ]
+      ],
+      "combat": {
+        "health": 1200,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 80,
+        "attackSpeed": 0.9,
+        "mana": 50,
+        "startMana": 0,
+        "spell": 130.0
+      }
     },
     {
       "id": "vladimir",
@@ -1403,7 +2283,17 @@
         "classical",
         "arcanist"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1150,
+        "armor": 60,
+        "magicResist": 60,
+        "attackDamage": 40,
+        "attackSpeed": 0.75,
+        "mana": 40,
+        "startMana": 0,
+        "spell": 400.0
+      }
     },
     {
       "id": "zeri",
@@ -1413,7 +2303,17 @@
       "traits": [
         "goth",
         "swiftstriker"
-      ]
+      ],
+      "combat": {
+        "health": 900,
+        "armor": 45,
+        "magicResist": 45,
+        "attackDamage": 60,
+        "attackSpeed": 0.8,
+        "mana": 150,
+        "startMana": 0,
+        "spell": 155.0
+      }
     },
     {
       "id": "baron-nashor",
@@ -1423,7 +2323,17 @@
       "traits": [
         "one-monster-band"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 2500,
+        "armor": 80,
+        "magicResist": 80,
+        "attackDamage": 140,
+        "attackSpeed": 0.55,
+        "mana": 120,
+        "startMana": 80,
+        "spell": 650.0
+      }
     },
     {
       "id": "rakan",
@@ -1434,7 +2344,17 @@
         "boy-band",
         "choreographer"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1450,
+        "armor": 80,
+        "magicResist": 80,
+        "attackDamage": 65,
+        "attackSpeed": 0.9,
+        "mana": 55,
+        "startMana": 0,
+        "spell": 125.0
+      }
     },
     {
       "id": "smeech",
@@ -1445,7 +2365,17 @@
         "jazz",
         "slayer"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1300,
+        "armor": 65,
+        "magicResist": 65,
+        "attackDamage": 70,
+        "attackSpeed": 0.9,
+        "mana": 4,
+        "startMana": 0,
+        "spell": 225.0
+      }
     },
     {
       "id": "sona",
@@ -1456,7 +2386,17 @@
         "producer",
         "collad"
       ],
-      "unlockRequired": true
+      "unlockRequired": true,
+      "combat": {
+        "health": 1350,
+        "armor": 50,
+        "magicResist": 50,
+        "attackDamage": 0,
+        "attackSpeed": 0.8,
+        "mana": 240,
+        "startMana": 0,
+        "spell": 1750.0
+      }
     }
   ],
   "notes": {
@@ -1932,7 +2872,7 @@
       "focusTrait": "heartsteel",
       "englishName": "Heartsteel Prismatic Tour",
       "iconKind": "trait",
-      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng.\n\nĐể các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng.\n\nĐể các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!\n\nNhiệm vụ thường cần chặn 130.000 sát thương, gây 125.000 sát thương vật lý và 75.000 sát thương phép. Trong Cặp Đôi Hoàn Hảo, mốc chặn là 185.000 và mốc sát thương phép là 100.000.",
       "rounds": [
         "2-1"
       ]
@@ -1944,7 +2884,7 @@
       "focusTrait": "heartsteel",
       "englishName": "Heartsteel Prismatic Tour+",
       "iconKind": "trait",
-      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng.\n\nĐể các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng.\n\nĐể các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!\n\nNhiệm vụ thường cần chặn 130.000 sát thương, gây 125.000 sát thương vật lý và 75.000 sát thương phép. Trong Cặp Đôi Hoàn Hảo, mốc chặn là 185.000 và mốc sát thương phép là 100.000.",
       "rounds": [
         "3-2",
         "4-2"
@@ -2903,7 +3843,11 @@
         "2-1"
       ],
       "emblemChoices": 1,
-      "emblemExclusions": ["bodyguard", "frontman", "juggernaut"]
+      "emblemExclusions": [
+        "bodyguard",
+        "frontman",
+        "juggernaut"
+      ]
     },
     {
       "id": "worth-the-wait-ii",
@@ -3925,7 +4869,7 @@
       "focusChampion": "renekton",
       "englishName": "Lifeguard on Duty",
       "iconKind": "utility",
-      "description": "Nhận 1 Renekton. Renekton mạnh nhất của bạn trở thành một Đấu Sĩ Vật Lý, bắt đầu giao tranh bằng cách tắm nắng và sẽ lao vào hành động khi một đồng minh gặp nguy hiểm.",
+      "description": "Nhận 1 Renekton. Renekton mạnh nhất của bạn trở thành một Đấu Sĩ Vật Lý, bắt đầu giao tranh bằng cách tắm nắng và sẽ lao vào hành động khi một đồng minh gặp nguy hiểm. Nội tại cho 9% Sức Mạnh Công Kích mỗi giây.",
       "rounds": [
         "2-1"
       ]
@@ -5737,5 +6681,6 @@
     "swiftstriker",
     "true-damage",
     "classical"
-  ]
+  ],
+  "patch": "19.1c"
 }

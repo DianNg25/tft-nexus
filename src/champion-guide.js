@@ -64,7 +64,7 @@ export function abilityParagraphs(profile, stars, make) {
   });
 }
 
-export function createChampionGuide({ dialog, getRoster, artwork, traitIcon, normalized, make }) {
+export function createChampionGuide({ dialog, getRoster, getAbility = championAbility, artwork, traitIcon, normalized, make }) {
   const input = dialog.querySelector('input[type="search"]');
   const list = dialog.querySelector('#champion-guide-list');
   const info = dialog.querySelector('#champion-guide-info');
@@ -106,7 +106,7 @@ export function createChampionGuide({ dialog, getRoster, artwork, traitIcon, nor
     for (const option of list.querySelectorAll('button')) {
       option.setAttribute('aria-pressed', option.dataset.guideChampion === selected);
     }
-    const profile = championAbility(roster, selected);
+    const profile = getAbility(roster, selected);
     const title = make('div', 'champion-profile-heading');
     const identity = make('div');
     identity.append(make('h3', '', nameOf(champion, traits)), make('p', '', `${champion.cost} vàng · ${roles[champion.role]}`));

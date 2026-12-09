@@ -3,6 +3,7 @@ import { heroAugmentForm } from './meta-assessment.js';
 import { suggestPositions } from './positioning.js';
 import { isNonUniqueTrait, traitProgress } from './roster.js';
 import { damageItemCount, defensiveGear } from './item-roles.js';
+import { assessCombat } from './combat.js';
 import { metaQuality } from './meta.js';
 import {
   openingAugmentRewards, openingComponents, openingDeferred, openingFrontAugments,
@@ -55,6 +56,7 @@ function unitProfile(unit, copies, meta, transformed) {
 function gearFit(item, unit) {
   if (item.kind === 'tank') return unit.role === 'tank' ? 1 : 0;
   if (item.kind === 'thief') return unit.role === 'support' ? 0.78 : 0.94;
+  if (item.en === "Titan's Resolve" && unit.role === 'tank') return 0.93;
   if (unit.role !== 'carry') return 0;
   const fits = {
     physical: unit.magic ? 0 : 1.08,
@@ -87,20 +89,14 @@ function teamTraits(roster, members, emblem) {
       unique: !isNonUniqueTrait(trait) }));
 }
 
-function assessBoard(roster, units, emblem, focus) {
+function assessBoard(roster, units, emblem, focus, size) {
   const traits = teamTraits(roster, units, emblem);
-  const tanks = units.filter(({ role }) => role === 'tank');
-  const carries = units.filter(({ role }) => role === 'carry');
-  const power = (unit) => 0.75 + (unit.stars - 1) * 0.75 + unit.cost * 0.19;
-  const front = tanks.map(power).sort((a, b) => b - a);
-  const damage = carries.map(power).sort((a, b) => b - a);
-  const protection = (front[0] ?? 0) + (front[1] ?? 0) * 0.69 + (front[2] ?? 0) * 0.23;
-  const offense = (damage[0] ?? 0) + (damage[1] ?? 0) * 0.55 + (damage[2] ?? 0) * 0.16;
+  const unarmed = assessCombat(units, { size });
   const synergy = traits.reduce((total, trait) => total + (trait.reached ? trait.unique ? 0.18 : 0.48 + trait.reached * 0.07 : 0), 0);
   const focused = focus && traits.find(({ id }) => id === focus);
-  return { units, traits, protection, offense, emblem,
-    score: units.reduce((total, unit) => total + power(unit) * 0.44, 0) + protection * 0.55 + offense * 0.55 +
-      Math.min(protection, offense) * 0.72 + synergy + (focused?.reached ? 0.6 : 0),
+  return { units, traits, emblem,
+    score: units.reduce((total, unit) => total + (0.65 + unit.stars * 0.28 + unit.cost * 0.11) * 0.44, 0) +
+      unarmed.score * 1.35 + synergy + (focused?.reached ? 0.6 : 0),
   };
 }
 
@@ -165,7 +161,7 @@ function optimizeGear(board, inventory, freeGear, special) {
 
 function boardsFor(roster, units, size, emblemId, focus) {
   const prepare = (members, end) => ({
-    ...assessBoard(roster, members, emblemFor(roster, members, emblemId), focus),
+    ...assessBoard(roster, members, emblemFor(roster, members, emblemId), focus, size),
     end, slots: members.reduce((total, unit) => total + unitSlots(unit), 0),
   });
   const empty = prepare([], 0);
@@ -243,7 +239,18 @@ function scenario(roster, match, meta, augment) {
     return boardsFor(roster, units, cap, augment?.emblem ?? special?.trait, augment?.focusTrait).map((board) => {
       if (special?.trait && !board.emblem?.impact.gain) return null;
       const gear = optimizeGear(board, inventory, freeGear, special);
-      return { ...board, ...gear, size: cap, score: board.score + gear.score +
+      const items = new Map();
+      for (const entry of gear.items) {
+        if (!entry.holder || !entry.gear.kind) continue;
+        const { id, role } = entry.holder;
+        const bonus = items.get(id) ?? { defense: 0, damage: 0 };
+        if (role === 'tank') bonus.defense += entry.fit;
+        if (role === 'carry') bonus.damage += entry.fit;
+        items.set(id, bonus);
+      }
+      const combat = assessCombat(board.units, { size: cap, items });
+      return { ...board, ...gear, combat, protection: combat.withItems.protection, offense: combat.withItems.damage,
+        size: cap, score: board.score + gear.score * 0.47 + (combat.withItems.score - combat.withoutItems.score) * 1.1 +
         (board.emblem?.impact.gain ?? 0) * 0.46 - (special ? 0.19 : 0) +
         (special?.slots && board.slots > size ? 0.55 : 0) };
     }).filter(Boolean);

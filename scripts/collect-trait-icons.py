@@ -8,7 +8,6 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import Image, UnidentifiedImageError
 
 
 LOOKUP = "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json"
@@ -62,6 +61,8 @@ def trait_styles(thresholds, *records):
 
 
 def collect(lookup_trait, client_trait, thresholds):
+    from PIL import Image, UnidentifiedImageError
+
     urls = dict.fromkeys(url for record in (lookup_trait, client_trait)
                          for field in ("iconPath", "icon", "apiName") for url in icon_urls(record.get(field)))
     styles = trait_styles(thresholds, lookup_trait, client_trait)

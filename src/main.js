@@ -2,11 +2,13 @@ import './styles.css';
 import { version } from '../package.json';
 import { augmentEmblemChoices, augmentEmblemOptions, augmentIcons, augmentTiers, bonusSlots, maxAugments, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
 import { set19Roster, set19Snapshot } from './set19-roster.js';
-import { championSlot, maxManualEmblems, modes } from './planner.js';
+import bundledPatch from './set19-patch.json';
+import { checkPatch, comparePatches, patchCheckInterval, readPatchCache, savePatchCache } from './patch-update.js';
+import { championSeats, championSlot, maxManualEmblems, modes } from './planner.js';
+import { combatGrade } from './combat.js';
 import { portraitFor } from './portraits.js';
 import { buildsForAugment, closestBuild, emblemReferences, emblemUnitGear, lineupReferences, metaInterval, metaOrigins, metaProject, metaSource, parseMeta } from './meta.js';
 import { heroAugmentForm, heroAugmentUnlocks } from './meta-assessment.js';
-import bundledMeta from './meta-snapshot.json';
 import { gameAugmentIcon } from './augment-art.js';
 import set19TraitArt from './game-trait-icons.json';
 import PlannerWorker from './planner.worker.js?worker&inline';
@@ -45,35 +47,40 @@ function starterMatch(roster) {
   return { level: Math.min(7, roster.maxLevel), colladIds: [], lockedIds: [], unlockedIds: [], augmentIds: [], augmentEmblems: {}, emblemIds: [], mode: 'collad' };
 }
 
+let cachedPatch = {};
+try { cachedPatch = readPatchCache(localStorage, bundledPatch); } catch { /* Storage may be disabled. */ }
+let activeSet19 = cachedPatch.dataset ?? { ...bundledPatch, roster: set19Roster, snapshot: set19Snapshot };
+let officialPatch = cachedPatch.manifest;
+let pendingPatch;
+let patchRequest;
+let lastPatchCheck = 0;
+
+function validateMatch(saved, roster) {
+  const match = starterMatch(roster);
+  if (Number.isInteger(saved.level) && saved.level >= 1 && saved.level <= roster.maxLevel) match.level = saved.level;
+  if (typeof saved.mode === 'string' && Object.hasOwn(modes, saved.mode)) match.mode = saved.mode;
+  const restoreIds = (values, allowed) =>
+    Array.isArray(values) ? [...new Set(values.filter((id) => allowed.has(id)))] : [];
+  match.colladIds = restoreIds(saved.colladIds, new Set(roster.champions.filter(({ colladEligible }) => colladEligible).map(({ id }) => id)));
+  match.lockedIds = restoreIds(saved.lockedIds, new Set(roster.champions.map(({ id }) => id)));
+  match.unlockedIds = restoreIds(saved.unlockedIds, new Set(roster.champions.filter(({ unlockRequired }) => unlockRequired).map(({ id }) => id)));
+  match.augmentIds = restoreIds(saved.augmentIds, new Set(roster.augments.map(({ id }) => id))).slice(0, maxAugments);
+  for (const augment of roster.augments.filter(({ emblemChoices }) => emblemChoices)) {
+    const choices = augmentEmblemChoices(roster, augment, saved.augmentEmblems);
+    if (choices.some(Boolean)) match.augmentEmblems[augment.id] = choices;
+  }
+  const emblemIds = Array.isArray(saved.emblemIds) ? saved.emblemIds : [];
+  match.emblemIds = emblemIds.filter((id) => roster.emblemTraits.includes(id)).slice(0, maxManualEmblems);
+  if (saved.opening && typeof saved.opening === 'object') match.opening = saved.opening;
+  return match;
+}
+
 function restore() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     if (stored?.match) {
       const imported = stored.imported ? parseRoster(stored.imported) : null;
-      const roster = imported ?? set19Roster;
-      const match = starterMatch(roster);
-      const saved = stored.match;
-      if (Number.isInteger(saved.level) && saved.level >= 1 && saved.level <= roster.maxLevel) {
-        match.level = saved.level;
-      }
-      if (typeof saved.mode === 'string' && Object.hasOwn(modes, saved.mode)) match.mode = saved.mode;
-      const ids = new Set(roster.champions.map(({ id }) => id));
-      const eligible = new Set(roster.champions.filter(({ colladEligible }) => colladEligible).map(({ id }) => id));
-      const restoreIds = (values, allowed) =>
-        Array.isArray(values) ? [...new Set(values.filter((id) => allowed.has(id)))] : [];
-      match.colladIds = restoreIds(saved.colladIds, eligible);
-      match.lockedIds = restoreIds(saved.lockedIds, ids);
-      const unlockable = new Set(roster.champions.filter(({ unlockRequired }) => unlockRequired).map(({ id }) => id));
-      match.unlockedIds = restoreIds(saved.unlockedIds, unlockable);
-      match.augmentIds = restoreIds(saved.augmentIds, new Set(roster.augments.map(({ id }) => id)))
-        .slice(0, maxAugments);
-      for (const augment of roster.augments.filter(({ emblemChoices }) => emblemChoices)) {
-        const choices = augmentEmblemChoices(roster, augment, saved.augmentEmblems);
-        if (choices.some(Boolean)) match.augmentEmblems[augment.id] = choices;
-      }
-      const emblemIds = Array.isArray(saved.emblemIds) ? saved.emblemIds : [];
-      match.emblemIds = emblemIds.filter((id) => roster.emblemTraits.includes(id)).slice(0, maxManualEmblems);
-      if (saved.opening && typeof saved.opening === 'object') match.opening = saved.opening;
+      const match = validateMatch(stored.match, imported ?? activeSet19.roster);
       const workflow = typeof stored.workflow === 'string' && Object.hasOwn(workflows, stored.workflow)
         ? stored.workflow : 'augment';
       return { imported, match, workflow };
@@ -81,7 +88,7 @@ function restore() {
   } catch {
     // Storage may be unavailable or contain data from an unsupported format.
   }
-  return { imported: null, match: starterMatch(set19Roster), workflow: 'augment' };
+  return { imported: null, match: starterMatch(activeSet19.roster), workflow: 'augment' };
 }
 
 let { imported, match, workflow } = restore();
@@ -95,7 +102,8 @@ let worker;
 let viewedAugment = null;
 let metaMatchFilter = false;
 let meta = null;
-let metaData = bundledMeta;
+let metaData;
+let snapshotRequest;
 let metaSupplement;
 let supplementRequest;
 let liveMeta = false;
@@ -144,8 +152,9 @@ function loadChampionGuide() {
 
 async function openChampionGuide(id, augment, stars) {
   try {
-    championGuide ??= loadChampionGuide().then(({ createChampionGuide }) => createChampionGuide({
+    championGuide ??= loadChampionGuide().then(({ createChampionGuide, championAbility }) => createChampionGuide({
       dialog: byId('champion-guide'), getRoster: () => roster, artwork: championMark, traitIcon, normalized, make,
+      getAbility: (source, id) => (source === activeSet19.roster ? activeSet19.abilities?.[id] : undefined) ?? championAbility(source, id),
     }));
     const open = await championGuide;
     open(id, augment, stars);
@@ -179,7 +188,8 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
   if (traitId) {
     const trait = activeRoster.traits.find(({ id }) => id === traitId);
     if (!trait) return null;
-    const sample = activeRoster.portraitSet === 'tft-set-19' ? (await import('./set19-trait-details.json')).default.traits : {};
+    const sample = activeRoster.portraitSet === 'tft-set-19'
+      ? (activeRoster === activeSet19.roster ? activeSet19.traits : undefined) ?? (await import('./set19-trait-details.json')).default.traits : {};
     if (activeRoster !== roster) return null;
     const progress = target.closest('[data-detail-level]');
     const reached = progress ? Number(progress.dataset.detailLevel) : undefined;
@@ -210,7 +220,7 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
   if (!unit) return null;
   const { championAbility, abilityParagraphs } = await loadChampionGuide();
   if (activeRoster !== roster) return null;
-  const profile = championAbility(activeRoster, unit.id);
+  const profile = (activeRoster === activeSet19.roster ? activeSet19.abilities?.[unit.id] : undefined) ?? championAbility(activeRoster, unit.id);
   const stars = Number(target.dataset.detailStars) || 2;
   const variant = ['akali', 'akali-td'].includes(unit.id) ? ` · ${traitNames.get(unit.traits[0])}` : '';
   fragment.append(detailHeading(championMark(unit), `${unit.name}${variant}`, `${unit.cost} vàng · ${roles[unit.role]}`));
@@ -273,7 +283,8 @@ function traitArt(id) {
 }
 
 function traitStyle(id, reached) {
-  return reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
+  const updated = roster === activeSet19.roster ? activeSet19.traits?.[id]?.styles : undefined;
+  return reached ? (updated ?? traitArt(id)?.styles)?.[reached] ?? 'active' : 'inactive';
 }
 
 function traitIcon(id) {
@@ -491,9 +502,9 @@ function planSettings() {
     augmentIds: workflow === 'augment' ? match.augmentIds : [],
     emblemIds: isEmblem ? match.emblemIds : [],
     metaReferences: references,
-    magicIds: isEmblem && meta ? [...meta.magic] : [],
-    meleeIds: isEmblem && meta ? [...meta.melee] : [],
-    unitGear: isEmblem ? emblemUnitGear(meta) : [],
+    magicIds: meta ? [...meta.magic] : [],
+    meleeIds: meta ? [...meta.melee] : [],
+    unitGear: emblemUnitGear(meta),
   };
 }
 
@@ -546,7 +557,7 @@ function renderWorkflow() {
 async function renderOpening() {
   try {
     openingView ??= import('./opening-view.js').then(({ createOpeningView }) => createOpeningView({
-      byId, make, normalized, championMark, augmentIcon, traitChip, traitIcon, hideDetailsIn,
+      byId, make, normalized, championMark, augmentIcon, traitChip, traitIcon, hideDetailsIn, renderCombatReview,
       active: () => workflow === 'opening', getContext: () => ({ roster, state: match.opening, meta, liveMeta }),
       saveOpening: (opening) => { match.opening = opening; save(); },
     }));
@@ -567,7 +578,7 @@ function renderValidation() {
   const augmentIds = workflow === 'augment' ? match.augmentIds : [];
   const augments = resolveAugments(roster, augmentIds);
   const size = match.level + bonusSlots(augments);
-  if (match.lockedIds.length > size) {
+  if (match.lockedIds.reduce((sum, id) => sum + championSeats(championsById.get(id)), 0) > size) {
     error = 'Số tướng muốn giữ vượt quá số ô đội hình hiện tại.';
   } else if (slots.size < match.lockedIds.length) {
     error = 'Các biến thể loại trừ nhau không thể được giữ cùng lúc.';
@@ -647,7 +658,7 @@ function toggleChampion(id) {
 
 function renderDataset() {
   hideDetailsIn(document.body);
-  roster = imported ?? set19Roster;
+  roster = imported ?? activeSet19.roster;
   rosterList.replaceChildren();
   meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster, metaSupplement) : null;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
@@ -656,7 +667,7 @@ function renderDataset() {
   byId('collad-picker-name').textContent = `${traitNames.get(colladId)} trong trận`;
   modeInput.querySelector('option[value="collad"]').textContent = modeLabel('collad');
   const dataset = byId('dataset');
-  dataset.textContent = imported ? roster.name : 'Mùa 19 · 19.1';
+  dataset.textContent = imported ? roster.name : `Mùa 19 · ${activeSet19.patch}`;
   dataset.title = roster.name;
   byId('use-set19').hidden = !imported;
   augmentSearch.value = '';
@@ -678,6 +689,7 @@ function renderDataset() {
   renderWorkflow();
   renderAugments();
   renderValidation();
+  renderPatchStatus();
 }
 
 function traitChip(trait, emblems = 0) {
@@ -940,8 +952,8 @@ function renderEquipment(team, exactBuild, equipmentRoster = roster) {
 function renderTeam(team, index, settings) {
   const card = make('article', 'lineup');
   card.setAttribute('aria-label', `Phương án ${index + 1}`);
-  const extra = team.champions.length - settings.level;
-  const slots = extra ? ` · ${team.champions.length} ô` : '';
+  const seats = team.champions.reduce((sum, id) => sum + championSeats(championsById.get(id)), 0);
+  const slots = seats !== settings.level || seats !== team.champions.length ? ` · ${seats} ô` : '';
   const newMilestones = (team.emblemPlan ?? []).filter(({ gain }) => gain).map(({ id, reached }) => `${reached} ${traitNames.get(id)}`);
   const emblemSummary = settings.emblemIds.length ? ` · ${newMilestones.length ? `Ấn mở mốc ${newMilestones.join(', ')}` : 'Ấn chưa mở mốc mới'}` : '';
   const info = `Cấp ${settings.level}${slots} · ${team.cost} vàng${emblemSummary}`;
@@ -960,6 +972,7 @@ function renderTeam(team, index, settings) {
     collab, locked: new Set(settings.lockedIds), emblemHolders: team.emblemHolders, build, formation,
   }));
   if (settings.emblemIds.length && team.emblemPlan) card.append(renderEmblemPlan(team));
+  if (team.combat) card.append(renderCombatReview(team.combat));
   const equipment = renderEquipment({ ...team, hero: settings.hero }, undefined, activeRoster);
   if (equipment) card.append(equipment);
 
@@ -1245,9 +1258,25 @@ function renderMetaAssessment(build) {
   ];
   for (const [title, value] of rows) details.append(make('dt', '', title), make('dd', '', value));
   section.append(make('h3', '', 'Đánh giá đội hình'), details);
+  section.append(renderCombatReview(build.assessment, build.gear.size ? 'Với đồ trong mẫu' : 'Với đồ tham khảo'));
   if (build.missingUnlocks.length) section.append(make('p', 'lineup-meta', `Cần mở khóa ${names(build.missingUnlocks)}.`));
   if (back[0]?.exposed) section.append(make('p', 'lineup-meta', `${names([back[0].id])} đứng cao trong mẫu, dễ bị tiếp cận.`));
   if (utility.length) section.append(make('p', 'lineup-meta', utility.join(' · ')));
+  return section;
+}
+
+function renderCombatReview(combat, equipped = 'Có đồ gợi ý') {
+  const section = make('section', 'combat-review');
+  section.append(make('h4', '', 'Ước tính giao tranh'));
+  const stats = make('dl');
+  const increase = (base, next) => base && next > base ? ` (+${Math.round((next / base - 1) * 100)}%)` : '';
+  for (const [label, result] of [['Chưa có đồ', combat.withoutItems], [equipped, combat.withItems]]) {
+    const damage = increase(combat.withoutItems.damage, result.damage);
+    const defense = increase(combat.withoutItems.protection, result.protection);
+    stats.append(make('dt', '', label),
+      make('dd', '', `Sát thương ${combatGrade(result.damageRating).toLowerCase()}${damage} · Chống chịu ${combatGrade(result.defenseRating).toLowerCase()}${defense}`));
+  }
+  section.append(stats);
   return section;
 }
 
@@ -1264,8 +1293,9 @@ function renderMetaOrigins() {
   const select = byId('meta-origin');
   const current = select.value;
   const sources = Object.keys(metaOrigins).filter((id) => meta?.counts[id]);
-  select.replaceChildren(new Option('Tất cả', 'all'), ...sources.map((id) => new Option(metaOrigins[id].name, id)));
-  select.value = sources.includes(current) ? current : 'all';
+  select.replaceChildren(new Option('Tất cả', 'all'), ...sources.map((id) => new Option(metaOrigins[id].name, id)),
+    new Option('Tự ghép theo sức mạnh', 'generated'));
+  select.value = sources.includes(current) || current === 'generated' ? current : 'all';
 }
 
 function renderAugmentEmblemFields(augments) {
@@ -1344,7 +1374,13 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     return;
   }
 
-  const builds = buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined, settings.augmentEmblems, origin);
+  const builds = origin === 'generated' ? [] :
+    buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined, settings.augmentEmblems, origin);
+
+  if (origin !== 'generated' && !metaData && snapshotRequest && roster.portraitSet === 'tft-set-19') {
+    setResultState('Đang nạp đội hình meta…', 'Đang mở dữ liệu mùa đi kèm.');
+    return;
+  }
 
   if (builds.length) {
     renderLineupChoices(builds, renderMetaBuild, { reset: showResults });
@@ -1359,12 +1395,12 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     return;
   }
 
-  if (origin !== 'all') {
+  if (origin !== 'all' && origin !== 'generated') {
     setResultState('Nguồn này chưa có bài hợp lõi và bộ lọc', 'Chọn “Tất cả” ở mục Nguồn để xem thêm.');
     return;
   }
 
-  if (size && !metaMatchFilter) {
+  if (size && !metaMatchFilter && origin !== 'generated') {
     setResultState('Chưa có đội hình phù hợp', 'Bỏ lọc số ô để xem thêm phương án.');
     return;
   }
@@ -1375,11 +1411,15 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   }
   const unlocks = heroAugmentUnlocks(roster, augments);
   settings.unlockedIds = [...new Set([...settings.unlockedIds, ...unlocks])];
+  if (origin === 'generated' && size && !metaMatchFilter) {
+    settings.level = Math.max(1, Math.min(roster.maxLevel, size - bonusSlots(augments)));
+  }
+  settings.magicIds = [...(meta?.magic ?? [])];
+  settings.meleeIds = [...(meta?.melee ?? [])];
+  settings.unitGear = emblemUnitGear(meta);
   if (revealed.emblems.length) {
-    settings.metaReferences = emblemReferences(meta, roster, revealed.emblems, settings.level, [...settings.unlockedIds, ...settings.lockedIds]);
-    settings.magicIds = [...(meta?.magic ?? [])];
-    settings.meleeIds = [...(meta?.melee ?? [])];
-    settings.unitGear = emblemUnitGear(meta);
+    if (origin !== 'generated') settings.metaReferences = emblemReferences(meta, roster, revealed.emblems, settings.level,
+      [...settings.unlockedIds, ...settings.lockedIds]);
   }
   if (viewedAugment.focusChampion) {
     const form = heroAugmentForm(roster, viewedAugment.id);
@@ -1388,7 +1428,7 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     settings.lockedIds = [...new Set([...settings.lockedIds, ...required])];
     if (form) {
       const source = meta?.comps.find(({ requiredAugments }) => requiredAugments.some(({ id }) => id === viewedAugment.id));
-      settings.hero = { id, melee: form.melee, gear: source?.gear.get(id) };
+      settings.hero = { id, melee: form.melee, gear: origin === 'generated' ? undefined : source?.gear.get(id) };
     }
   }
   generate({ showResults, settings, preview: true });
@@ -1408,11 +1448,70 @@ function updateMetaResults() {
   }
 }
 
+function renderPatchStatus(detail) {
+  const game = officialPatch?.gamePatch ?? bundledPatch.patch;
+  const upcoming = comparePatches(game, activeSet19.patch) > 0;
+  const current = imported ? 'Đang dùng dữ liệu đã nhập' : `Dữ liệu ${activeSet19.patch}`;
+  const state = detail ?? (upcoming ? 'Đang chờ dữ liệu phù hợp' : '');
+  byId('patch-status').textContent = [upcoming ? `Riot công bố ${game}` : `Game ${game}`, current, state].filter(Boolean).join(' · ');
+  byId('patch-notes').href = officialPatch?.notes ?? bundledPatch.notes;
+}
+
+function applyPendingPatch() {
+  if (!pendingPatch || document.querySelector('dialog[open]')) return;
+  const previous = viewedAugment?.id;
+  const filtered = metaMatchFilter;
+  const generated = submittedCollab || (workflow === 'emblem' && Boolean(match.emblemIds.length));
+  activeSet19 = pendingPatch;
+  pendingPatch = null;
+  if (!imported) {
+    match = validateMatch(match, activeSet19.roster);
+    renderDataset();
+    matchChanged();
+    if (workflow === 'augment' && roster.augments.some(({ id }) => id === previous)) openAugment(previous, { useMatch: filtered });
+    else if (generated) generate();
+  }
+  renderPatchStatus();
+}
+
+function refreshGamePatch(force = false) {
+  if (patchRequest || (!force && Date.now() - lastPatchCheck < patchCheckInterval)) return;
+  lastPatchCheck = Date.now();
+  const button = byId('check-patch');
+  button.disabled = true;
+  if (force) renderPatchStatus('Đang kiểm tra cập nhật…');
+  patchRequest = checkPatch(pendingPatch ?? activeSet19)
+    .then(({ manifest, dataset, retry }) => {
+      const previous = officialPatch?.gamePatch ?? bundledPatch.patch;
+      if (comparePatches(manifest.gamePatch, previous) < 0) return;
+      officialPatch = manifest;
+      if (dataset) pendingPatch = dataset;
+      try { savePatchCache(localStorage, manifest, pendingPatch ?? activeSet19); } catch { /* Storage may be disabled. */ }
+      applyPendingPatch();
+      const message = retry ? 'Dữ liệu mới đang đồng bộ' : pendingPatch ? 'Sẽ áp dụng sau khi đóng cửa sổ' :
+        force && comparePatches(manifest.gamePatch, activeSet19.patch) === 0 ? 'Đã kiểm tra' : '';
+      renderPatchStatus(message || undefined);
+      refreshMeta();
+    })
+    .catch(() => renderPatchStatus(force ? 'Chưa kết nối được nguồn cập nhật' : undefined))
+    .finally(() => { patchRequest = null; button.disabled = false; });
+}
+
 function refreshMeta() {
   if (roster.portraitSet !== 'tft-set-19') return;
+  snapshotRequest ??= import('./meta-snapshot.json').then(({ default: data }) => {
+    if (metaData) return;
+    metaData = data;
+    if (roster.portraitSet !== 'tft-set-19') return;
+    meta = parseMeta(metaData, roster, metaSupplement);
+    updateMetaResults();
+  }).catch(() => {
+    snapshotRequest = null;
+    if (viewedAugment) renderAugmentBuilds();
+  });
   supplementRequest ??= import('./meta-supplement.json').then(({ default: data }) => {
     metaSupplement = data;
-    if (roster.portraitSet !== 'tft-set-19') return;
+    if (!metaData || roster.portraitSet !== 'tft-set-19') return;
     meta = parseMeta(metaData, roster, metaSupplement);
     updateMetaResults();
   }).catch(() => { supplementRequest = null; });
@@ -1426,7 +1525,8 @@ function refreshMeta() {
     .then((data) => {
       if (roster.portraitSet !== 'tft-set-19') return;
       const updated = parseMeta(data, roster, metaSupplement);
-      if (updated && (!meta || Date.parse(updated.updated) >= Date.parse(meta.updated))) {
+      const order = meta && updated ? comparePatches(updated.patch, meta.patch) : 0;
+      if (updated && (!meta || order > 0 || (order !== null && order === 0 && Date.parse(updated.updated) >= Date.parse(meta.updated)))) {
         meta = updated;
         metaData = data;
         liveMeta = true;
@@ -1465,8 +1565,8 @@ function openAugment(id, { useMatch = false } = {}) {
   renderMetaSizes();
   renderMetaOrigins();
   for (const option of augmentOptions.querySelectorAll('button')) option.setAttribute('aria-pressed', id === option.dataset.augment);
-  renderAugmentBuilds({ showResults: true });
   refreshMeta();
+  renderAugmentBuilds({ showResults: true });
 }
 
 byId('meta-size').addEventListener('change', () => renderAugmentBuilds());
@@ -1636,24 +1736,30 @@ rosterFile.addEventListener('change', async () => {
 });
 byId('use-set19').addEventListener('click', () => {
   imported = null;
-  match = starterMatch(set19Roster);
+  match = starterMatch(activeSet19.roster);
   notify('');
   renderDataset();
   matchChanged();
 });
 byId('download-set19').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(set19Snapshot, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(activeSet19.snapshot, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = make('a');
   link.href = url;
-  link.download = `TFT-Nexus-v${version}-Set19-19.1.json`;
+  link.download = `TFT-Nexus-v${version}-Set19-${activeSet19.patch}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 byId('app-version').textContent = `v${version}`;
+byId('check-patch').addEventListener('click', () => refreshGamePatch(true));
+window.addEventListener('online', () => refreshGamePatch(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshGamePatch(); });
+document.addEventListener('close', () => setTimeout(applyPendingPatch), true);
+window.setInterval(() => { if (!document.hidden) refreshGamePatch(); }, patchCheckInterval);
 renderDataset();
 matchChanged();
+refreshGamePatch();
 if (workflow !== 'augment') refreshMeta();
 const incompleteAugments = workflow === 'augment' && resolveAugmentEmblems(roster,
   resolveAugments(roster, match.augmentIds), match.augmentEmblems).missing;

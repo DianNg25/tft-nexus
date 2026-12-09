@@ -22,7 +22,7 @@
       "levels": {}
     },
     "synthwave": {
-      "description": "Ở 35% Máu, nhận Lá Chắn trong 6 giây tương đương với 50% lượng Hồi Máu và Lá Chắn nhận được trong giao tranh này.",
+      "description": "Ở 35% Máu, nhận Lá Chắn trong 4 giây tương đương với 40% lượng Hồi Máu và Lá Chắn nhận được trong giao tranh này.",
       "levels": {}
     },
     "melodic-heart": {
@@ -186,15 +186,15 @@
       "description": "Mở Bàn Phối Nhạc Illbeats để phân bổ Decibel. Tướng Illbeats nhận các chỉ số khác nhau tùy theo bản phối của bạn. Đội của bạn nhận 50% của bản phối.",
       "levels": {
         "2": "10 Decibel",
-        "3": "15 Decibel",
-        "4": "18 Decibel. Bản phối sẽ mạnh hơn 65%."
+        "3": "16 Decibel",
+        "4": "18 Decibel. Bản phối sẽ mạnh hơn 50%."
       }
     },
     "ionic-spark": {
       "description": "Người hâm mộ cổ vũ các thành viên Ionic Spark bằng cách tặng quà mỗi 4 giây. Các thành viên Ionic Spark nhận thêm Máu.",
       "levels": {
         "3": "100 Máu. Những lá thư giúp hồi 2% Máu và cho thêm 7% Tốc Độ Đánh",
-        "5": "225 Máu. Những món quà được cá nhân hóa, cho 22% Sức Mạnh Công Kích hoặc 22% Sức Mạnh Phép Thuật",
+        "5": "225 Máu. Những món quà được cá nhân hóa, cho 25% Sức Mạnh Công Kích hoặc 25% Sức Mạnh Phép Thuật",
         "7": "400 Máu. Sau mỗi 2 giao tranh người chơi, nhận vàng và 1 vật phẩm tiêu thụ!",
         "10": "Người hâm mộ tràn lên sân khấu!"
       }
@@ -218,7 +218,7 @@
     "k-da": {
       "description": "Các tướng K/DA phát hành bài hát mới dựa trên tổng cấp sao của họ. Khi bắt đầu giao tranh và sau 8 giây, họ nhận sức mạnh với mỗi bài hát của mình.",
       "levels": {
-        "3": "POP/STARS: Kỹ Năng tiêu hao ít hơn 10% Năng Lượng.",
+        "3": "POP/STARS: Kỹ Năng tiêu hao ít hơn 8% Năng Lượng.",
         "5": "DRUM GO DUM: 12% Máu Lá chắn trong 8 giây.",
         "7": "VILLAIN: 45% Tốc Độ Đánh giảm dần theo thời gian trong 8 giây.",
         "10": "I'LL SHOW YOU: Cường hóa tất cả hiệu ứng trước đó thêm 25%.",
@@ -251,8 +251,8 @@
       "description": "Các thành viên Pentakill nhận Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.\n\nMột số kẻ địch đầu tiên tụt xuống dưới 10% Máu sẽ bị hành quyết và triệu hồi 1 ma sương đồng minh thế chỗ.",
       "levels": {
         "3": "15% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 2 kẻ địch",
-        "5": "30% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 3 kẻ địch",
-        "7": "35% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 4 kẻ địch. Kẻ địch đầu tiên bị hạ gục thay vào đó sẽ triệu hồi Nữ Kỵ Sĩ Thép.\n\nKim Cương\n35% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. MA SƯƠNG XÂU XÉ!!!!!!!"
+        "5": "35% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 3 kẻ địch",
+        "7": "40% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 4 kẻ địch. Kẻ địch đầu tiên bị hạ gục thay vào đó sẽ triệu hồi Nữ Kỵ Sĩ Thép.\n\nKim Cương\n40% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. MA SƯƠNG XÂU XÉ!!!!!!!"
       }
     },
     "prodigy": {

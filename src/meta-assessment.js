@@ -1,5 +1,6 @@
 import { boardColumns, suggestPositions } from './positioning.js';
 import { damageItemCount, defensiveGear } from './item-roles.js';
+import { assessCombat, compatibleDamageGear } from './combat.js';
 
 // These Set 19 augments change a tank's spell and combat role. Annie also uses Tibbers.
 const heroForms = {
@@ -56,50 +57,33 @@ export function assessMetaBuild(build, members, meta, augments, roster) {
   const formationUnits = members.map((unit) => transformations.has(unit.id) ? { ...unit, role: 'carry' } : unit);
   const formationTanks = build.tanks.filter((id) => !transformations.has(id));
   const cells = suggestPositions(formationUnits, { build: { ...build, tanks: formationTanks, positions }, melee, exactBuild: true });
-  const front = [];
-  const back = [];
-  const close = [];
-  for (const unit of formationUnits) {
-    const { id, role, cost } = unit;
+  const items = new Map();
+  const combatUnits = formationUnits.map((unit) => {
+    const { id } = unit;
     const row = Math.floor(cells.indexOf(id) / boardColumns);
     const observedGear = build.gear.get(id);
     const gear = observedGear ?? meta.bestGear.get(id) ?? [];
-    const stars = build.stars.get(id) ?? 2;
-    const power = 0.55 + cost * 0.12 + (stars - 2) * 0.26;
-    const recordedCarry = build.carries.includes(id) || transformations.has(id);
-    const recordedTank = formationTanks.includes(id);
-    const nativeTank = meta.roles.get(id)?.includes('Tank') ?? role === 'tank';
-    if (row < 2 && (recordedTank || (nativeTank && !transformations.has(id)))) {
-      const items = gear.filter((item) => defensiveGear.has(item)).length;
-      front.push({ id, items, power: power + items * (observedGear ? 0.29 : 0.15) + Number(recordedTank) * 0.15 });
-    }
-    if (recordedCarry || role === 'carry') {
-      const items = damageItemCount(gear);
-      const grade = power + items * (observedGear ? 0.36 : 0.19) + Number(recordedCarry) * 0.45 +
-        Number(build.requiredAugments.some(({ focusChampion }) => focusChampion === id)) * 0.24;
-      const target = melee.has(id) ? close : back;
-      target.push({ id, power: grade * (target === back && row < 2 ? 0.55 : 1), exposed: target === back && row < 2 });
-    }
-  }
-  for (const group of [front, back, close]) group.sort((a, b) => b.power - a.power);
-
-  const depth = (group, weights) => weights.reduce((sum, weight, index) => sum + (group[index]?.power ?? 0) * weight, 0);
-  const protection = depth(front, [1, 0.7, 0.38, 0.18]);
-  const ranged = depth(back, [1, 0.58, 0.26]);
-  const meleeDamage = depth(close, [1, 0.58, 0.26]);
-  // Take the stronger damage plan and credit a secondary source without requiring a ranged carry.
-  const damage = Math.max(ranged, meleeDamage * 0.96) + Math.min(ranged, meleeDamage) * 0.28;
-  const sizeScale = Math.min(1, members.length / 8);
-  const defenseRating = Math.min(1, protection / (3.1 * sizeScale));
-  const damageRating = Math.min(1, damage / (2.8 * sizeScale));
+    const transformed = transformations.has(id);
+    const nativeTank = unit.role === 'tank' || meta.roles.get(id)?.includes('Tank');
+    const role = transformed ? 'carry' : nativeTank || formationTanks.includes(id) ? 'tank' :
+      unit.role === 'carry' || build.carries.includes(id) ? 'carry' : unit.role;
+    const magic = transformed ? !['olaf', 'renekton'].includes(id) : meta.magic.has(id);
+    const detail = { ...unit, role, magic, stars: build.stars.get(id) ?? 2, melee: melee.has(id),
+      exposed: row < 2 && !melee.has(id), outOfFront: row >= 2 };
+    const weight = observedGear ? 1 : 0.65;
+    items.set(id, { damage: damageItemCount(gear.filter((item) => compatibleDamageGear(detail, item))) * weight,
+      defense: gear.filter((item) => defensiveGear.has(item)).length * weight });
+    return detail;
+  });
+  const review = assessCombat(combatUnits, { size: build.slots ?? members.length, items });
   const effectItems = new Set(members.flatMap(({ id }) => build.gear.get(id) ?? []));
   const utility = [
     { effect: 'Giảm hồi máu', items: ['Red Buff', 'Morellonomicon', 'Sunfire Cape'] },
     { effect: 'Giảm giáp', items: ['Last Whisper', 'Evenshroud'] },
     { effect: 'Giảm kháng phép', items: ['Ionic Spark', 'Void Staff'] },
   ].filter(({ items }) => items.some((name) => effectItems.has(name))).map(({ effect }) => effect);
-  const score = 1.5 * Math.min(damageRating, defenseRating) + 0.54 * damageRating + 0.54 * defenseRating + 0.07 * utility.length;
-  return { front, back, close, defenseRating, rangedRating: Math.min(1, ranged / (2.8 * sizeScale)), damageRating, utility, score, cells,
-    formationUnits, carries: [...back, ...close].sort((a, b) => b.power - a.power).slice(0, 2).map(({ id }) => id),
-    tanks: front.slice(0, 2).map(({ id }) => id) };
+  const { defenseRating, damageRating, rangedRating } = review.withItems;
+  return { ...review, back: review.ranged, close: review.melee, defenseRating, damageRating, rangedRating,
+    score: review.score + 0.08 * utility.length,
+    utility, cells, formationUnits };
 }

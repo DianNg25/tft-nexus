@@ -1,3 +1,5 @@
+import { assessCombat } from './combat.js';
+
 export function emblemImpact(thresholds, native, equipped) {
   const before = thresholds.findLastIndex((step) => step <= native);
   const after = thresholds.findLastIndex((step) => step <= native + equipped);
@@ -42,23 +44,14 @@ export function carrierReason(trait, unit) {
 export function reviewEmblemCombat(members, level, holders) {
   const load = new Map();
   for (const { champion } of holders) load.set(champion, (load.get(champion) ?? 0) + 1);
-  const tanks = [];
-  const ranged = [];
-  const melee = [];
+  const unarmed = assessCombat(members, { size: level });
+  const items = new Map();
   for (const unit of members) {
     const slots = 3 - (load.get(unit.id) ?? 0);
-    const base = 0.61 + unit.cost * 0.17;
-    if (unit.role === 'tank') tanks.push({ id: unit.id, power: base + Math.min(slots, unit.tankItems) * 0.18 });
-    if (unit.role === 'carry') {
-      (unit.melee ? melee : ranged).push({ id: unit.id, power: base + Math.min(slots, unit.damageItems) * 0.22 });
-    }
+    const defense = unarmed.tanks.includes(unit.id) ? Math.min(slots, unit.tankItems || 2) : 0;
+    const damage = unarmed.carries.includes(unit.id) ? Math.min(slots, unit.damageItems || 2) : 0;
+    items.set(unit.id, { defense, damage });
   }
-  for (const group of [tanks, ranged, melee]) group.sort((a, b) => b.power - a.power);
-  const carries = [...ranged, ...melee].sort((a, b) => b.power - a.power);
-  const frontline = tanks.length >= (level >= 5 ? 2 : 1);
-  const damage = carries.length >= 1;
-  const strength = (group) => (group[0]?.power ?? 0) + (group[1]?.power ?? 0) * 0.55;
-  const score = Math.min(strength(tanks), strength(carries)) * 1.7 + strength(tanks) * 0.45 + strength(carries) * 0.55;
-  const leading = (group) => group.slice(0, 2).map(({ id }) => id);
-  return { frontline, damage, tanks: leading(tanks), carries: leading(carries), ranged: leading(ranged), melee: leading(melee), score };
+  const review = assessCombat(members, { size: level, items });
+  return { ...review, ranged: review.ranged.slice(0, 2).map(({ id }) => id), melee: review.melee.slice(0, 2).map(({ id }) => id) };
 }

@@ -93,15 +93,7 @@ def breakpoint_effects(record, trait, curves):
     return {step: '\n\n'.join(parts) for step, parts in groups.items()}
 
 
-def main():
-    if len(sys.argv) > 1:
-        english, vietnamese = json.loads(Path(sys.argv[1]).read_text())
-        units = json.loads(Path(sys.argv[2]).read_text())[1] if len(sys.argv) > 2 else []
-    else:
-        en, vi = [json.loads(subprocess.check_output(['curl', '-fsSL', '--max-time', '35', LOOKUP.format(locale)]))
-                  for locale in ('en_us', 'vi_vn')]
-        english, vietnamese, units = en['traits'], vi['traits'], vi['units']
-    roster = json.loads((ROOT / 'desktop/release-data/TFT-Nexus-Set19-19.1.json').read_text())['traits']
+def profiles_for(roster, english, vietnamese, units):
     english_ids = {entry['name']: entry['apiName'] for entry in english}
     localized = {entry['apiName']: entry for entry in vietnamese}
     profiles = {}
@@ -120,7 +112,19 @@ def main():
         if not description and not levels:
             raise ValueError(f"Missing tooltip for {trait['id']}")
         profiles[trait['id']] = {'description': description, 'levels': levels}
-    output = {'source': LOOKUP.format('vi_vn'), 'traits': profiles}
+    return profiles
+
+
+def main():
+    if len(sys.argv) > 1:
+        english, vietnamese = json.loads(Path(sys.argv[1]).read_text())
+        units = json.loads(Path(sys.argv[2]).read_text())[1] if len(sys.argv) > 2 else []
+    else:
+        en, vi = [json.loads(subprocess.check_output(['curl', '-fsSL', '--max-time', '35', LOOKUP.format(locale)]))
+                  for locale in ('en_us', 'vi_vn')]
+        english, vietnamese, units = en['traits'], vi['traits'], vi['units']
+    roster = json.loads((ROOT / 'desktop/release-data/TFT-Nexus-Set19-19.1.json').read_text())['traits']
+    output = {'source': LOOKUP.format('vi_vn'), 'traits': profiles_for(roster, english, vietnamese, units)}
     (ROOT / 'src/set19-trait-details.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
 
 

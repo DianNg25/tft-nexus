@@ -5,7 +5,7 @@
 <h1 align="center">TFT Nexus</h1>
 
 <p align="center">
-  Trợ lý đội hình tiếng Việt cho ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · Patch 19.1
+  Trợ lý đội hình tiếng Việt cho ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · Dữ liệu 19.1c
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 | --- | --- |
 | `TFT-Nexus-v<phiên-bản>-Windows-x64.exe` | Mở trực tiếp trên Windows 64-bit. App dùng Microsoft Edge WebView2 và hiện link tải nếu máy thiếu runtime. |
 | `TFT-Nexus-v<phiên-bản>-Offline.html` | Mở bằng trình duyệt trên Windows, macOS hoặc Linux. |
-| `TFT-Nexus-v<phiên-bản>-Set19-19.1.json` | Bộ dữ liệu đi kèm. Mở **Nhập dữ liệu mùa** nếu muốn nhập lại. |
+| `TFT-Nexus-v<phiên-bản>-Set19-<patch>.json` | Bộ dữ liệu đi kèm. Mở **Nhập dữ liệu mùa** nếu muốn nhập lại. |
 
 Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong bản phát hành cung cấp mã kiểm tra cho các tệp tải về. [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases/latest)
 
@@ -55,6 +55,8 @@ Thêm từng mảnh đồ rơi và tướng bạn có, kể cả tướng trên 
 
 ## App xếp đội hình như thế nào?
 
+Bốn tab hiện ước tính sát thương và chống chịu ở hai trường hợp **Chưa có đồ** và **Có đồ**. App xét chỉ số gốc, cấp sao, kỹ năng, vai trò, vị trí và trang bị phù hợp. Các phần trăm là mức thay đổi trong mô hình của app. Tab **Mở trận 2-1** dùng đồ ghép được từ mảnh đã nhập hoặc đồ chắc chắn nhận từ lõi. Trong **Meta theo lõi**, chọn **Nguồn → Tự ghép theo sức mạnh** để dùng bộ tự ghép theo điều kiện trận.
+
 ### Ấn và điều kiện của lõi
 
 App so mốc trước và sau khi gắn Ấn. Với Heartsteel, 3 tướng và 1 Ấn vẫn ở mốc 3. Đội hình cần 4 tướng và 1 Ấn để mở mốc 5. App ưu tiên mốc mở thêm, sau đó xét chất lượng tuyến trước và chủ lực. Gợi ý người cầm giả định tướng còn ô đồ và chưa có sẵn tộc/hệ đó.
@@ -63,13 +65,15 @@ Danh mục patch 19.1 có **94 Bạc**, **149 Vàng** và **122 Kim Cương**. B
 
 ### Meta, tuyến trước và chủ lực
 
-App kiểm tra thống kê khi mở phần xem lõi và mỗi 15 phút khi đang xem đội hình. Snapshot patch 19.1 gồm 46 nhóm xếp hạng và 41 nhóm từ mẫu Cao Thủ trở lên ở Tây Âu. Bảng **Nguồn** cho phép xem từng bộ dữ liệu, còn mỗi bài hiển thị dòng thống kê theo mẫu đã dùng. [Nguồn thống kê xếp hạng và Tây Âu](https://github.com/clutch-ai1/claudeTFTmeloo)
+App kiểm tra thống kê khi mở phần xem lõi và mỗi 15 phút khi đang xem đội hình. Bảng **Nguồn** cho phép xem từng bộ dữ liệu, còn mỗi bài hiển thị dòng thống kê theo mẫu đã dùng. Phiên bản trên bảng meta lấy từ nguồn thống kê. [Nguồn thống kê xếp hạng và Tây Âu](https://github.com/clutch-ai1/claudeTFTmeloo)
 
 Snapshot còn có 43 bài cộng đồng Việt được đọc từ mã Mùa 19 trong bảng ngày 09/12/2026. Các bài này hiển thị tier của bảng nguồn. **Meta theo lõi** hiện tối đa 12 phương án cho mỗi bộ lọc. **Mở trận 2-1** hiện tối đa 5 hướng, có thể mở danh sách tướng đầy đủ từ mỗi thẻ. [Thư viện đội hình Việt](https://github.com/dinhquangminh628/doi-hinh-tft-set-19)
 
 App kiểm tra điều kiện lõi tướng, vị trí, trang bị, vai trò tầm xa hoặc cận chiến và chất lượng tuyến trước. Chẳng hạn, mẫu Annie chủ lực với Tibbers yêu cầu lõi **Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu**. Khi có thông tin, app dùng hạng trung bình, tỉ lệ top 4 và số trận ở cấp tương ứng. Các mức **Mạnh**, **Khá** và **Mỏng** là ước tính từ dữ liệu đội hình.
 
 ## Dữ liệu và nguồn ảnh
+
+Dữ liệu mặc định được cập nhật theo đợt cân bằng 8/12 của Riot, gồm các thay đổi như 8% giảm tiêu hao Năng Lượng ở mốc 3 sao K/DA và 35% Sức Mạnh Công Kích, Sức Mạnh Phép Thuật ở mốc 5 Pentakill. App tự kiểm tra dữ liệu Mùa 19 khi mở, khi có mạng trở lại và mỗi 15 phút khi đang dùng. Nếu Riot đã công bố bản mới, app hiển thị tình trạng chờ cho đến khi nguồn dữ liệu phù hợp. Dữ liệu đã tải được lưu để dùng offline. Nút **Kiểm tra cập nhật** và ghi chú Riot nằm cuối trang. [Ghi chú bản vá Riot](https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/)
 
 Snapshot Mùa 19 có **94 tướng**, **49 tộc/hệ** và **22 loại Ấn**. Sona có Collab cố định và chỉ được tính khi lên bàn. K/DA tính mốc theo tổng sao, bộ tính mặc định ước tính mỗi tướng ở 1 sao. Hai dạng Akali dùng chung một suất. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị. [Snapshot mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json)
 

@@ -1,6 +1,7 @@
 import gameData from './set19-game-data.json' with { type: 'json' };
 import { closestBuild } from './meta.js';
 import { defensiveGear, tankGear } from './item-roles.js';
+import { compatibleDamageGear } from './combat.js';
 
 function itemKey(name) {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -33,6 +34,8 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
       for (const [names, source] of candidates) {
         const items = (names ?? []).filter((name) => !/ emblem$/i.test(name))
           .map((name) => itemsByName.get(itemKey(name))).filter(Boolean)
+          .filter((item) => exactBuild || role !== 'Chủ lực' || team.hero?.id === id || !meta?.roles.has(id) ||
+            compatibleDamageGear({ magic: meta.magic.has(id) }, item.en))
           .filter((item) => exactBuild || role !== 'Chống chịu' || defensiveGear.has(item.en)).slice(0, slots);
         if (!items.length) continue;
         used.add(id);

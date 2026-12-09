@@ -317,7 +317,7 @@
     },
     "illaoi": {
       "name": "Tiền Bản Quyền Bom Tấn",
-      "description": "Kích Hoạt: Hồi <health>{0}</health> máu và gây <magic>{1}</magic> sát thương phép trên một đường thẳng dài 2 ô.\n\nNhiệm Vụ: Khi thi triển trong giao tranh người chơi, Illaoi nhận 2 Danh Vọng + 1 cho mỗi 10 vàng bạn đang sở hữu, tối đa 70 vàng. Khi có 185 Danh Vọng, Illaoi đạt chứng nhận Đĩa Bạch Kim, nhận 15% Chống Chịu và thay vào đó tạo ra 1 vàng khi thi triển.",
+      "description": "Kích Hoạt: Hồi <health>{0}</health> máu và gây <magic>{1}</magic> sát thương phép trên một đường thẳng dài 2 ô.\n\nNhiệm Vụ: Khi thi triển trong giao tranh người chơi, Illaoi nhận 3 Danh Vọng + 1 cho mỗi 10 vàng bạn đang sở hữu, tối đa 70 vàng. Khi có 175 Danh Vọng, Illaoi đạt chứng nhận Đĩa Bạch Kim, nhận 15% Chống Chịu và thay vào đó tạo ra 1 vàng khi thi triển.",
       "numbers": [
         [
           "300",
@@ -522,7 +522,7 @@
         [
           "550",
           "825",
-          "1240",
+          "1160",
           "2110"
         ]
       ],
@@ -727,9 +727,9 @@
       "description": "Nội Tại: Cứ mỗi 3 đòn đánh, bắn 3 tên lửa gây <physical>{0}</physical> sát thương vật lý. \n\nKích Hoạt: Nhận 15% Tốc Độ Đánh cho đến hết giao tranh.",
       "numbers": [
         [
-          "39",
-          "59",
-          "95",
+          "41",
+          "62",
+          "100",
           "160"
         ]
       ]
@@ -860,8 +860,8 @@
           "2"
         ],
         [
-          "28",
-          "42",
+          "27",
+          "40",
           "400",
           "680"
         ],
@@ -1019,8 +1019,8 @@
           "2450"
         ],
         [
-          "42",
-          "63",
+          "45",
+          "68",
           "480",
           "800"
         ]
@@ -1150,7 +1150,7 @@
     },
     "vayne": {
       "name": "Thời Khắc Đen Tối Nhất",
-      "description": "Nội Tại: Khi thi triển hoặc khi trúng đòn, nhào lộn và nhận 25% Chống Chịu trong 2 giây. (4 giây hồi chiêu)\n\nKích Hoạt: Nhận sức mạnh hắc ám, cường hóa 3 đòn đánh tiếp theo để gây <physical>{0}</physical> sát thương vật lý + {1} Máu tối đa của mục tiêu dưới dạng sát thương chuẩn.",
+      "description": "Nội Tại: Khi thi triển hoặc khi trúng đòn, nhào lộn và nhận 40% Chống Chịu trong 2 giây. (4 giây hồi chiêu)\n\nKích Hoạt: Nhận sức mạnh hắc ám, cường hóa 3 đòn đánh tiếp theo để gây <physical>{0}</physical> sát thương vật lý + {1} Máu tối đa của mục tiêu dưới dạng sát thương chuẩn.",
       "numbers": [
         [
           "175",
@@ -1172,8 +1172,8 @@
       "description": "Hồi <health>{0}</health> Máu và phóng ra 6 phân thân theo vòng tròn 2 ô rồi nhanh chóng quay lại. Các phân thân đánh cắp 5 Giáp và Kháng Phép từ những kẻ địch chúng đi qua và gây <physical>{1}</physical> sát thương vật lý. Khi phân thân quay lại, Ngộ Không nhận được chỉ số chống chịu đã đánh cắp.",
       "numbers": [
         [
-          "483",
-          "558",
+          "508",
+          "608",
           "2108",
           "2608"
         ],
@@ -1237,7 +1237,7 @@
     },
     "yone": {
       "name": "Hai Mặt",
-      "description": "Nội Tại: Kỹ năng này tỉ lệ với Sức Mạnh Công Kích hoặc Sức Mạnh Phép Thuật, tùy vào chỉ số nào cao hơn. Đòn đánh gây <physical>{0}</physical> sát thương vật lý.\n\nKích Hoạt: Chém liên hoàn vào mục tiêu và tối đa 2 kẻ địch ở gần {1} lần, mỗi lần gây <physical>{2}</physical> sát thương vật lý. Sau loạt tấn công, tung ra một nhát chém cực mạnh gây <physical>{3}</physical> sát thương vật lý lên mục tiêu.\n\nNâng Cấp Heartsteel: Chiêu thức chém thêm 2 lần và bỏ qua 25% Giáp.",
+      "description": "Nội Tại: Kỹ năng này tỉ lệ với Sức Mạnh Công Kích hoặc Sức Mạnh Phép Thuật, tùy vào chỉ số nào cao hơn. Đòn đánh gây <physical>{0}</physical> sát thương vật lý.\n\nKích Hoạt: Chém liên hoàn vào mục tiêu và tối đa 2 kẻ địch ở gần {1} lần, mỗi lần gây <physical>{2}</physical> sát thương vật lý. Sau loạt tấn công, tung ra một nhát chém cực mạnh gây <physical>{3}</physical> sát thương vật lý lên mục tiêu.\n\nNâng Cấp Heartsteel: Chiêu thức chém thêm 2 lần và bỏ qua 30% Giáp.",
       "numbers": [
         [
           "58",
@@ -1252,14 +1252,14 @@
           "30"
         ],
         [
-          "40",
-          "60",
+          "42",
+          "63",
           "350",
           "595"
         ],
         [
-          "185",
-          "280",
+          "235",
+          "350",
           "1500",
           "1500"
         ]
@@ -1353,7 +1353,7 @@
     },
     "akali-td": {
       "name": "Killin' Like Domino",
-      "description": "Nội Tại Mặt B: Sau mỗi 4 lần tham gia hạ gục, nhận {0} Máu Người Chơi. \n\nKích Hoạt: Chém liên tục xuyên qua mục tiêu hiện tại, gây <magic>{1}</magic> sát thương phép, tăng thêm 50% lên tướng Đỡ Đòn. Trong lúc thi triển, nhận 25% Chống Chịu và không thể bị đòn đánh nhắm tới. \n\nSau đó, dịch chuyển tức thời qua mục tiêu và ném một quả bom gây <magic>{2}</magic> sát thương phép chia đều cho tất cả kẻ địch trong phạm vi {3} ô.",
+      "description": "Nội Tại Mặt B: Sau mỗi 4 lần tham gia hạ gục, nhận {0} Máu Người Chơi. \n\nKích Hoạt: Chém liên tục xuyên qua mục tiêu hiện tại, gây <magic>{1}</magic> sát thương phép, tăng thêm 50% lên tướng Đỡ Đòn. Trong lúc thi triển, nhận 30% Chống Chịu và không thể bị đòn đánh nhắm tới. \n\nSau đó, dịch chuyển tức thời qua mục tiêu và ném một quả bom gây <magic>{2}</magic> sát thương phép chia đều cho tất cả kẻ địch trong phạm vi {3} ô.",
       "numbers": [
         [
           "1",
@@ -1362,8 +1362,8 @@
           "10"
         ],
         [
-          "520",
-          "780",
+          "550",
+          "835",
           "9999",
           "20000"
         ],
@@ -1387,8 +1387,8 @@
       "description": "Nội Tại: Nhận một Thăng Hoa Luân sau mỗi 4 đòn đánh, tối đa 15. Đòn đánh gây <physical>{0}</physical> sát thương vật lý cộng thêm với mỗi Thăng Hoa Luân được trang bị. Sau khi thu thập đủ 15, nhận {1} Sức Mạnh Công Kích và tầm đánh vô hạn.\n\nKích Hoạt: Bắn tia sét vào 3 kẻ địch gần nhất gây <physical>{2}</physical> sát thương vật lý, sau đó tách ra thành 16 tia sét gây <physical>{3}</physical> sát thương vật lý lên những kẻ địch mà chúng bay qua. Nhận 75% Tốc Độ Đánh trong 4 giây.\n\nNâng Cấp Heartsteel: Bắt đầu giao tranh với 5 Thăng Hoa Luân được trang bị.",
       "numbers": [
         [
-          "8",
-          "12",
+          "9",
+          "14",
           "200",
           "300"
         ],
@@ -1478,8 +1478,8 @@
           "99999"
         ],
         [
-          "830",
-          "1300",
+          "870",
+          "1375",
           "8000",
           "99999"
         ],
@@ -1528,14 +1528,14 @@
           "99"
         ],
         [
-          "190",
-          "300",
+          "215",
+          "340",
           "10560",
           "10560"
         ],
         [
-          "256,5",
-          "405",
+          "290,25",
+          "459",
           "14256",
           "14256"
         ],
@@ -1546,10 +1546,10 @@
           "10"
         ],
         [
-          "475",
-          "750",
-          "26400",
-          "26400"
+          "483,75",
+          "765",
+          "23760",
+          "23760"
         ]
       ],
       "unlock": "Gây 40 sát thương lên người chơi khi triển khai Xayah."
@@ -1577,8 +1577,8 @@
           "800"
         ],
         [
-          "300",
-          "480",
+          "315",
+          "500",
           "3000",
           "3000"
         ],
@@ -1776,7 +1776,7 @@
     },
     "twisted-fate": {
       "name": "Cortado Biến Số",
-      "description": "Nội Tại: Khi bắt đầu giao tranh, rút 1 lá bài cho mỗi tướng trong cửa hàng. Nếu cửa hàng của bạn đã được làm mới trong vòng này, nhận báu vật dựa trên các lá bài đã rút!\n\nĐơn hoặc Đôi: {0} Vàng\nBộ Ba: Tướng ngẫu nhiên\nTứ Quý: Hộp Bí Ẩn\nNgũ Quý: Hộp Bí Ẩn Hoàng Gia!\n\nKích Hoạt: 5 đòn đánh tiếp theo nhận 100% Tốc Độ Đánh và được thay thế bằng các lá bài gây <magic>{1}</magic> sát thương phép lên mục tiêu và <magic>{2}</magic> sát thương phép lên 2 kẻ địch ở gần.",
+      "description": "Nội Tại: Khi bắt đầu giao tranh, rút 1 lá bài cho mỗi tướng trong cửa hàng. Nếu cửa hàng của bạn đã được làm mới trong vòng này, nhận báu vật dựa trên các lá bài đã rút!\n\nĐơn hoặc Đôi: {0} Vàng\nBộ Ba: Tướng ngẫu nhiên\nTứ Quý: Hộp Bí Ẩn có thể cho 1 tướng 4 vàng và 1 tướng 3 vàng, hoặc 6 vàng\nNgũ Quý: Hộp Bí Ẩn Hoàng Gia!\n\nKích Hoạt: 5 đòn đánh tiếp theo nhận 100% Tốc Độ Đánh và được thay thế bằng các lá bài gây <magic>{1}</magic> sát thương phép lên mục tiêu và <magic>{2}</magic> sát thương phép lên 2 kẻ địch ở gần.",
       "numbers": [
         [
           "1",
@@ -1873,7 +1873,7 @@
     },
     "zeri": {
       "name": "Laser Xuyên Màn Đêm",
-      "description": "Lướt nhanh quanh sân đấu, nhắm 6 tia laser vào mục tiêu hiện tại. Các tia laser bắn liên tiếp, mỗi tia gây <physical>{0}</physical> sát thương vật lý lên kẻ địch trúng phải và bỏ qua 40% Giáp của chúng.",
+      "description": "Lướt nhanh quanh sân đấu, nhắm 6 tia laser vào mục tiêu hiện tại. Các tia laser bắn liên tiếp, mỗi tia gây <physical>{0}</physical> sát thương vật lý lên kẻ địch trúng phải và bỏ qua 35% Giáp của chúng.",
       "numbers": [
         [
           "155",
@@ -1956,14 +1956,14 @@
           "10"
         ],
         [
-          "100",
-          "150",
+          "225",
+          "350",
           "4000",
           "4000"
         ],
         [
-          "215",
-          "325",
+          "200",
+          "300",
           "2600",
           "3400"
         ],
@@ -1981,8 +1981,8 @@
       "description": "Nội Tại: Không thể tấn công, thay vào đó, mỗi 3 giây, nhận {0} Năng Lượng cơ bản, gây <magic>{1}</magic> sát thương phép lên {2} kẻ địch gần nhất, và {3} đồng minh nhận {4} Lá Chắn trong {5} giây. Sona đang trong trạng thái Không Thể Cản Phá.\n\nKích Hoạt: Phóng một đợt sóng âm khắp chiến trường, gây <magic>{6}</magic> sát thương phép chia ra cho mọi kẻ địch và Làm Choáng chúng trong {7} giây. Đồng minh nhận {8} Lá Chắn chia ra cho các đồng minh trong {9} giây.",
       "numbers": [
         [
-          "30",
-          "30",
+          "22",
+          "22",
           "100",
           "100"
         ],

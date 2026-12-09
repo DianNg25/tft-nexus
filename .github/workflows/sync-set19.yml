@@ -1,0 +1,62 @@
+name: Update live TFT patch data
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-set19.yml
+      - scripts/refresh-game-patch.py
+      - scripts/collect-abilities.py
+      - scripts/collect-trait-details.py
+      - scripts/collect-trait-icons.py
+      - src/set19-patch.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tft-nexus-live-set19
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Read official notes and prepare verified game data
+        run: |
+          if git ls-remote --exit-code --heads origin tft-live-set19; then
+            git fetch origin tft-live-set19
+            git worktree add --detach "$RUNNER_TEMP/tft-live-previous" FETCH_HEAD
+          else
+            mkdir -p "$RUNNER_TEMP/tft-live-previous"
+          fi
+          python scripts/refresh-game-patch.py "$RUNNER_TEMP/tft-live-next" "$RUNNER_TEMP/tft-live-previous"
+          node --input-type=module - "$RUNNER_TEMP/tft-live-next" <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { parsePatchManifest, parsePatchDataset } from './src/patch-update.js';
+          const load = (name) => JSON.parse(readFileSync(join(process.argv[2], name), 'utf8'));
+          const manifest = parsePatchManifest(load('manifest.json'));
+          if (!manifest || !parsePatchDataset(load('data.json'), manifest.dataset)) throw new Error('Invalid Set 19 feed.');
+          JS
+      - name: Publish the data feed
+        run: |
+          if git ls-remote --exit-code --heads origin tft-live-set19; then
+            git fetch origin tft-live-set19
+            git switch -C tft-live-set19 FETCH_HEAD
+          else
+            git switch --orphan tft-live-set19
+          fi
+          cp "$RUNNER_TEMP/tft-live-next/"{manifest,data}.json .
+          git add manifest.json data.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update verified TFT Set 19 game data'
+            git push origin HEAD:refs/heads/tft-live-set19
+          fi

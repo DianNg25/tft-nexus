@@ -1,6 +1,7 @@
 import { bonusSlots, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
 import { colladId, isNonUniqueTrait, traitProgress } from './roster.js';
 import { carrierFit, carrierReason, emblemImpact, emblemRole, reviewEmblemCombat } from './emblem-planning.js';
+import { unitCombatPower } from './combat.js';
 
 export const modes = {
   balanced: 'Cân bằng',
@@ -27,6 +28,7 @@ function roleScore(tanks, carries, support, level) {
 export function championSlot({ id, exclusiveGroup }) {
   return exclusiveGroup ? `group:${exclusiveGroup}` : `champion:${id}`;
 }
+export const championSeats = ({ id }) => id === 'baron-nashor' ? 2 : 1;
 
 export function suggestTeams(roster, {
   level, colladIds, lockedIds, unlockedIds = [], augmentIds = [], emblemIds = [], augmentEmblems,
@@ -52,6 +54,9 @@ export function suggestTeams(roster, {
       [...collad].some((id) => !known.get(id)?.colladEligible)) {
     throw new Error('Kiểm tra danh sách Collab và số tướng muốn giữ.');
   }
+  if ([...locked].reduce((sum, id) => sum + championSeats(known.get(id)), 0) > size) {
+    throw new Error('Số ô của tướng muốn giữ vượt quá sức chứa của bàn.');
+  }
 
   const lockedSlots = [...locked].map((id) => championSlot(known.get(id)));
   if (new Set(lockedSlots).size < lockedSlots.length) {
@@ -60,7 +65,7 @@ export function suggestTeams(roster, {
 
   const unlocked = new Set([...unlockedIds, ...locked]);
   const available = roster.champions.filter(({ id, unlockRequired }) => !unlockRequired || unlocked.has(id));
-  if (new Set(available.map(championSlot)).size < size) {
+  if (new Set(available.map(championSlot)).size + Number(available.some(({ id }) => id === 'baron-nashor')) < size) {
     throw new Error('Chưa đủ tướng khả dụng cho cấp này. Hãy kiểm tra danh sách tướng đã mở khóa.');
   }
 
@@ -115,8 +120,10 @@ export function suggestTeams(roster, {
     const focusScore = augments.reduce((score, augment) =>
       score + (augment.focusChampion === champion.id ? 16 : 0) +
         (augment.focusCost === champion.cost ? 2 : 0), 0);
+    const stars = champion.cost <= 2 || (level >= 7 && champion.cost <= 3) ? 2 : 1;
+    const power = unitCombatPower(champion, stars);
     return {
-      ...champion, index, slot: championSlot(champion), focusScore,
+      ...champion, index, slot: championSlot(champion), seats: championSeats(champion), stars, power, focusScore,
       magic: magic.has(champion.id), melee: melee.has(champion.id),
       caster: gear.get(champion.id)?.caster ?? false,
       tankItems: gear.get(champion.id)?.tankItems ?? 0, damageItems: gear.get(champion.id)?.damageItems ?? 0,
@@ -135,7 +142,7 @@ export function suggestTeams(roster, {
   }));
 
   function possibleEmblems(team, boardSize) {
-    const remaining = boardSize - team.indices.length;
+    const remaining = boardSize - team.seats;
     const slots = team.indices.map((index) => candidates[index].slot);
     let types = 0;
     let depth = 0;
@@ -209,6 +216,9 @@ export function suggestTeams(roster, {
     const carries = team.carries + Number(champion.role === 'carry');
     const support = team.support + Number(champion.role === 'support');
     const cost = team.cost + champion.cost;
+    const seats = team.seats + champion.seats;
+    const strongestTank = Math.max(team.strongestTank, champion.role === 'tank' ? champion.power.defense : 0);
+    const strongestCarry = Math.max(team.strongestCarry, champion.role === 'carry' ? champion.power.damage : 0);
     const indices = [...team.indices, champion.index].sort((a, b) => a - b);
     const epic = team.epic + Number(champion.cost === 4 && !locked.has(champion.id));
     const legendary = team.legendary + Number(champion.cost > 4 && !locked.has(champion.id));
@@ -218,10 +228,11 @@ export function suggestTeams(roster, {
     const rarity = manual ? shopPenalty(level + Number(indices.length > size), epic, legendary) : 0;
 
     return {
-      indices, counts, tanks, carries, support, cost, synergy, focus, compatible, holderFit, epic, legendary,
+      indices, counts, tanks, carries, support, cost, seats, strongestTank, strongestCarry, synergy, focus, compatible, holderFit, epic, legendary,
       referenceCounts, metaAffinity, nearestReference,
       openCollabSlots: team.openCollabSlots - Number(collabSlots.has(champion.slot)),
-      score: metaAffinity + focus + synergy + roles + balance + holderFit - cost * costPenalty - rarity,
+      score: metaAffinity * 0.38 + focus + synergy + roles + balance + holderFit +
+        2.1 * Math.min(strongestTank, strongestCarry) + strongestTank + strongestCarry - cost * costPenalty - rarity,
     };
   }
 
@@ -234,7 +245,7 @@ export function suggestTeams(roster, {
     const desiredTanks = boardSize >= 5 ? 2 : 1;
     return teams.map((team) => {
       const missingRoles = Math.max(0, desiredTanks - team.tanks) + Number(team.carries === 0);
-      const ready = missingRoles <= boardSize - team.indices.length;
+      const ready = missingRoles <= boardSize - team.seats;
       return { team, ...possibleEmblems(team, boardSize), ready };
     }).sort((a, b) => b.types - a.types || Number(b.ready) - Number(a.ready) || b.depth - a.depth || compare(a.team, b.team))
       .map(({ team }) => team);
@@ -242,7 +253,7 @@ export function suggestTeams(roster, {
 
   const empty = {
     indices: [], counts: new Uint8Array(roster.traits.length), tanks: 0, carries: 0,
-    support: 0, cost: 0, synergy: 0, focus: 0, score: 0,
+    support: 0, cost: 0, seats: 0, strongestTank: 0, strongestCarry: 0, synergy: 0, focus: 0, score: 0,
     compatible: new Uint8Array(roster.traits.length), holderFit: 0, epic: 0, legendary: 0,
     referenceCounts: new Uint8Array(references.length), metaAffinity: 0, nearestReference: -1,
     openCollabSlots: collabSlots.size,
@@ -251,8 +262,9 @@ export function suggestTeams(roster, {
   let beam = [seed];
 
   function possibleCollab(team) {
-    const possibleNative = team.counts[collabIndex] + Math.min(team.openCollabSlots, size - team.indices.length);
-    return effectiveCount(collabIndex, possibleNative, size);
+    const availableSeats = size - team.seats;
+    const possibleNative = team.counts[collabIndex] + Math.min(team.openCollabSlots, availableSeats);
+    return effectiveCount(collabIndex, possibleNative, team.indices.length + availableSeats);
   }
 
   let target = 0;
@@ -263,11 +275,15 @@ export function suggestTeams(roster, {
   }
 
   // A bounded search keeps interactive response times usable for full-size rosters.
-  for (let filled = locked.size; filled < size; filled += 1) {
+  for (let filled = seed.seats; filled < size; filled += 1) {
     const next = new Map();
     for (const team of beam) {
+      if (team.seats === size) {
+        next.set(team.indices.join(','), team);
+        continue;
+      }
       for (const champion of candidates) {
-        if (!canAdd(team, champion)) continue;
+        if (team.seats + champion.seats > size || !canAdd(team, champion)) continue;
         const expanded = addChampion(team, champion);
         // Keep space for a reachable Collab breakpoint even when other traits score higher at this step.
         if (target && possibleCollab(expanded) < target) continue;
@@ -296,14 +312,17 @@ export function suggestTeams(roster, {
     }
   }
 
-  if (manual) {
+  beam = beam.filter(({ seats }) => seats === size);
+  if (beam.length) {
     const ranked = beam.map((team) => {
       const holders = emblemHolders(team);
       const plan = describeEmblems(team, holders);
       const review = reviewEmblemCombat(team.indices.map((index) => candidates[index]), level, holders);
       return { team, activated: plan.filter(({ gain }) => gain).length, depth: plan.reduce((sum, { gain, tier }) => sum + (gain ? tier : 0), 0),
-        roles: Number(review.frontline) + Number(review.damage), score: team.score + review.score * 2.8 };
-    }).sort((a, b) => b.activated - a.activated || b.roles - a.roles || b.depth - a.depth || b.score - a.score || compare(a.team, b.team));
+        roles: Number(review.frontline) + Number(review.damage), score: team.score + review.score * 3.2 };
+    }).sort((a, b) => b.activated - a.activated ||
+      (mode === 'collad' && !ensureCollab ? b.team.counts[collabIndex] - a.team.counts[collabIndex] : 0) ||
+      b.roles - a.roles || b.depth - a.depth || b.score - a.score || compare(a.team, b.team));
     beam = ranked.filter(({ activated }) => activated === ranked[0].activated).map(({ team }) => team);
   }
 
@@ -371,7 +390,7 @@ export function suggestTeams(roster, {
     for (const { trait } of holders) unusedEmblems.splice(unusedEmblems.indexOf(trait), 1);
     const reference = references[team.nearestReference];
     const expansions = level < roster.maxLevel ? candidates
-      .filter((champion) => canAdd(team, champion))
+      .filter((champion) => champion.seats === 1 && canAdd(team, champion))
       .map((champion) => ({ champion, expanded: addChampion(team, champion) })) : [];
     const nextTeam = manual ? rankEmblemPaths(expansions.map(({ expanded }) => expanded), size + 1)[0] : null;
     const upgrade = manual ? expansions.find(({ expanded }) => nextTeam === expanded)
@@ -383,7 +402,8 @@ export function suggestTeams(roster, {
       traits,
       cost: team.cost,
       emblemHolders: holders,
-      ...(manual ? { emblemPlan: describeEmblems(team, holders), combat: reviewEmblemCombat(team.indices.map((index) => candidates[index]), level, holders) } : {}),
+      ...(manual ? { emblemPlan: describeEmblems(team, holders) } : {}),
+      combat: reviewEmblemCombat(team.indices.map((index) => candidates[index]), size, holders),
       unusedEmblems,
       metaReference: reference ? {
         name: reference.name, shared: team.referenceCounts[team.nearestReference],

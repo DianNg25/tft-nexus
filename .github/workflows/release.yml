@@ -68,6 +68,9 @@ jobs:
           for data in desktop/release-data/*.json; do
             file="${data##*/}"
             suffix="${file#TFT-Nexus-}"
+            if [[ "$suffix" == Set19-*.json ]]; then
+              suffix="Set19-$(node -p 'require("./src/set19-patch.json").patch').json"
+            fi
             cp "$data" "release-files/$name-$suffix"
           done
           cp dist-desktop/TFT-Nexus-Windows-x64.exe "release-files/$name-Windows-x64.exe"

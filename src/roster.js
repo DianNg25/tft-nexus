@@ -24,6 +24,17 @@ function validThresholds(thresholds, maxCount) {
     );
 }
 
+const combatLimits = {
+  health: [1, 12000], armor: [0, 500], magicResist: [0, 500], attackDamage: [0, 500],
+  attackSpeed: [0.1, 5], mana: [0, 500], startMana: [0, 500], spell: [0, 2000],
+};
+
+function combatStats(data) {
+  if (!data || !Object.entries(combatLimits).every(([key, [min, max]]) =>
+    Number.isFinite(data[key]) && data[key] >= min && data[key] <= max)) return undefined;
+  return Object.fromEntries(Object.keys(combatLimits).map((key) => [key, data[key]]));
+}
+
 export function collabMembers(roster, selectedIds) {
   const fixedIds = roster.champions.filter(({ traits }) => traits.includes(colladId)).map(({ id }) => id);
   return new Set([...fixedIds, ...selectedIds]);
@@ -100,6 +111,7 @@ export function parseRoster(data) {
     }
 
     championIds.add(champion.id);
+    const combat = combatStats(champion.combat);
     return {
       id: champion.id,
       name: champion.name.trim(),
@@ -109,6 +121,7 @@ export function parseRoster(data) {
       colladEligible: !champion.traits.includes(colladId) && (champion.colladEligible ?? true),
       unlockRequired: champion.unlockRequired ?? false,
       ...(champion.exclusiveGroup ? { exclusiveGroup: champion.exclusiveGroup } : {}),
+      ...(combat ? { combat } : {}),
     };
   });
 

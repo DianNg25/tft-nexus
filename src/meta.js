@@ -4,6 +4,7 @@ import { bonusSlots, resolveAugmentEmblems, resolveAugments, traitLadderTarget }
 import { isNonUniqueTrait, traitProgress } from './roster.js';
 import { emblemImpact } from './emblem-planning.js';
 import { damageItemCount, defensiveGear } from './item-roles.js';
+import { compatibleDamageGear } from './combat.js';
 
 export const metaSource = 'https://raw.githubusercontent.com/clutch-ai1/claudeTFTmeloo/HEAD/docs/data.json';
 export const metaProject = 'https://github.com/clutch-ai1/claudeTFTmeloo';
@@ -233,8 +234,8 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0, match, ch
       const missingUnlocks = members.filter(({ id, unlockRequired }) => unlockRequired && !unlocked.has(id)).map(({ id }) => id);
       const cost = members.reduce((sum, { cost }) => sum + cost, 0);
       const ladderScore = ladder ? 0.55 * normalTraits - 1.5 * Math.max(0, ladder - normalTraits) : 0;
-      const score = fit + assessment.score + evidence + strength + emblemGains * 1.6 + ladderScore +
-        (build.top4 === undefined ? 0 : (build.top4 - 0.5) * top4Weight) + Math.min(7, synergies) * 0.10 -
+      const score = fit + assessment.score * 1.28 + evidence * 0.7 + strength * 0.78 + emblemGains * 1.6 + ladderScore +
+        (build.top4 === undefined ? 0 : (build.top4 - 0.5) * top4Weight * 0.78) + Math.min(7, synergies) * 0.10 -
         missingUnlocks.length * 0.24 - (match ? Math.max(0, cost - size * 3) * 0.06 : 0);
       return { ...build, fit, assessment, traits, emblemHolders, emblemGains, ladder, normalTraits, missingUnlocks, cost, score, augmentGames: measured?.games };
     })
@@ -298,7 +299,8 @@ export function emblemUnitGear(meta) {
   const ids = new Set([...meta.roles.keys(), ...meta.bestGear.keys()]);
   return [...ids].map((id) => {
     const items = meta.bestGear.get(id) ?? [];
-    return { id, damageItems: damageItemCount(items), caster: Boolean(meta.roles.get(id)?.includes('Caster')),
+    return { id, damageItems: damageItemCount(items.filter((item) => compatibleDamageGear({ magic: meta.magic.has(id) }, item))),
+      caster: Boolean(meta.roles.get(id)?.includes('Caster')),
       tankItems: items.filter((item) => defensiveGear.has(item)).length };
   });
 }

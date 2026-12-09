@@ -5,7 +5,7 @@ import { boardColumns, boardRows } from './positioning.js';
 import { metaOrigins } from './meta.js';
 
 export function createOpeningView({ byId, make, normalized, championMark, augmentIcon, traitChip, traitIcon,
-  hideDetailsIn, active, getContext, saveOpening }) {
+  hideDetailsIn, renderCombatReview, active, getContext, saveOpening }) {
   const results = byId('opening-results');
   const owned = byId('opening-owned');
   const offered = byId('opening-offered');
@@ -341,6 +341,7 @@ export function createOpeningView({ byId, make, normalized, championMark, augmen
       } else {
         board.append(make('p', 'opening-note', 'Thêm tướng đã mua hoặc đang trên hàng chờ để xem cách xếp bàn.'));
       }
+      if (plan.units.length) board.append(renderCombatReview(plan.combat, 'Với đồ xếp ở 2-1'));
       board.append(stackedItems(plan));
       pivot.replaceChildren(directions(plan, meta?.patch, liveMeta));
     }
