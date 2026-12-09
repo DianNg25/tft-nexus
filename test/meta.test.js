@@ -68,13 +68,14 @@ test('account for both combat roles, including a melee carry without a ranged ca
 
 test('filter by the selected hero, open slots, retained units and unlocks using the level-specific sample', () => {
   const augment = getAugment('axe-crescendo');
-  const data = parseMeta({ ...snapshot, comps: [snapshot.comps.find(({ name }) => name === 'Juggernaut Olaf')] }, roster);
+  const sample = snapshot.comps.find(({ name }) => name === 'Juggernaut Olaf');
+  const data = parseMeta({ ...snapshot, comps: [sample] }, roster);
   const settings = { level: 7, augmentIds: [augment.id], lockedIds: ['olaf'], unlockedIds: [] };
   assert.deepEqual(buildsForAugment(data, roster, augment, 0, settings), []);
   const [build] = buildsForAugment(data, roster, augment, 0, { ...settings, unlockedIds: ['zac'] });
   assert.equal(build.level, 7);
   assert.equal(build.champions.length, 7);
-  assert.equal(build.games, 429);
+  assert.equal(build.games, sample.opts[7][0].n);
   assert.equal(build.top4, undefined);
   assert.equal(build.assessment.back[0].id, 'olaf');
   assert.deepEqual(buildsForAugment(data, roster, augment, 0, { ...settings, lockedIds: ['ahri'], unlockedIds: ['zac'] }), []);

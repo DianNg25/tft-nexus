@@ -44,8 +44,8 @@ export function recommendEquipment(roster, team, meta, exactBuild) {
 
   const byRole = (role) => ranked.filter((champion) => champion.role === role).map(({ id }) => id);
   const referenceRole = (ids, role) => (ids ?? []).filter((id) => exactBuild || known.get(id)?.role === role);
-  addGroup(exactBuild?.assessment?.carries ?? [...referenceRole(match?.carries, 'carry'), ...byRole('carry')], 'Chủ lực');
-  addGroup(exactBuild?.assessment?.tanks ?? [...referenceRole(match?.tanks, 'tank'), ...byRole('tank')], 'Chống chịu', tankGear);
+  addGroup(exactBuild?.assessment?.carries ?? team.combat?.carries ?? [...referenceRole(match?.carries, 'carry'), ...byRole('carry')], 'Chủ lực');
+  addGroup(exactBuild?.assessment?.tanks ?? team.combat?.tanks ?? [...referenceRole(match?.tanks, 'tank'), ...byRole('tank')], 'Chống chịu', tankGear);
   if (!result.length) addGroup(byRole('support'), 'Hỗ trợ');
   return result;
 }

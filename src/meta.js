@@ -2,6 +2,8 @@ import { boardColumns, boardRows } from './positioning.js';
 import { assessMetaBuild, heroAugmentForm, heroAugmentUnlocks, heroDependencies } from './meta-assessment.js';
 import { bonusSlots, resolveAugmentEmblems, resolveAugments, traitLadderTarget } from './augments.js';
 import { isNonUniqueTrait, traitProgress } from './roster.js';
+import { emblemImpact } from './emblem-planning.js';
+import { damageItemCount, defensiveGear } from './item-roles.js';
 
 export const metaSource = 'https://raw.githubusercontent.com/clutch-ai1/claudeTFTmeloo/HEAD/docs/data.json';
 export const metaProject = 'https://github.com/clutch-ai1/claudeTFTmeloo';
@@ -220,17 +222,35 @@ export function emblemReferences(meta, roster, emblemIds, level, unlockedIds) {
     .map((champion) => [champion.id, champion]));
   const emblems = new Map();
   for (const id of emblemIds) emblems.set(id, (emblems.get(id) ?? 0) + 1);
-  return meta.comps.map(({ name, champions, avg, games }) => {
-    const members = champions.filter((id) => available.has(id));
-    let fit = 0;
-    for (const [id, quantity] of emblems) {
-      const count = members.filter((champion) => available.get(champion).traits.includes(id)).length;
-      const total = Math.min(level, count + Math.min(quantity, members.length - count));
-      fit += traits.get(id).thresholds.filter((step) => step <= total).length;
-    }
-    return { name, champions: members, total: champions.length, avg, games, fit };
-  }).filter(({ champions, fit }) => champions.length >= 2 && fit)
+  return meta.comps.filter(({ requiredAugments }) => !requiredAugments.length)
+    .flatMap((entry) => [entry, ...entry.variants.filter((option) => option.level === level).map((option) => ({ ...entry, ...option }))])
+    .map(({ name, champions, avg, games }) => {
+      const members = champions.filter((id) => available.has(id));
+      let fit = 0;
+      const seats = Math.min(members.length, level);
+      for (const [id, quantity] of emblems) {
+        const count = members.filter((champion) => available.get(champion).traits.includes(id)).length;
+        const minimum = Math.max(0, seats - (members.length - count));
+        let best = 0;
+        for (let native = minimum; native <= Math.min(seats, count); native++) {
+          const { gain, tier } = emblemImpact(traits.get(id).thresholds, native, Math.min(quantity, seats - native));
+          if (gain) best = Math.max(best, gain * 3 + tier);
+        }
+        fit += best;
+      }
+      return { name, champions: members, total: champions.length, avg, games, fit };
+    }).filter(({ champions, fit }) => champions.length >= 2 && fit)
     .sort((a, b) => b.fit - a.fit || Math.abs(a.champions.length - level) - Math.abs(b.champions.length - level) ||
       a.avg - b.avg || b.games - a.games)
     .slice(0, 12);
+}
+
+export function emblemUnitGear(meta) {
+  if (!meta) return [];
+  const ids = new Set([...meta.roles.keys(), ...meta.bestGear.keys()]);
+  return [...ids].map((id) => {
+    const items = meta.bestGear.get(id) ?? [];
+    return { id, damageItems: damageItemCount(items), caster: Boolean(meta.roles.get(id)?.includes('Caster')),
+      tankItems: items.filter((item) => defensiveGear.has(item)).length };
+  });
 }

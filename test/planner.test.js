@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { demoCollad, demoRoster } from '../src/demo-roster.js';
-import { emblemReferences, lineupReferences, parseMeta } from '../src/meta.js';
+import { emblemReferences, emblemUnitGear, lineupReferences, parseMeta } from '../src/meta.js';
 import metaSnapshot from '../src/meta-snapshot.json' with { type: 'json' };
 import { suggestTeams } from '../src/planner.js';
 import { parseRoster } from '../src/roster.js';
@@ -294,4 +294,41 @@ test('emblem builds reach the focused trait and give defensive emblems to legal 
     assert.ok(members.filter(({ role }) => role === 'tank').length >= 2);
     assert.ok(members.filter(({ cost }) => cost > 4).length <= 1);
   }
+});
+
+test('prioritize Heartsteel breakpoints opened by the emblem and use a frontline holder', () => {
+  const meta = parseMeta(metaSnapshot, set19Roster);
+  const emblemIds = ['heartsteel'];
+  const settings = { level: 7, mode: 'balanced', colladIds: [], lockedIds: ['kayn', 'sett', 'ezreal'], emblemIds,
+    unitGear: emblemUnitGear(meta), magicIds: [...meta.magic], meleeIds: [...meta.melee],
+    metaReferences: emblemReferences(meta, set19Roster, emblemIds, 7, []) };
+  const teams = suggestTeams(set19Roster, settings);
+  assert.ok(teams.length);
+  for (const team of teams) {
+    const [plan] = team.emblemPlan;
+    assert.deepEqual([plan.native, plan.equipped, plan.before, plan.reached, plan.gain], [4, 1, 3, 5, 1]);
+    const holder = set19Roster.champions.find(({ id }) => id === plan.carriers[0].champion);
+    assert.equal(holder.role, 'tank');
+    assert.ok(!holder.traits.includes('heartsteel'));
+    assert.match(plan.carriers[0].reason, /giáp, kháng phép/);
+    assert.ok(team.combat.frontline && team.combat.damage);
+  }
+});
+
+test('report 3 native plus 1 Heartsteel emblem as staying at 3 and prioritize the next real breakpoint', () => {
+  const [team] = suggestTeams(set19Roster, { level: 6, mode: 'balanced', colladIds: [], emblemIds: ['heartsteel'],
+    lockedIds: ['kayn', 'sett', 'ezreal', 'jax', 'swain', 'briar'] });
+  const [plan] = team.emblemPlan;
+  assert.deepEqual([plan.native, plan.equipped, plan.reached, plan.next, plan.gain], [3, 1, 3, 5, 0]);
+  assert.ok(team.upgrade.traits.some(({ id, reached }) => id === 'heartsteel' && reached === 5));
+});
+
+test('find 7 Heartsteel using two different holders or unlockable Heartsteel units', () => {
+  const base = { level: 7, mode: 'balanced', colladIds: [], lockedIds: [] };
+  const [two] = suggestTeams(set19Roster, { ...base, emblemIds: ['heartsteel', 'heartsteel'] });
+  const [twoPlan] = two.emblemPlan;
+  assert.deepEqual([twoPlan.native, twoPlan.equipped, twoPlan.reached], [5, 2, 7]);
+  assert.equal(new Set(twoPlan.carriers.map(({ champion }) => champion)).size, 2);
+  const [one] = suggestTeams(set19Roster, { ...base, level: 8, emblemIds: ['heartsteel'], unlockedIds: ['alune', 'aphelios'] });
+  assert.deepEqual([one.emblemPlan[0].native, one.emblemPlan[0].reached], [6, 7]);
 });

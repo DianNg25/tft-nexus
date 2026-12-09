@@ -4,7 +4,7 @@ import { augmentEmblemChoices, augmentEmblemOptions, augmentIcons, augmentTiers,
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, maxManualEmblems, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
-import { buildsForAugment, closestBuild, emblemReferences, lineupReferences, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
+import { buildsForAugment, closestBuild, emblemReferences, emblemUnitGear, lineupReferences, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
 import { heroAugmentForm, heroAugmentUnlocks } from './meta-assessment.js';
 import bundledMeta from './meta-snapshot.json';
 import { gameAugmentIcon } from './augment-art.js';
@@ -395,6 +395,8 @@ function planSettings() {
     emblemIds: isEmblem ? match.emblemIds : [],
     metaReferences: references,
     magicIds: isEmblem && meta ? [...meta.magic] : [],
+    meleeIds: isEmblem && meta ? [...meta.melee] : [],
+    unitGear: isEmblem ? emblemUnitGear(meta) : [],
   };
 }
 
@@ -565,7 +567,8 @@ function traitChip(trait, emblems = 0) {
   const { id, name, count, reached, next, countBy } = trait;
   const label = id === colladId
     ? `${count} ${name} · ${reached ? `mốc ${reached}` : 'chưa kích'}`
-    : countBy === 'stars' ? `${name} · ${count} sao ước tính` : `${count} ${name}`;
+    : countBy === 'stars' ? `${name} · ${count} sao ước tính`
+    : emblems && reached && count !== reached ? `${name} · mốc ${reached} (${count})` : `${count} ${name}`;
   const chip = make('li', 'trait');
   chip.dataset.trait = id;
   chip.dataset.style = reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
@@ -817,7 +820,9 @@ function renderTeam(team, index, settings) {
   card.setAttribute('aria-label', `Phương án ${index + 1}`);
   const extra = team.champions.length - settings.level;
   const slots = extra ? ` · ${team.champions.length} ô` : '';
-  const info = `Cấp ${settings.level}${slots} · ${team.cost} vàng`;
+  const newMilestones = (team.emblemPlan ?? []).filter(({ gain }) => gain).map(({ id, reached }) => `${reached} ${traitNames.get(id)}`);
+  const emblemSummary = settings.emblemIds.length ? ` · ${newMilestones.length ? `Ấn mở mốc ${newMilestones.join(', ')}` : 'Ấn chưa mở mốc mới'}` : '';
+  const info = `Cấp ${settings.level}${slots} · ${team.cost} vàng${emblemSummary}`;
   const collab = collabMembers(roster, settings.colladIds);
   const build = closestBuild(meta, team.champions);
   const activeRoster = rosterForHero(settings.hero);
@@ -832,6 +837,7 @@ function renderTeam(team, index, settings) {
   card.append(renderBoard(team.champions, {
     collab, locked: new Set(settings.lockedIds), emblemHolders: team.emblemHolders, build, formation,
   }));
+  if (settings.emblemIds.length && team.emblemPlan) card.append(renderEmblemPlan(team));
   const equipment = renderEquipment({ ...team, hero: settings.hero }, undefined, activeRoster);
   if (equipment) card.append(equipment);
 
@@ -847,15 +853,11 @@ function renderTeam(team, index, settings) {
     traits.insertBefore(next, traits.querySelector('.other-traits'));
   }
 
-  if (team.emblemHolders.length) {
+  if (team.emblemHolders.length && !settings.emblemIds.length) {
     const items = team.emblemHolders.map(({ champion, trait }) =>
       `${championsById.get(champion).name} cầm Ấn ${traitNames.get(trait)}`);
     card.append(make('p', 'emblem-plan', items.join(' · ')));
-    const gains = [...new Set(settings.emblemIds)].flatMap((id) => {
-      const trait = team.traits.find((entry) => entry.id === id);
-      const used = team.emblemHolders.filter(({ trait }) => trait === id).length;
-      return trait.reached > trait.count - used ? [`${trait.reached} ${trait.name}`] : [];
-    });
+    const gains = (team.emblemPlan ?? []).filter(({ gain }) => gain).map(({ id, reached }) => `${reached} ${traitNames.get(id)}`);
     if (gains.length) card.append(make('p', 'lineup-meta emblem-gains', `Ấn giúp kích ${gains.join(' · ')}`));
   }
   const ladder = traitLadderTarget(roster, resolveAugments(roster, settings.augmentIds));
@@ -873,9 +875,9 @@ function renderTeam(team, index, settings) {
     const champion = championsById.get(team.upgrade.champion);
     const description = make('p', '', `Thêm ${champion.name}`);
     if (team.upgrade.traits.length) {
-      const activated = team.upgrade.traits.map(({ reached, name, countBy }) =>
-        countBy === 'stars' ? `${name} (mốc ${reached} sao ước tính)` : `${reached} ${name}`,
-      ).join(' · ');
+      const preferred = new Set(settings.emblemIds);
+      const activated = [...team.upgrade.traits].sort((a, b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id)))
+        .map(({ reached, name, countBy }) => countBy === 'stars' ? `${name} (mốc ${reached} sao ước tính)` : `${reached} ${name}`).join(' · ');
       description.append(make('span', '', ` · Kích ${activated}`));
     }
     const newEmblems = team.upgrade.emblemHolders.filter((next) =>
@@ -891,6 +893,39 @@ function renderTeam(team, index, settings) {
     card.append(upgrade);
   }
   return { card, traits, info };
+}
+
+function renderEmblemPlan(team) {
+  const section = make('section', 'emblem-review');
+  section.append(make('h3', '', 'Mốc kích hoạt và người cầm Ấn'));
+  for (const { id, native, equipped, before, reached, next, gain, carriers } of team.emblemPlan) {
+    const row = make('div', 'emblem-milestone');
+    row.dataset.emblemTrait = id;
+    row.dataset.gain = Boolean(gain);
+    const heading = make('div', 'emblem-milestone-heading');
+    heading.append(traitIcon(id), make('strong', '', `Ấn ${traitNames.get(id)}`),
+      make('span', 'emblem-milestone-status', gain ? `Mở mốc ${reached}` : 'Chưa mở mốc mới'));
+    const trait = team.traits.find((entry) => entry.id === id);
+    const basis = trait.countBy === 'stars' ? 'sao ước tính' : 'tướng';
+    const total = native + equipped;
+    const gap = !gain && next ? ` · Cần thêm ${next - total} để đạt mốc ${next}` : '';
+    const detail = gain ? `${before ? `Mốc ${before}` : 'Chưa kích hoạt'} → mốc ${reached}` : reached ? `Vẫn ở mốc ${reached}` : 'Tộc/hệ chưa kích hoạt';
+    row.append(heading, make('p', '', `${native} ${basis} + ${equipped} Ấn = ${total} · ${detail}${gap}`));
+    for (const { champion, reason } of carriers) {
+      const suggestion = make('p', 'emblem-holder-reason');
+      suggestion.append(make('strong', '', championsById.get(champion).name), ` · ${reason}`);
+      row.append(suggestion);
+    }
+    section.append(row);
+  }
+  const names = (ids) => ids.map((id) => championsById.get(id).name).join(', ');
+  const { tanks, carries, ranged, frontline, damage } = team.combat;
+  const roles = make('div', 'emblem-combat');
+  roles.append(make('p', '', `Tuyến trước · ${tanks.length ? names(tanks) : 'Chưa có tướng chống chịu'}${!frontline && tanks.length ? ' · Mỏng' : ''}`),
+    make('p', '', `Chủ lực · ${damage ? names(carries) : 'Chưa có tướng sát thương'}${damage && !ranged.length ? ' · Cận chiến' : ''}`));
+  if (ranged.length && !carries.some((id) => ranged.includes(id))) roles.append(make('p', '', `Sát thương tầm xa · ${names(ranged)}`));
+  section.append(roles);
+  return section;
 }
 
 function setLineupCopy(ids) {
@@ -1183,6 +1218,8 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   if (revealed.emblems.length) {
     settings.metaReferences = emblemReferences(meta, roster, revealed.emblems, settings.level, [...settings.unlockedIds, ...settings.lockedIds]);
     settings.magicIds = [...(meta?.magic ?? [])];
+    settings.meleeIds = [...(meta?.melee ?? [])];
+    settings.unitGear = emblemUnitGear(meta);
   }
   if (viewedAugment.focusChampion) {
     const form = heroAugmentForm(roster, viewedAugment.id);

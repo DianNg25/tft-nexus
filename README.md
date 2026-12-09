@@ -35,7 +35,7 @@ Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chu
 
 Chọn **Phương án** để xem vị trí gợi ý trên bàn cờ 4 hàng, 7 cột. Khi tự ghép đội, app dùng vị trí tham chiếu phù hợp với vai trò của từng tướng. Bấm một tướng rồi chọn ô, hoặc kéo tướng sang vị trí mới. Bấm **Về vị trí gợi ý** để đặt lại. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu.
 
-Tab **Đội hình theo Ấn** ưu tiên mốc do Ấn kích thêm, cân đối tuyến trước và chủ lực, và giảm ưu tiên tướng đắt khi cấp còn thấp. App ưu tiên tướng chống chịu cầm Ấn phòng thủ và tướng sát thương cầm Ấn tấn công.
+Tab **Đội hình theo Ấn** so sánh mốc trước và sau khi gắn Ấn. Ví dụ, 3 tướng Heartsteel cộng 1 Ấn vẫn ở mốc 3, còn 4 tướng cộng 1 Ấn mở mốc 5. App ưu tiên phương án thực sự mở mốc, sau đó xét tuyến trước, chủ lực, trang bị và đội hình tham chiếu của patch. Mỗi Ấn có người cầm và lý do đề xuất. Ấn Heartsteel ưu tiên tướng tuyến trước tận dụng giáp, kháng phép và Bias. Nếu tướng muốn giữ chặn mốc, app hiển thị mốc hiện tại và số còn thiếu.
 
 **Trang bị gợi ý** ưu tiên chủ lực và tướng chống chịu trên bàn hiện tại. App dùng bộ đồ của đội hình meta khi có dữ liệu phù hợp, rồi dùng thống kê của từng tướng. Gợi ý chừa chỗ cho Ấn đã gán. Tên và icon trang bị có sẵn offline.
 
