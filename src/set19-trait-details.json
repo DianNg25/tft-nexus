@@ -1,0 +1,316 @@
+{
+  "source": "https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json",
+  "traits": {
+    "freestyle": {
+      "description": "Akali nhận một nội tại khác nhau ở mỗi mặt của đĩa nhạc True Damage. Mặt A sinh vàng. Mặt B hồi máu người chơi.",
+      "levels": {}
+    },
+    "country": {
+      "description": "Bắt đầu giao tranh: Nếu Alistar mạnh nhất của bạn có trên 450 Máu cộng thêm, hắn nhận 15% Chống Chịu.",
+      "levels": {}
+    },
+    "emo": {
+      "description": "Amumu nhận 25/40/55 Giáp và Kháng Phép nếu bắt đầu giao tranh mà không có đồng minh liền kề.",
+      "levels": {}
+    },
+    "one-monster-band": {
+      "description": "Baron Nashor chiếm 2 vị trí trong đội hình và không thể bị cản phá.\n\nSau lần đầu tiên Baron Nashor tung chiêu, hắn bao phủ bàn cờ trong tiếng hát, đánh cắp 5% Sức Mạnh Công Kích, Sức Mạnh Phép Thuật, Tốc Độ Đánh và Tỉ Lệ Chí Mạng từ tất cả kẻ địch.",
+      "levels": {}
+    },
+    "record-mogul": {
+      "description": "Nhận 1 Hợp Đồng Thu Âm ngay lập tức và sau mỗi 4 vòng. Tướng được ký hợp đồng nhận 5% Khuếch Đại Sát Thương và điểm hạ gục của họ trao cho Dr. Mundo 25 Máu vĩnh viễn.\n\nHợp Đồng Thu Âm được trả lại khi bán hoặc đưa Nghệ Sĩ Thu Âm lên hàng chờ.",
+      "levels": {}
+    },
+    "synthwave": {
+      "description": "Ở 35% Máu, nhận Lá Chắn trong 6 giây tương đương với 50% lượng Hồi Máu và Lá Chắn nhận được trong giao tranh này.",
+      "levels": {}
+    },
+    "melodic-heart": {
+      "description": "Trong 12 giây đầu tiên của giao tranh, Gwen mạnh nhất của bạn sẽ được Màn Sương bao bọc và không thể bị các đòn đánh chọn làm mục tiêu. Đồng đội tăng 10% Chống Chịu khi đứng trong Màn Sương.",
+      "levels": {}
+    },
+    "windblessed": {
+      "description": "Bắt Đầu Giao Tranh: Janna mạnh nhất của bạn phóng ra 1 cơn lốc di chuyển về phía trước, hất tung những kẻ địch trên đường bay trong 1,25/1,75/99 giây.",
+      "levels": {}
+    },
+    "composer": {
+      "description": "Nhạc Cụ có thể xuất hiện trong Cửa Hàng của bạn! Mỗi bậc độ hiếm có 1 nhạc cụ.\n\nVới mỗi nhạc cụ bạn sở hữu, đội của bạn nhận thêm 3% Sức Mạnh Phép Thuật. Malzahar nhận gấp đôi.\n\nNếu đã gây 60.000 sát thương và bạn sở hữu đủ 5 nhạc cụ, Malzahar sẽ sáng tác nên kiệt tác của mình, mở khóa Baron Nashor.",
+      "levels": {}
+    },
+    "8-bit": {
+      "description": "Ghi nhận lượng sát thương đội của bạn gây ra, sát thương của Miss Fortune sẽ được tính gấp ba. Khi bạn vượt qua mức điểm cao, nhận 1 phần thưởng.\n\nĐiểm Cao:\n50.000\n80.000\n125.000\n175.000\n275.000\n500.000\n700.000\n1.000.000",
+      "levels": {}
+    },
+    "mariachi": {
+      "description": "Khi Nidalee có trên 75% Máu và thi triển Kỹ Năng, cô sẽ biến thành Dạng Báo và thi triển Tiệc Vồ Mồi. Nếu không, cô sẽ thi triển Vũ Điệu Đời Thường.\n\nBất cứ khi nào tụt xuống dưới 50% Máu, cô sẽ nhảy lùi ra xa và biến trở lại dạng Người.",
+      "levels": {}
+    },
+    "disco": {
+      "description": "Đội của bạn hồi 0,8% Máu tối đa mỗi giây.\n\nTiến vào trạng thái Cơn Sốt Disco sau 6 lần thi triển, cho đội của bạn 125% Tốc Độ Đánh.",
+      "levels": {}
+    },
+    "boy-band": {
+      "description": "Rakan được hộ tống bởi 2 phân thân có thể đặt trên bàn đấu, mỗi phân thân sở hữu 50% Máu tối đa của Rakan, gây 30% sát thương và sao chép các trang bị hoàn chỉnh, Trang Bị Ánh Sáng và trang bị Ấn của anh.",
+      "levels": {}
+    },
+    "beat-master": {
+      "description": "Ở mức 50% Máu, Rell lên ngựa và hồi đầy máu trong 1,5 giây.\n\nKhi cưỡi ngựa, Năng Lượng tối đa của cô giảm đi 45 và mỗi đòn đánh thứ 3 sẽ gây sát thương phép trên một đường thẳng bằng 70%/105%/500% tổng Giáp và Kháng Phép của cô.",
+      "levels": {}
+    },
+    "indie": {
+      "description": "Sau giao tranh, Seraphine thu hút người theo dõi mới, cho bạn 1 tướng ngẫu nhiên.\n\nKhi bạn nâng 1 tướng lên 3 sao, cô ấy trở thành Tân Binh, nâng cấp Kỹ Năng của mình và cho bạn 1 phần thưởng đặc biệt dành cho người đăng ký.\n\nSau khi nâng 4 tướng lên 3 sao, cô ấy trở thành Siêu Sao!",
+      "levels": {}
+    },
+    "rising-star": {
+      "description": "Sau giao tranh, Seraphine thu hút người theo dõi mới, cho bạn 1 tướng ngẫu nhiên.\n\nKhi bạn nâng 1 tướng lên 3 sao, cô ấy trở thành Tân Binh, nâng cấp Kỹ Năng của mình và cho bạn 1 phần thưởng đặc biệt dành cho người đăng ký.\n\nSau khi nâng 4 tướng lên 3 sao, cô ấy trở thành Siêu Sao!",
+      "levels": {}
+    },
+    "superstar": {
+      "description": "Sau giao tranh, Seraphine thu hút người theo dõi mới, cho bạn 1 tướng ngẫu nhiên.\n\nKhi bạn nâng 1 tướng lên 3 sao, cô ấy trở thành Tân Binh, nâng cấp Kỹ Năng của mình và cho bạn 1 phần thưởng đặc biệt dành cho người đăng ký.\n\nSau khi nâng 4 tướng lên 3 sao, cô ấy trở thành Siêu Sao!",
+      "levels": {}
+    },
+    "producer": {
+      "description": "Khi Sona được triển khai, chọn 1 ban nhạc để biểu diễn cùng, nhận tộc/hệ của ban nhạc đó.\n\nSona chuyển toàn bộ Sức Mạnh Công Kích và Tốc Độ Đánh cộng thêm thành Sức Mạnh Phép Thuật.",
+      "levels": {}
+    },
+    "hype-man": {
+      "description": "",
+      "levels": {
+        "1": "Mỗi khi một tướng Hyperpop gây 2.500 sát thương hoặc chịu 2.500 sát thương, tích thêm 1 điểm Phấn Khích cho Hyperpop."
+      }
+    },
+    "tango": {
+      "description": "Twisted Fate chọn đồng minh gần nhất làm Bạn Nhảy Tango. Cả hai bùng cháy đam mê, nhận thêm 15% Tốc Độ Đánh. Sát thương của họ gây Thiêu Đốt 1% và áp dụng Vết Thương Sâu 33% lên kẻ địch trong 3 giây.",
+      "levels": {}
+    },
+    "goth": {
+      "description": "Trong mỗi giao tranh, lần đầu Zeri mạnh nhất của bạn gây sát thương lên kẻ địch, những con dơi hút máu sẽ đánh cắp 8% Sức Mạnh Công Kích của mục tiêu và mang về cho cô.",
+      "levels": {}
+    },
+    "arcanist": {
+      "description": "Đội của bạn nhận Sức Mạnh Phép Thuật, tướng Pháp Sư nhận nhiều hơn.",
+      "levels": {
+        "2": "12% Sức Mạnh Phép Thuật, 25% Sức Mạnh Phép Thuật cho Pháp Sư",
+        "4": "18% Sức Mạnh Phép Thuật, 50% Sức Mạnh Phép Thuật cho Pháp Sư",
+        "6": "30% Sức Mạnh Phép Thuật, 75% Sức Mạnh Phép Thuật cho Pháp Sư"
+      }
+    },
+    "bodyguard": {
+      "description": "Khi còn ít nhất 1 tướng Vệ Sĩ sống sót, đội của bạn nhận 15 Giáp và Kháng Phép. Các tướng Vệ Sĩ nhận nhiều hơn.",
+      "levels": {
+        "2": "22 Giáp và Kháng Phép",
+        "4": "55 Giáp và Kháng Phép",
+        "6": "105 Giáp và Kháng Phép"
+      }
+    },
+    "choreographer": {
+      "description": "Đồng minh bắt đầu ở 2 hàng trước sẽ nhận Lá Chắn. Tất cả các đồng minh khác sẽ nhận Khuếch Đại Sát Thương. Tướng Biên Đạo nhận gấp đôi.",
+      "levels": {
+        "2": "150 Lá Chắn. 6% Khuếch Đại Sát Thương",
+        "3": "225 Lá Chắn. 9% Khuếch Đại Sát Thương",
+        "4": "375 Lá Chắn. 13% Khuếch Đại Sát Thương",
+        "5": "550 Lá Chắn. 18% Khuếch Đại Sát Thương"
+      }
+    },
+    "collad": {
+      "description": "Tướng Collab được truyền cảm hứng sau khi nhận hoặc gây sát thương 8 lần, nhận Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.\n\nMỗi 7 lần truyền cảm hứng trong giao tranh người chơi, nhận bản sao của tướng Collab.",
+      "levels": {
+        "3": "12% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+        "5": "22% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật"
+      }
+    },
+    "rock": {
+      "description": "",
+      "levels": {
+        "3": "Triệu hồi Thần Tượng Hỏa Ngục.",
+        "4": "Hắn hồi máu bằng 10% sát thương do tướng Rock gây ra.",
+        "5": "Khi tung chiêu, hắn tung ra 1 phát bắn khổng lồ xuyên qua nhiều kẻ địch nhất!",
+        "7": "Sau mỗi 3 giây nó tồn tại, 2 tia đạn bắn vào kẻ địch ở gần, lặp lại 18% sát thương các tướng Rock đã gây ra dưới dạng sát thương phép."
+      }
+    },
+    "edm": {
+      "description": "",
+      "levels": {
+        "2": "Các Kỹ Năng EDM trở nên khó hơn, xịn hơn, nhanh hơn và mạnh mẽ hơn."
+      }
+    },
+    "encore": {
+      "description": "Khi các tướng Encore bắn ra đường đạn bằng Kỹ Năng của mình, họ bắn thêm một đường đạn với hiệu quả giảm đi.",
+      "levels": {
+        "2": "25% hiệu lực",
+        "4": "50% hiệu lực"
+      }
+    },
+    "frontman": {
+      "description": "Đội của bạn được tăng 100 Máu. Tướng Hát Chính được tăng nhiều hơn và lượng này tăng thêm sau lần thi triển đầu tiên.",
+      "levels": {
+        "2": "15% Máu, tăng lên thành 25% Máu",
+        "4": "22% Máu, tăng lên thành 40% Máu",
+        "6": "35% Máu, tăng lên thành 60% Máu"
+      }
+    },
+    "hyperpop": {
+      "description": "Tướng Hyperpop nhận Máu và Tốc Độ Đánh. Sau giao tranh người chơi, họ tạo ra 3/6/12/40 Phấn Khích dựa trên cấp sao của mình + 1 Phấn Khích với mỗi lần tham gia hạ gục.\n\nMỗi khi bạn đạt Cấp Phấn Khích mới, nhận các phần thưởng đặc biệt! Ở các mốc hệ cao hơn, nhận thêm Phấn Khích!",
+      "levels": {
+        "2": "100 Máu, 10% Tốc Độ Đánh",
+        "3": "150 Máu, 15% Tốc Độ Đánh, 1,5x Phấn Khích",
+        "4": "200 Máu, 20% Tốc Độ Đánh, 2,5x Phấn Khích",
+        "5": "350 Máu, 33% Tốc Độ Đánh, 3x Phấn Khích"
+      }
+    },
+    "heartsteel": {
+      "description": "",
+      "levels": {
+        "1": "Các thành viên Heartsteel trao cho đội của bạn hiệu ứng thưởng.",
+        "3": "Chọn 1 Bias, cường hóa Kỹ Năng của tướng đó.",
+        "5": "Chọn Bias thứ 2.",
+        "7": "Tướng Heartsteel nhận thêm 120% hiệu ứng thưởng Heartsteel đang kích hoạt.\n\nKim Cương: Hãy chuẩn bị tinh thần - HEARTSTEEL ĐÃ TRỞ LẠI!"
+      }
+    },
+    "gu-feng": {
+      "description": "Các tướng Cổ Phong nhận thêm chỉ số, tăng theo cấp độ người chơi của bạn.",
+      "levels": {
+        "2": "2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật và 2 Giáp và Kháng Phép mỗi cấp.",
+        "3": "và 2% Máu mỗi cấp.",
+        "4": "Chọn giữa 2 Cuộn Thư mà các tướng Cổ Phong có thể trang bị. 1 trong 2 Cuộn Thư sẽ mở ra một con đường nguy hiểm đến Cấp 11."
+      }
+    },
+    "hitmaker": {
+      "description": "Tướng Hitmaker nhận 12% Sức Mạnh Công Kích. Những tướng Hitmaker có nhiều trang bị nhất trở thành Tai To Mặt Lớn, nhận thêm nhiều Sức Mạnh Công Kích hơn nữa.",
+      "levels": {
+        "2": "1 Tai To Mặt Lớn, 20% Sức Mạnh Công Kích",
+        "4": "2 Tai To Mặt Lớn, 40% Sức Mạnh Công Kích"
+      }
+    },
+    "illbeats": {
+      "description": "Mở Bàn Phối Nhạc Illbeats để phân bổ Decibel. Tướng Illbeats nhận các chỉ số khác nhau tùy theo bản phối của bạn. Đội của bạn nhận 50% của bản phối.",
+      "levels": {
+        "2": "10 Decibel",
+        "3": "15 Decibel",
+        "4": "18 Decibel. Bản phối sẽ mạnh hơn 65%."
+      }
+    },
+    "ionic-spark": {
+      "description": "Người hâm mộ cổ vũ các thành viên Ionic Spark bằng cách tặng quà mỗi 4 giây. Các thành viên Ionic Spark nhận thêm Máu.",
+      "levels": {
+        "3": "100 Máu. Những lá thư giúp hồi 2% Máu và cho thêm 7% Tốc Độ Đánh",
+        "5": "225 Máu. Những món quà được cá nhân hóa, cho 22% Sức Mạnh Công Kích hoặc 22% Sức Mạnh Phép Thuật",
+        "7": "400 Máu. Sau mỗi 2 giao tranh người chơi, nhận vàng và 1 vật phẩm tiêu thụ!",
+        "10": "Người hâm mộ tràn lên sân khấu!"
+      }
+    },
+    "jazz": {
+      "description": "Với mỗi tộc/hệ đang kích hoạt (trừ những tộc/hệ độc nhất), đội của bạn nhận thêm Máu và Khuếch Đại Sát Thương.",
+      "levels": {
+        "2": "1% Máu, 1% Khuếch Đại Sát Thương",
+        "3": "1,5% Máu, 1,5% Khuếch Đại Sát Thương",
+        "4": "2% Máu, 1,75% Khuếch Đại Sát Thương"
+      }
+    },
+    "juggernaut": {
+      "description": "Các tướng Dũng Sĩ nhận Chống Chịu, tăng thêm dựa trên Máu đã mất của họ.",
+      "levels": {
+        "2": "18% Chống Chịu - 25% Chống Chịu",
+        "4": "28% Chống Chịu - 35% Chống Chịu",
+        "6": "35% Chống Chịu - 48% Chống Chịu"
+      }
+    },
+    "k-da": {
+      "description": "Các tướng K/DA phát hành bài hát mới dựa trên tổng cấp sao của họ. Khi bắt đầu giao tranh và sau 8 giây, họ nhận sức mạnh với mỗi bài hát của mình.",
+      "levels": {
+        "3": "POP/STARS: Kỹ Năng tiêu hao ít hơn 10% Năng Lượng.",
+        "5": "DRUM GO DUM: 12% Máu Lá chắn trong 8 giây.",
+        "7": "VILLAIN: 45% Tốc Độ Đánh giảm dần theo thời gian trong 8 giây.",
+        "10": "I'LL SHOW YOU: Cường hóa tất cả hiệu ứng trước đó thêm 25%.",
+        "13": "WATCH ME: Làm Choáng tất cả kẻ địch trong 0,8 giây.",
+        "15": "FIRESTARTER: Kẻ địch chịu 8% sát thương phép theo Máu tối đa trong 8 giây.",
+        "21": "GIRLS: Các thành viên K/DA thăng lên 4 sao."
+      }
+    },
+    "manager": {
+      "description": "Nhận 1 ô hào quang. Đồng minh đứng trên ô đó nhận hiệu ứng thưởng khi bắt đầu giao tranh và sau mỗi 5 giây.",
+      "levels": {
+        "2": "6% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật",
+        "3": "VÀ 8 Năng Lượng",
+        "4": "VÀ họ rơi ra 1 Vàng!"
+      }
+    },
+    "slayer": {
+      "description": "Tướng Đồ Tể nhận Tốc Độ Đánh và Hút Máu Toàn Phần, tăng thêm tối đa 100% dựa trên lượng Máu đã mất của họ.",
+      "levels": {
+        "2": "20% Tốc Độ Đánh, 8% Hút Máu Toàn Phần",
+        "4": "35% Tốc Độ Đánh, 10% Hút Máu Toàn Phần",
+        "6": "55% Tốc Độ Đánh, 12% Hút Máu Toàn Phần"
+      }
+    },
+    "beach-pop": {
+      "description": "Nhận các nhạc cụ có thể đặt trên bàn đấu để cường hóa đồng minh liền kề. Đồng minh được cường hóa hồi 2% Máu mỗi 3 giây.\n\nTướng Beach Pop được cường hóa nhận Tốc Độ Đánh và hồi Năng Lượng mỗi 3 giây.",
+      "levels": {}
+    },
+    "pentakill": {
+      "description": "Các thành viên Pentakill nhận Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.\n\nMột số kẻ địch đầu tiên tụt xuống dưới 10% Máu sẽ bị hành quyết và triệu hồi 1 ma sương đồng minh thế chỗ.",
+      "levels": {
+        "3": "15% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 2 kẻ địch",
+        "5": "30% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 3 kẻ địch",
+        "7": "35% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, 4 kẻ địch. Kẻ địch đầu tiên bị hạ gục thay vào đó sẽ triệu hồi Nữ Kỵ Sĩ Thép.\n\nKim Cương\n35% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. MA SƯƠNG XÂU XÉ!!!!!!!"
+      }
+    },
+    "prodigy": {
+      "description": "Đội của bạn nhận 1 Hồi Năng Lượng. Tướng Phi Thường nhận nhiều hơn.",
+      "levels": {
+        "2": "2 Hồi Năng Lượng",
+        "3": "3 Hồi Năng Lượng",
+        "4": "5 Hồi Năng Lượng",
+        "5": "6 Hồi Năng Lượng. Đồng minh thấp Máu nhất sẽ hồi máu bằng 10% sát thương gây ra bởi các kỹ năng của tướng Phi Thường."
+      }
+    },
+    "renegade": {
+      "description": "Tướng Ngoại Đạo được tăng Chuẩn Xác, Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng.",
+      "levels": {
+        "2": "15% Tỉ Lệ Chí Mạng, 12% Sát Thương Chí Mạng",
+        "3": "20% Tỉ Lệ Chí Mạng, 16% Sát Thương Chí Mạng",
+        "4": "25% Tỉ Lệ Chí Mạng, 20% Sát Thương Chí Mạng",
+        "5": "35% Tỉ Lệ Chí Mạng, 22% Sát Thương Chí Mạng Ngoài ra, Ngoại Đạo nhận 10% Chống Chịu."
+      }
+    },
+    "r-b": {
+      "description": "",
+      "levels": {
+        "1": "Đội của bạn chịu ít hơn 6% sát thương từ các Kỹ Năng.",
+        "2": "Mel và Rell mạnh nhất của bạn được liên kết linh hồn. 70% sát thương Mel phải nhận sẽ được chuyển sang Rell. Rell hồi máu bằng 25% sát thương do Mel gây ra."
+      }
+    },
+    "swiftstriker": {
+      "description": "Đội của bạn nhận thêm 10% Tốc Độ Đánh.\n\nTướng Tốc Kích nhận nhiều hơn sau mỗi 2 giây, tối đa 5 lần.",
+      "levels": {
+        "2": "5% Tốc Độ Đánh mỗi cộng dồn",
+        "3": "8% Tốc Độ Đánh mỗi cộng dồn",
+        "4": "15% Tốc Độ Đánh mỗi cộng dồn",
+        "5": "22% Tốc Độ Đánh mỗi cộng dồn"
+      }
+    },
+    "trickshot": {
+      "description": "Đòn Đánh và Kỹ Năng của tướng Xạ Thuật Sư có thể nảy bật. Mỗi lần nảy sẽ gây một phần sát thương của lần nảy bật trước đó.",
+      "levels": {
+        "2": "1 lần nảy. 22% sát thương trước đó",
+        "3": "1 lần nảy. 30% sát thương của lần trước",
+        "4": "2 lần nảy. 30% sát thương của lần trước"
+      }
+    },
+    "true-damage": {
+      "description": "Khi ở Mặt A, nhận Hào Nhoáng khi thắng giao tranh người chơi. Khi ở Mặt B, nhận Hào Nhoáng khi thua.\n\nMỗi 4 vòng, hãy chọn chuyển Hào Nhoáng thành phần thưởng hoặc Tiếp Tục Vươn Lên.",
+      "levels": {
+        "3": "Mặt A: Thắng\nCác thành viên True Damage gây 18% sát thương chuẩn cộng thêm. Nhận 2 Hào Nhoáng khi hạ gục + 15 nếu bạn thắng giao tranh.\n\nMặt B: Thua\nSau khi thua, nhận 20 Hào Nhoáng + 4 cho mỗi trận thua liên tiếp ở Mặt B. Nếu bạn thắng, mất đi 20% Hào Nhoáng.",
+        "5": "Mặt A\n30% sát thương chuẩn. 4 Hào Nhoáng khi hạ gục + 20 nếu bạn thắng giao tranh.\n\nMặt A · Kim Cương\n67% sát thương chuẩn. 10 Hào Nhoáng khi hạ gục + 30 nếu bạn thắng giao tranh.\nKim Cương: KNOW MY NAME vang lên từ máy phát nhạc!\nCác thành viên True Damage gây 99% sát thương chuẩn cộng thêm và nhận gấp đôi hào nhoáng.\n\nMặt B\nMỗi vòng đấu sau giao tranh, hồi 2 Máu người chơi và nhận 2 XP.\n\nMặt B · Kim Cương\nMỗi vòng sau giao tranh, hồi 2 Máu người chơi và nhận 2 XP.\nKim Cương: GIANTS vang lên từ máy phát nhạc!\nCác thành viên True Damage gây 99% sát thương chuẩn cộng thêm và rớt ra vàng khi hạ gục."
+      }
+    },
+    "classical": {
+      "description": "Các tướng Cổ Điển sẽ Mê Hoặc kẻ địch theo những cách độc đáo. Họ nhận Khuếch Đại Sát Thương, tăng thêm 1% sau mỗi 6 giây kẻ địch bị Mê Hoặc.",
+      "levels": {
+        "2": "8% Khuếch Đại Sát Thương. Kẻ bị Mê Hoặc gây ít đi 10% sát thương.",
+        "4": "20% Khuếch Đại Sát Thương. Những kẻ bị Mê Hoặc sẽ ném hoa hồng khi bị hạ gục, hồi máu cho một tướng Cổ Điển bằng 10% Máu",
+        "6": "35% Khuếch Đại Sát Thương. Những kẻ bị Mê Hoặc có 15% tỉ lệ tham gia vào hàng chờ của bạn khi bị hạ gục."
+      }
+    }
+  }
+}

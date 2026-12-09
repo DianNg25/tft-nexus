@@ -14,6 +14,8 @@ import { collabMembers, colladId, isNonUniqueTrait, parseRoster, roles } from '.
 import { recommendEquipment } from './equipment.js';
 import { teamCode } from './team-code.js';
 import { boardColumns, boardRows, suggestPositions } from './positioning.js';
+import { attachDetailTooltip } from './detail-tooltip.js';
+import { createEmblemPicker } from './emblem-picker.js';
 
 const storageKey = 'tft-nexus-v1';
 const byId = (id) => document.getElementById(id);
@@ -116,13 +118,25 @@ const augmentSearch = byId('augment-search');
 const augmentOptions = byId('augment-options');
 const metaEmblemChoices = byId('meta-emblem-choices');
 const pickedAugments = byId('picked-augments');
-const emblemSelect = byId('emblem-select');
 const pickedEmblems = byId('picked-emblems');
+const chooseEmblem = createEmblemPicker({
+  dialog: byId('emblem-picker'), make, traitName: (id) => traitNames.get(id), traitIcon,
+  searchLabel: (id) => [...traitSearchNames.get(id), 'Ấn'].join(' '), normalized,
+});
+let championGuideModule;
 let championGuide;
+
+function loadChampionGuide() {
+  championGuideModule ??= import('./champion-guide.js').catch((error) => {
+    championGuideModule = null;
+    throw error;
+  });
+  return championGuideModule;
+}
 
 async function openChampionGuide(id, augment, stars) {
   try {
-    championGuide ??= import('./champion-guide.js').then(({ createChampionGuide }) => createChampionGuide({
+    championGuide ??= loadChampionGuide().then(({ createChampionGuide }) => createChampionGuide({
       dialog: byId('champion-guide'), getRoster: () => roster, artwork: championMark, traitIcon, normalized, make,
     }));
     const open = await championGuide;
@@ -134,6 +148,65 @@ async function openChampionGuide(id, augment, stars) {
 }
 
 byId('open-champion-guide').addEventListener('click', () => openChampionGuide());
+
+function detailHeading(art, name, note) {
+  const heading = make('div', 'detail-tooltip-heading');
+  const labels = make('div');
+  labels.append(make('strong', '', name));
+  if (note) labels.append(make('p', 'detail-tooltip-note', note));
+  heading.append(art, labels);
+  return heading;
+}
+
+function detailParagraphs(text) {
+  const body = make('div', 'detail-tooltip-copy');
+  for (const line of text.split(/\n{2,}/).filter(Boolean)) body.append(make('p', '', line));
+  return body;
+}
+
+const hideDetailsIn = attachDetailTooltip(async (target) => {
+  const fragment = document.createDocumentFragment();
+  const traitId = target.dataset.detailTrait;
+  const activeRoster = roster;
+  if (traitId) {
+    const trait = activeRoster.traits.find(({ id }) => id === traitId);
+    if (!trait) return null;
+    const sample = activeRoster.portraitSet === 'tft-set-19' ? (await import('./set19-trait-details.json')).default.traits : {};
+    if (activeRoster !== roster) return null;
+    const progress = target.closest('[data-detail-level]');
+    const reached = progress ? Number(progress.dataset.detailLevel) : undefined;
+    const note = progress ? reached ? `Đang kích mốc ${reached}` : 'Chưa kích hoạt' : '';
+    const profile = Object.hasOwn(sample, traitId) ? sample[traitId] : undefined;
+    fragment.append(detailHeading(traitIcon(traitId), trait.name, note));
+    if (profile?.description) fragment.append(detailParagraphs(profile.description));
+    const list = make('dl', 'detail-breakpoints');
+    for (const step of trait.thresholds) {
+      const effect = profile?.levels[step];
+      if (!effect) continue;
+      const row = make('div', 'detail-breakpoint');
+      row.dataset.active = step === reached;
+      row.append(make('dt', '', `${step}${trait.countBy === 'stars' ? ' ★' : ''}`), make('dd', '', effect));
+      list.append(row);
+    }
+    if (list.children.length) fragment.append(list);
+    if (!profile) fragment.append(make('p', 'detail-tooltip-note', `Mốc kích hoạt · ${trait.thresholds.join(' · ')}`));
+    return fragment;
+  }
+  const unit = championsById.get(target.dataset.detailChampion);
+  if (!unit) return null;
+  const { championAbility, abilityText } = await loadChampionGuide();
+  if (activeRoster !== roster) return null;
+  const profile = championAbility(activeRoster, unit.id);
+  const variant = ['akali', 'akali-td'].includes(unit.id) ? ` · ${traitNames.get(unit.traits[0])}` : '';
+  fragment.append(detailHeading(championMark(unit), `${unit.name}${variant}`, `${unit.cost} vàng · ${roles[unit.role]}`));
+  if (profile) {
+    fragment.append(make('p', 'detail-skill-name', `${profile.name}${profile.numbers.length ? ' · 2 ★' : ''}`), detailParagraphs(abilityText(profile, 2)));
+    if (profile.unlock) fragment.append(make('p', 'detail-tooltip-note', `Mở khóa · ${profile.unlock}`));
+  } else {
+    fragment.append(make('p', 'detail-tooltip-note', 'Bộ dữ liệu hiện tại chưa có mô tả kỹ năng.'));
+  }
+  return fragment;
+});
 
 function save() {
   try {
@@ -185,7 +258,7 @@ function traitArt(id) {
 function traitIcon(id) {
   const name = traitNames.get(id);
   const mark = make('span', 'trait-icon');
-  mark.title = name;
+  mark.dataset.detailTrait = id;
   mark.setAttribute('aria-hidden', 'true');
   mark.append(make('span', 'trait-fallback', acronym(name)));
   const url = traitArt(id)?.icon;
@@ -309,6 +382,7 @@ function toggleAugment(id) {
 
 function renderRoster() {
   if (!matchFilters.open) return;
+  hideDetailsIn(rosterList);
   const query = normalized(search.value);
   const selected = new Set(selectionIds());
   const collab = collabMembers(roster, match.colladIds);
@@ -328,12 +402,12 @@ function renderRoster() {
     const button = make('button', 'champion-option');
     button.type = 'button';
     button.dataset.champion = champion.id;
+    button.dataset.detailChampion = champion.id;
     button.setAttribute('aria-pressed', selected.has(champion.id));
     const traits = visibleChampionTraits(champion, collab);
     const notes = [roles[champion.role], ...traits.map((id) => traitNames.get(id))];
     if (champion.unlockRequired) notes.push('Cần mở khóa');
-    button.title = notes.join(' · ');
-    button.setAttribute('aria-label', `${champion.name}, ${champion.cost} vàng · ${button.title}`);
+    button.setAttribute('aria-label', `${champion.name}, ${champion.cost} vàng · ${notes.join(' · ')}`);
     const text = make('span', 'champion-text');
     const icons = make('span', 'champion-traits');
     icons.append(...traits.map(traitIcon));
@@ -352,6 +426,7 @@ function visibleChampionTraits(champion, collab) {
 }
 
 function renderSelection() {
+  hideDetailsIn(pickedList);
   const ids = selectionIds();
   byId('collad-count').textContent = match.colladIds.length;
   byId('locked-count').textContent = match.lockedIds.length;
@@ -371,6 +446,7 @@ function renderSelection() {
     remove.append(championMark(championsById.get(id)), make('span', '', `${name} ×`));
     remove.type = 'button';
     remove.dataset.champion = id;
+    remove.dataset.detailChampion = id;
     remove.setAttribute('aria-label', `Bỏ chọn ${name}`);
     return remove;
   }));
@@ -401,20 +477,22 @@ function planSettings() {
 }
 
 function renderEmblems() {
-  const selected = new Map();
-  for (const id of match.emblemIds) selected.set(id, (selected.get(id) ?? 0) + 1);
-  pickedEmblems.replaceChildren(...[...selected].map(([id, count]) => {
+  hideDetailsIn(pickedEmblems);
+  pickedEmblems.replaceChildren(...match.emblemIds.map((id, index) => {
     const name = traitNames.get(id);
-    const chip = make('button', 'pick emblem-pick');
-    chip.append(traitIcon(id), make('span', '', `Ấn ${name}${count > 1 ? ` ×${count}` : ''} −`));
-    chip.type = 'button';
-    chip.dataset.emblem = id;
-    chip.setAttribute('aria-label', `Bớt một Ấn ${name}`);
+    const chip = make('div', 'owned-emblem');
+    chip.dataset.detailTrait = id;
+    const remove = make('button', 'owned-emblem-remove', '×');
+    remove.type = 'button';
+    remove.dataset.emblemIndex = index;
+    remove.setAttribute('aria-label', `Bỏ Ấn ${name} khỏi ô ${index + 1}`);
+    chip.append(traitIcon(id), make('span', '', name), remove);
     return chip;
   }));
-  byId('add-emblem').disabled = match.emblemIds.length >= maxManualEmblems || !emblemSelect.value;
+  byId('emblem-count').textContent = `${match.emblemIds.length}/${maxManualEmblems}`;
+  byId('add-emblem').disabled = match.emblemIds.length >= maxManualEmblems || !roster.emblemTraits.length;
   byId('emblem-status').textContent = roster.emblemTraits.length
-    ? `${match.emblemIds.length}/${maxManualEmblems} Ấn · Ước tính các tướng cầm Ấn còn ô trang bị.`
+    ? 'Gợi ý giả định tướng cầm Ấn còn ô trang bị.'
     : 'Bộ dữ liệu này chưa khai báo Ấn tộc/hệ.';
 }
 
@@ -465,6 +543,7 @@ function renderValidation() {
 }
 
 function setResultState(title, detail) {
+  hideDetailsIn(resultTraits);
   const box = make('div', 'empty-results');
   const ornament = make('span', 'empty-mark', '◇');
   ornament.setAttribute('aria-hidden', 'true');
@@ -526,6 +605,7 @@ function toggleChampion(id) {
 }
 
 function renderDataset() {
+  hideDetailsIn(document.body);
   roster = imported ?? set19Roster;
   rosterList.replaceChildren();
   meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster) : null;
@@ -554,10 +634,6 @@ function renderDataset() {
   }));
   levelInput.value = match.level;
   modeInput.value = match.mode;
-  emblemSelect.replaceChildren(new Option('Chọn Ấn tộc/hệ', ''),
-    ...roster.emblemTraits.slice().sort((a, b) => traitNames.get(a).localeCompare(traitNames.get(b), 'vi'))
-      .map((id) => new Option(`Ấn ${traitNames.get(id)}`, id)));
-  emblemSelect.disabled = !roster.emblemTraits.length;
   renderWorkflow();
   renderAugments();
   renderValidation();
@@ -571,9 +647,12 @@ function traitChip(trait, emblems = 0) {
     : emblems && reached && count !== reached ? `${name} · mốc ${reached} (${count})` : `${count} ${name}`;
   const chip = make('li', 'trait');
   chip.dataset.trait = id;
+  chip.dataset.detailTrait = id;
+  chip.dataset.detailLevel = reached;
+  chip.tabIndex = 0;
   chip.dataset.style = reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
   chip.append(traitIcon(id), make('span', 'trait-label', label));
-  chip.title = `${name} · ${reached ? `Mốc ${reached}` : 'Chưa kích hoạt'}${next ? ` · Mốc tiếp theo ${next}` : ''}`;
+  chip.setAttribute('aria-label', `${label} · ${reached ? `Đang kích mốc ${reached}` : 'Chưa kích hoạt'}${next ? ` · Mốc tiếp theo ${next}` : ''}`);
   if (emblems) chip.append(make('span', 'trait-emblems', `+${emblems} Ấn`));
   return chip;
 }
@@ -983,6 +1062,7 @@ function renderLineupChoices(entries, render, { reset = false } = {}) {
   });
 
   function show(index) {
+    hideDetailsIn(resultTraits);
     const { card, traits, info } = render(entries[index], index);
     suggestions.replaceChildren(card);
     resultTraits.replaceChildren(traits.children.length ? traits : make('p', 'tray-empty', 'Chưa có mốc tộc hệ kích hoạt.'));
@@ -1127,27 +1207,39 @@ function renderMetaSizes(value = 0) {
 }
 
 function renderAugmentEmblemFields(augments) {
+  hideDetailsIn(metaEmblemChoices);
   const previous = document.activeElement;
   const focusId = metaEmblemChoices.contains(previous) ? previous.id : '';
   const groups = augments.filter(({ emblemChoices }) => emblemChoices).map((augment) => {
-    const group = make('fieldset', 'augment-emblem-group');
-    group.append(make('legend', '', `Ấn nhận từ ${augment.name}`));
-    const names = augmentEmblemOptions(roster, augment).sort((a, b) => traitNames.get(a).localeCompare(traitNames.get(b), 'vi'));
+    const group = make('section', 'augment-emblem-group');
+    const groupHeading = make('div', 'augment-emblem-heading');
+    const slots = make('div', 'augment-emblem-slots');
     const choices = augmentEmblemChoices(roster, augment, match.augmentEmblems);
+    const ready = choices.slice(0, augment.emblemChoices).filter(Boolean).length;
+    const title = make('h4', '', `Ấn từ ${augment.name}`);
+    title.id = `augment-emblem-title-${augment.id}`;
+    group.setAttribute('aria-labelledby', title.id);
+    groupHeading.append(title, make('span', '', `${ready}/${augment.emblemChoices} đã chọn`));
     const count = Math.max(augment.emblemChoices + 1, choices.findLastIndex(Boolean) + 2);
     choices.slice(0, count).forEach((id, index) => {
       const required = index < augment.emblemChoices;
-      const label = make('label', 'augment-emblem-field');
-      const select = make('select');
-      select.id = `augment-emblem-${augment.id}-${index}`;
-      select.dataset.augment = augment.id;
-      select.dataset.index = index;
-      select.replaceChildren(new Option(required ? 'Chọn Ấn đã nhận' : 'Chưa nhận thêm', ''),
-        ...names.map((trait) => new Option(`Ấn ${traitNames.get(trait)}`, trait)));
-      select.value = id;
-      label.append(make('span', '', required ? `Ấn ${index + 1}` : `Ấn ${index + 1} nếu đã nhận`), select);
-      group.append(label);
+      const button = make('button', 'augment-emblem-slot');
+      button.type = 'button';
+      button.id = `augment-emblem-${augment.id}-${index}`;
+      button.dataset.augment = augment.id;
+      button.dataset.index = index;
+      button.dataset.filled = Boolean(id);
+      button.setAttribute('aria-haspopup', 'dialog');
+      if (id) button.dataset.detailTrait = id;
+      const empty = make('span', 'emblem-slot-placeholder', '+');
+      empty.setAttribute('aria-hidden', 'true');
+      const text = make('span', 'emblem-slot-text');
+      text.append(make('small', '', required ? `Ấn ${index + 1}` : `Ấn ${index + 1} · nếu đã nhận`),
+        make('strong', '', id ? traitNames.get(id) : required ? 'Chọn Ấn' : 'Thêm Ấn'));
+      button.append(id ? traitIcon(id) : empty, text);
+      slots.append(button);
     });
+    group.append(groupHeading, slots);
     return group;
   });
   metaEmblemChoices.replaceChildren(...groups);
@@ -1298,15 +1390,21 @@ byId('change-meta-augment').addEventListener('click', () => {
   augmentSearch.scrollIntoView({ block: 'center' });
   augmentSearch.focus({ preventScroll: true });
 });
-metaEmblemChoices.addEventListener('change', (event) => {
-  const select = event.target.closest('select[data-augment]');
-  const augment = roster.augments.find(({ id }) => id === select?.dataset.augment);
+metaEmblemChoices.addEventListener('click', (event) => {
+  const slot = event.target.closest('button[data-augment]');
+  const augment = roster.augments.find(({ id }) => id === slot?.dataset.augment);
   if (!augment) return;
+  const index = Number(slot.dataset.index);
   const choices = augmentEmblemChoices(roster, augment, match.augmentEmblems);
-  choices[Number(select.dataset.index)] = select.value;
-  match.augmentEmblems[augment.id] = choices;
-  save();
-  renderAugmentBuilds();
+  chooseEmblem({ title: `${augment.name} · Ấn ${index + 1}`, options: augmentEmblemOptions(roster, augment), selected: choices[index],
+    onSelect: (id) => {
+      choices[index] = id;
+      match.augmentEmblems[augment.id] = choices;
+      save();
+      renderAugmentBuilds();
+      byId(slot.id)?.focus({ preventScroll: true });
+    },
+  });
 });
 byId('apply-meta-augment').addEventListener('click', () => {
   if (!viewedAugment) return;
@@ -1331,21 +1429,23 @@ byId('workflows').addEventListener('change', (event) => {
   if (workflow !== 'augment') refreshMeta();
 });
 
-emblemSelect.addEventListener('change', renderEmblems);
 byId('add-emblem').addEventListener('click', () => {
-  if (!emblemSelect.value || match.emblemIds.length >= maxManualEmblems) return;
-  match.emblemIds.push(emblemSelect.value);
-  renderEmblems();
-  matchChanged();
-  generate();
+  if (match.emblemIds.length >= maxManualEmblems) return;
+  chooseEmblem({ title: 'Thêm Ấn tộc/hệ', options: roster.emblemTraits, onSelect: (id) => {
+    match.emblemIds.push(id);
+    renderEmblems();
+    if (byId('add-emblem').disabled) pickedEmblems.querySelector('.owned-emblem:last-child button')?.focus({ preventScroll: true });
+    matchChanged();
+    generate();
+  } });
 });
 
 pickedEmblems.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-emblem]');
+  const button = event.target.closest('button[data-emblem-index]');
   if (!button) return;
-  match.emblemIds.splice(match.emblemIds.indexOf(button.dataset.emblem), 1);
+  match.emblemIds.splice(Number(button.dataset.emblemIndex), 1);
   renderEmblems();
-  emblemSelect.focus();
+  byId('add-emblem').focus();
   matchChanged();
   if (match.emblemIds.length) generate();
 });

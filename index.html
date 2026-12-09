@@ -73,12 +73,9 @@
           </section>
 
           <section id="emblem-setup" class="emblem-setup" aria-labelledby="emblem-title" hidden>
-            <h3 id="emblem-title">Ấn bạn đang có</h3>
-            <div class="emblem-fields">
-              <label><span class="sr-only">Chọn Ấn tộc/hệ</span><select id="emblem-select"></select></label>
-              <button id="add-emblem" class="button outline" type="button">Thêm Ấn</button>
-            </div>
-            <div class="picked" id="picked-emblems"></div>
+            <h3 id="emblem-title">Ấn bạn đang có <small id="emblem-count"></small></h3>
+            <div class="picked-emblems" id="picked-emblems"></div>
+            <button id="add-emblem" class="button emblem-add" type="button" aria-haspopup="dialog"><span aria-hidden="true">+</span> Thêm Ấn</button>
             <p class="picker-description" id="emblem-status"></p>
           </section>
 
@@ -191,6 +188,19 @@
         </div>
         <article id="champion-guide-info" class="champion-guide-info" aria-label="Nội tại và kỹ năng"></article>
       </div>
+    </dialog>
+    <dialog class="emblem-picker" id="emblem-picker" aria-labelledby="emblem-picker-title">
+      <div class="emblem-picker-heading">
+        <h2 id="emblem-picker-title">Chọn Ấn</h2>
+        <form method="dialog"><button class="button outline" type="submit">Đóng</button></form>
+      </div>
+      <label class="search-label">
+        <span class="sr-only">Tìm Ấn tộc/hệ</span>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" placeholder="Tìm Ấn tộc/hệ…" autocomplete="off">
+      </label>
+      <div class="emblem-picker-grid" aria-label="Danh sách Ấn"></div>
+      <button id="clear-emblem-choice" class="button quiet" type="button" hidden>Bỏ Ấn khỏi ô</button>
     </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>

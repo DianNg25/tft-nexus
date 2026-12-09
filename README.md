@@ -1,78 +1,75 @@
-# TFT Nexus
+<p align="center">
+  <img width="64" height="64" src="src/nexus-icon.png" alt="">
+</p>
 
-Web app tiếng Việt gợi ý đội hình từ danh sách tướng Collab của từng trận. Bạn chọn toàn bộ tướng Collab xuất hiện trong trận, kể cả những tướng chưa mua. Bạn cũng có thể khóa các tướng muốn giữ để chúng xuất hiện trong mọi gợi ý.
+<h1 align="center">TFT Nexus</h1>
 
-## Tải app
+<p align="center">
+  Trợ lý đội hình tiếng Việt cho ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · Patch 19.1
+</p>
 
-Mở [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases) và chọn bản phù hợp:
+<p align="center">
+  <a href="https://github.com/DianNg25/tft-nexus/releases/latest"><strong>Tải bản mới nhất</strong></a>
+  · <a href="#dùng-nhanh">Dùng nhanh</a>
+  · <a href="#chạy-mã-nguồn">Chạy mã nguồn</a>
+</p>
 
-- **Windows 64-bit** — tải và mở `TFT-Nexus-v<phiên-bản>-Windows-x64.exe` trực tiếp. App dùng WebView2 của Microsoft. Nếu máy chưa có runtime, app sẽ hiện nút mở trang tải.
-- **Windows, macOS hoặc Linux** — tải `TFT-Nexus-v<phiên-bản>-Offline.html` và mở bằng trình duyệt. Tệp có sẵn giao diện và bộ tính đội hình.
-- **Dữ liệu mùa 19** — tải `TFT-Nexus-v<phiên-bản>-Set19-19.1.json`, mở app rồi dùng **Nhập dữ liệu mùa** nếu cần nhập lại dữ liệu.
+<p align="center">
+  <img width="1080" src="docs/giao-dien.webp" alt="Bàn đấu TFT Nexus với Ấn Heartsteel. Bảng bên phải làm nổi bật hiệu ứng ở mốc 5 Heartsteel.">
+</p>
 
-Hai bản tải về chạy offline. Bạn có thể dùng tệp có hậu tố `-SHA256SUMS.txt` trong bản phát hành để kiểm tra các tệp đã tải.
+## Tải và mở app
 
-## Chạy mã nguồn
+| Tệp trong bản phát hành | Cách mở |
+| --- | --- |
+| `TFT-Nexus-v<phiên-bản>-Windows-x64.exe` | Mở trực tiếp trên Windows 64-bit. App dùng Microsoft Edge WebView2 và hiện link tải nếu máy thiếu runtime. |
+| `TFT-Nexus-v<phiên-bản>-Offline.html` | Mở bằng trình duyệt trên Windows, macOS hoặc Linux. |
+| `TFT-Nexus-v<phiên-bản>-Set19-19.1.json` | Bộ dữ liệu đi kèm. Mở **Nhập dữ liệu mùa** nếu muốn nhập lại. |
 
-Cần Node.js 22.12+ (nhánh 22) hoặc Node.js 24 trở lên.
+Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong bản phát hành cung cấp mã kiểm tra cho các tệp tải về. [GitHub Releases](https://github.com/DianNg25/tft-nexus/releases/latest)
 
-```sh
-npm ci
-npm run dev
-```
+## Dùng nhanh
 
-Mở địa chỉ Vite in trong terminal. Chạy `npm test` để kiểm thử thuật toán và dữ liệu nhập. Chạy `npm run build` để tạo web tĩnh trong `dist/`, sau đó dùng `npm run preview` để kiểm tra bản build.
+| Tab | Thao tác | Gợi ý của app |
+| --- | --- | --- |
+| **Meta theo lõi** | Bấm một lõi để xem đội hình. Với lõi trao Ấn ngẫu nhiên, bấm từng ô Ấn và chọn loại đã nhận. | Đội hình theo lõi và meta, có bộ lọc số ô hoặc **Lọc theo trận hiện tại**. |
+| **Đội hình theo Ấn** | Bấm **Thêm Ấn**, tìm theo tên tiếng Việt hoặc tiếng Anh. Thêm được tối đa 3 Ấn, kể cả Ấn trùng. | Mốc thật sự mở thêm, người cầm Ấn, tuyến trước, chủ lực và trang bị. |
+| **Đội hình Collab** | Đánh dấu tướng Collab của trận, kể cả tướng chưa mua. | **Cân bằng** tìm đội hình đạt mốc đầu khi khả thi. **Ưu tiên Collab** tìm mốc cao nhất có thể. |
 
-Chạy `npm run build:offline` để tạo bản HTML độc lập hoặc chạy `npm run package:windows` trên Windows để tạo tệp `dist-desktop/TFT-Nexus-Windows-x64.exe`. Đóng gói EXE cần NuGet và bộ công cụ Visual Studio C++ x64.
+1. Chọn cấp, tướng muốn giữ và tướng đã mở khóa trong **Bộ lọc trận**. Ba tab dùng chung các thông tin này. Bấm **Trận mới** để đặt lại.
+2. Chọn **Phương án** và xem bàn 4 hàng, 7 cột. Bấm tướng rồi chọn ô, hoặc kéo tướng để chỉnh vị trí. Bấm **Về vị trí gợi ý** để đặt lại bàn.
+3. Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL. Mã Mùa 19 chứa tối đa 10 tướng. App có **Sao chép danh sách** cho đội hình lớn hơn hoặc mùa tùy chỉnh.
 
-## Sử dụng
+### Đọc hiệu ứng ngay trên bàn
 
-- **Meta theo lõi** — chọn lõi trong danh mục để mở thẻ hiệu ứng, bậc, vòng xuất hiện và các đội hình liên quan. Có thể lọc số ô hoặc dùng **Lọc theo trận hiện tại** để áp dụng cấp, lõi, tướng muốn giữ và trạng thái mở khóa.
-- **Đội hình theo Ấn** — thêm tối đa 3 Ấn đang có, kể cả nhiều bản cùng loại. App chọn tướng cầm hợp lệ, tính mốc sau khi gắn và báo các Ấn cần thêm người cầm.
-- **Đội hình Collab** — chọn tướng thuộc Collab trong trận. Chế độ **Cân bằng** đạt mốc Collab đầu tiên khi khả thi. **Ưu tiên Collab** đạt mốc cao nhất có thể. App cân nhắc meta và các tộc/hệ khác khi xếp hạng các đội hình đạt mốc.
+- Rê chuột vào tộc/hệ bên phải để đọc mô tả và các mốc. Mốc đang kích được tô nổi. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
+- Rê chuột vào tướng trong danh sách chọn ở góc trái để xem nội tại, kỹ năng và điều kiện mở khóa. Giá trị thay đổi theo sao trong thẻ rê chuột dùng mốc 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
+- Mở **Trang bị gợi ý** để xem đồ cho chủ lực và tướng chống chịu. Gợi ý ưu tiên dữ liệu của đội hình meta phù hợp, dùng thêm thống kê từng tướng và chừa ô cho Ấn đã gán.
 
-Cấp hiện tại, tướng muốn giữ và tướng đã mở khóa dùng chung trong một trận. Mỗi tab dùng lựa chọn riêng của nó để tính đội hình. Đánh dấu tướng ở **Tướng muốn giữ** cũng tính tướng đó là đã mở khóa. **Trận mới** xóa các lựa chọn của trận.
+## App xếp đội hình như thế nào?
 
-Chọn **Phương án** để xem vị trí gợi ý trên bàn cờ 4 hàng, 7 cột. Khi tự ghép đội, app dùng vị trí tham chiếu phù hợp với vai trò của từng tướng. Bấm một tướng rồi chọn ô, hoặc kéo tướng sang vị trí mới. Bấm **Về vị trí gợi ý** để đặt lại. Bảng **Tộc hệ** cập nhật icon và màu mốc theo phương án. Mở dòng **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu.
+### Ấn và điều kiện của lõi
 
-Tab **Đội hình theo Ấn** so sánh mốc trước và sau khi gắn Ấn. Ví dụ, 3 tướng Heartsteel cộng 1 Ấn vẫn ở mốc 3, còn 4 tướng cộng 1 Ấn mở mốc 5. App ưu tiên phương án thực sự mở mốc, sau đó xét tuyến trước, chủ lực, trang bị và đội hình tham chiếu của patch. Mỗi Ấn có người cầm và lý do đề xuất. Ấn Heartsteel ưu tiên tướng tuyến trước tận dụng giáp, kháng phép và Bias. Nếu tướng muốn giữ chặn mốc, app hiển thị mốc hiện tại và số còn thiếu.
+App so mốc trước và sau khi gắn Ấn. Với Heartsteel, 3 tướng và 1 Ấn vẫn ở mốc 3. Đội hình cần 4 tướng và 1 Ấn để mở mốc 5. App ưu tiên mốc mở thêm, sau đó xét chất lượng tuyến trước và chủ lực. Gợi ý người cầm giả định tướng còn ô đồ và chưa có sẵn tộc/hệ đó.
 
-**Trang bị gợi ý** ưu tiên chủ lực và tướng chống chịu trên bàn hiện tại. App dùng bộ đồ của đội hình meta khi có dữ liệu phù hợp, rồi dùng thống kê của từng tướng. Gợi ý chừa chỗ cho Ấn đã gán. Tên và icon trang bị có sẵn offline.
+Danh mục patch 19.1 có **94 Bạc**, **149 Vàng** và **122 Kim Cương**. Bấm lõi để đọc mô tả tiếng Việt và vòng xuất hiện nếu có trong nguồn. Danh sách cuộn chứa toàn bộ các lõi đang khớp bộ lọc. Với **Cây Tộc/Hệ** hoặc lõi khác trao Ấn ngẫu nhiên, app đợi đủ các Ấn bắt buộc để tính đội hình. **Thứ Hạng Tộc Hệ** xét các mốc tộc/hệ không độc nhất, bắt đầu từ mốc có 2 tộc/hệ kích hoạt. **Cursed Crown** cộng 2 ô trên bàn. [Dữ liệu Mùa 19 tiếng Việt](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json)
 
-Mở **Kỹ năng tướng** để tra nội tại, kỹ năng kích hoạt và điều kiện mở khóa của 94 tướng Mùa 19, kể cả khi dùng offline. Chọn cấp sao để xem giá trị tương ứng. Trên bàn đấu, chọn tướng rồi bấm **Xem kỹ năng** hoặc bấm chuột phải vào tướng. Khi đội hình dùng lõi đổi kỹ năng, app hiển thị hiệu ứng lõi bên cạnh kỹ năng gốc. [Dữ liệu kỹ năng tiếng Việt Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json)
+### Meta, tuyến trước và chủ lực
 
-Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL. Mã Mùa 19 lưu danh sách tối đa 10 tướng. Với dữ liệu mùa tùy chỉnh hoặc đội hình nhiều hơn 10 tướng, dùng **Sao chép danh sách** để lấy tên các tướng. Trang bị và cách nhóm vai trò xem ngay trên bàn đấu trong app.
+App kiểm tra nguồn meta khi mở phần xem lõi và mỗi 15 phút khi phần này còn mở. Patch và giờ dữ liệu hiện trong app. Bản offline dùng snapshot đi kèm. [Nguồn thống kê đội hình cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo)
 
-## Gợi ý theo lõi
+App kiểm tra điều kiện lõi tướng, vị trí, trang bị, vai trò tầm xa hoặc cận chiến và chất lượng tuyến trước. Chẳng hạn, mẫu Annie chủ lực với Tibbers yêu cầu lõi **Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu**. Khi có thông tin, app dùng hạng trung bình, tỉ lệ top 4 và số trận ở cấp tương ứng. Các mức **Mạnh**, **Khá** và **Mỏng** là ước tính từ dữ liệu đội hình.
 
-Danh mục patch 19.1 hiển thị **94 Bạc, 149 Vàng và 122 Kim Cương**. Dữ liệu có 372 mục, gồm 7 bản nâng cấp nội bộ của Mô Hình Đa Cấp Độ được đánh dấu loại khỏi danh mục. Hai lõi trong danh mục chưa có vòng xuất hiện trong nguồn. Những biến thể Hộp Mù cùng tên được phân biệt bằng vòng chọn và chi phí. Cuộn danh sách để xem toàn bộ lõi. Bấm lõi để đọc mô tả tiếng Việt và vòng có thể xuất hiện. [Nguồn dữ liệu Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json)
+## Dữ liệu và nguồn ảnh
 
-App đóng gói icon game từ CommunityDragon và CDN MetaTFT. Các icon nguồn dùng chung bảng màu neon được chỉnh theo bậc Bạc, Vàng hoặc Kim Cương. Các lõi có quy tắc xếp đội gồm những nhóm sau.
+Snapshot Mùa 19 có **94 tướng**, **49 tộc/hệ** và **22 loại Ấn**. Sona có Collab cố định và chỉ được tính khi lên bàn. K/DA tính mốc theo tổng sao, bộ tính mặc định ước tính mỗi tướng ở 1 sao. Hai dạng Akali dùng chung một suất. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị. [Snapshot mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json)
 
-- **Ấn xác định:** app chọn tướng hợp lệ mang Ấn, tránh đặt lại Ấn lên tướng đã có tộc/hệ đó, rồi tính lại các mốc. Gợi ý giả định tướng cầm Ấn còn ô trang bị.
-- **Ấn nhận trong trận:** với lõi có Ấn ngẫu nhiên hoặc Ấn đi kèm tướng, hãy chọn loại Ấn đã nhận để hiện đội hình. Các lõi nhận thêm Ấn ở vòng sau có ô nhập khi Ấn đã về. **Thứ Hạng Tộc Hệ** ưu tiên kích nhiều tộc/hệ không độc nhất và hiển thị số tộc/hệ đang kích so với mốc đầu là 2.
-- **Lõi cộng ô:** Cursed Crown cộng 2 ô vào sức chứa của bàn mà vẫn giữ nguyên cấp người chơi.
-- **Lõi định hướng:** app tăng ưu tiên cho tướng, nhóm giá vàng hoặc tộc/hệ phù hợp. Đây là điểm ưu tiên để xếp hạng đội hình; app chưa mô phỏng giao tranh.
+Ảnh tướng và icon thuộc Riot Games, được đóng gói từ nguồn MetaTFT và CommunityDragon. 93 tướng có ảnh kích thước lớn. Baron Nashor dùng ảnh 38 × 38 px từ snapshot. [Ảnh và mã Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_en_us.json) · [CommunityDragon](https://www.communitydragon.org/) · [Ảnh Baron Nashor](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units/baronnashor.png)
 
-Mô tả của lõi bao gồm hiệu ứng trao tài nguyên, điều kiện theo vòng và điều kiện combat khi có trong dữ liệu. Mô phỏng kinh tế, giao tranh và phần thưởng trong trận nằm ngoài bộ tính đội hình hiện tại.
+<details>
+<summary>Định dạng JSON cho mùa tùy chỉnh</summary>
 
-## Đội hình meta
-
-Bấm một lõi để xem đội hình ngay. App dùng [nguồn thống kê cộng đồng mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo), hiện patch và giờ dữ liệu, kiểm tra nguồn khi mở phần xem lõi và kiểm tra lại mỗi 15 phút trong lúc phần này đang mở. Khi mất mạng, app vẫn có snapshot đi kèm.
-
-App đối chiếu các lõi đổi vai trò với trang bị, vị trí và số sao trong mẫu để nhận diện đội hình phụ thuộc lõi tướng. Ví dụ, Annie chủ lực cần lõi **Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu** và Tibbers trên bàn. Các đội hình dùng Annie để chống chịu vẫn có thể phù hợp với lõi khác. Phần **Đánh giá đội hình** hiện điều kiện lõi, tuyến trước, chủ lực tầm xa và cận chiến, cùng các hiệu ứng giảm hồi máu, giáp hoặc kháng phép tìm thấy trong bộ đồ mẫu.
-
-Xếp hạng cân nhắc cả hai tuyến, mốc tộc/hệ, số sao, trang bị, hạng trung bình, tỉ lệ top 4 và số trận khi có dữ liệu. Mức **Mạnh**, **Khá** và **Mỏng** là ước tính từ vai trò, vị trí và trang bị. Số trận ghi nhận lõi được hiển thị riêng khi nguồn cung cấp. Hạng của nhóm đội hình và hạng của phương án theo cấp lấy từ các mẫu tương ứng.
-
-Khi chọn **Lọc theo trận hiện tại**, app tìm cả các phương án được ghi nhận ở cấp đó và kiểm tra số ô, tướng muốn giữ và tướng đã mở khóa. Nếu thiếu phương án phù hợp, app tự ghép theo lõi. Tab Collab dùng meta làm tham chiếu để xếp hạng đội hình sinh từ tướng và mốc tộc/hệ. Số tướng trùng mô tả độ gần với đội hình tham chiếu.
-
-## Dữ liệu mùa
-
-App mở mặc định với **ĐTCL Mùa 19 · Nhạc Hội Muôn Màu · patch 19.1**, gồm 94 tướng và 49 tộc/hệ từ [snapshot dữ liệu cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/data.json). Tên tộc/hệ dùng [dữ liệu tiếng Việt mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_vi_vn.json), gồm các tên gốc như Collab, Ionic Spark và Indie. Có thể tìm bằng tên tiếng Việt hoặc tiếng Anh. Sona có Collab cố định và chỉ được tính khi có trên bàn. K/DA giữ đủ mốc tổng sao, còn bộ tính ước tính mỗi tướng ở 1 sao. App dùng trạng thái mở khóa bạn nhập và loại trừ hai biến thể Akali khỏi cùng một đội hình.
-
-Ảnh tướng và các icon thuộc Riot Games. App đóng gói ảnh lớn đã đối chiếu cho 93 tướng, cùng đủ 49 icon tộc/hệ và kiểu màu mốc có trong nguồn. Baron Nashor dùng ảnh cũ 38 × 38 px. Các mốc thiếu kiểu màu dùng nền trung tính. [Nguồn ảnh tướng và mã Mùa 19](https://data.metatft.com/lookups/TFTSet19_latest_en_us.json) · [Ảnh Baron Nashor](https://github.com/clutch-ai1/claudeTFTmeloo/blob/c35e5dc49d9506284d141a4cdc6d3b1ed806a78d/docs/icons/units/baronnashor.png)
-
-Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ liệu mùa 19** đưa app trở lại snapshot đi kèm. Dữ liệu nhập và lựa chọn trận được lưu trên thiết bị.
+Bấm **Nhập dữ liệu mùa** để chọn tệp JSON. Bấm **Dùng dữ liệu mùa 19** để trở về snapshot đi kèm.
 
 ```json
 {
@@ -89,13 +86,26 @@ Dùng **Nhập dữ liệu mùa** để thay bộ dữ liệu. **Dùng dữ li�
 }
 ```
 
-- `maxLevel` từ 2 đến 12. Danh sách cần ít nhất `maxLevel` tướng và tối đa 120 tướng.
-- Mỗi id tộc/hệ và id tướng phải duy nhất trong danh sách tương ứng. Dùng chữ thường không dấu, số, dấu gạch ngang hoặc dấu gạch dưới.
-- Khai báo `collad` trong `traits` của bộ dữ liệu. Ở từng tướng, `traits` chứa các tộc/hệ cố định, gồm cả `collad` nếu tướng luôn thuộc Collab. Có thể khai báo `englishName` làm tên tìm kiếm bổ sung. Có thể khai báo `countBy: "stars"` cho các tộc/hệ tính theo tổng sao.
-- `role` nhận `tank`, `carry` hoặc `support`. `cost` từ 1 đến 7. Đặt `colladEligible: false` để ẩn một tướng khỏi danh sách chọn Collab.
+- `maxLevel` từ 2 đến 12. Khai báo ít nhất `maxLevel` tướng và tối đa 120 tướng.
+- ID tướng và tộc/hệ phải duy nhất trong danh sách tương ứng. Dùng chữ thường không dấu, số, gạch ngang hoặc gạch dưới. Tộc/hệ `collad` phải có trong bộ dữ liệu. Thêm ID này vào `traits` của các tướng Collab cố định.
+- Mỗi tướng có `cost` từ 1 đến 7 và `role` là `tank`, `carry` hoặc `support`. Dùng `colladEligible: false` để ẩn khỏi danh sách Collab, `unlockRequired: true` cho tướng cần mở khóa và `exclusiveGroup` cho các dạng loại trừ lẫn nhau.
+- Tộc/hệ hỗ trợ `englishName` và `countBy: "stars"`. Dùng `emblemTraits` để liệt kê ID các tộc/hệ có Ấn.
+- Mỗi mục `augments` cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`). Các trường hiển thị gồm `description`, `rounds`, `englishName`, `iconKind` và `portraitChampion`. Các trường xếp đội gồm `emblem`, `focusTrait`, `focusChampion`, `focusCost` và `bonusSlots`. Dùng `emblemChoices` cho số Ấn bắt buộc và `maxEmblemChoices` cho tổng số Ấn có thể nhận.
 
-- `unlockRequired: true` đánh dấu tướng cần mở khóa trong trận. Các mục có chung `exclusiveGroup` chiếm cùng một lựa chọn trong đội hình.
+</details>
 
-- Có thể thêm `augments` vào dữ liệu tùy chỉnh. Mỗi lõi cần `id`, `name`, `tier` (`silver`, `gold` hoặc `prismatic`). Các trường `description`, `rounds`, `englishName`, `iconKind` và `portraitChampion` dùng để hiển thị. Các trường `emblem`, `focusTrait`, `focusChampion`, `focusCost`, `bonusSlots` điều khiển xếp đội. Dùng `emblemChoices` cho số Ấn cần biết trước khi xếp đội và `maxEmblemChoices` khi lõi có thể trao thêm Ấn sau đó.
+## Chạy mã nguồn
 
-- `emblemTraits` liệt kê mã các tộc/hệ có Ấn. Snapshot mùa 19 khai báo 21 loại.
+Cần Node.js 22.12 trở lên trong nhánh 22 hoặc Node.js 24 trở lên.
+
+```sh
+npm ci
+npm run dev
+```
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `npm test` | Kiểm thử thuật toán và dữ liệu. |
+| `npm run build` | Tạo bản web tĩnh trong `dist/`. Dùng `npm run preview` để mở bản build. |
+| `npm run build:offline` | Tạo bản HTML chạy độc lập. |
+| `npm run package:windows` | Tạo `dist-desktop/TFT-Nexus-Windows-x64.exe` trên Windows. Cần NuGet và Visual Studio C++ x64. |
