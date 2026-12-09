@@ -175,19 +175,21 @@ select { padding: 0 9px; }
 .equipment-item img { width: 19px; height: 19px; object-fit: contain; border-radius: 4px; flex-shrink: 0; }
 .trait-list { display: flex; flex-wrap: wrap; gap: 6px; }
 .synergy .trait-list { display: grid; }
-.trait { --trait-color: #c2d9ef; --trait-edge: #506782; --trait-bg: #25364a; display: inline-flex; min-width: 0; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; color: var(--trait-color); border: 1px solid var(--trait-edge); background: var(--trait-bg); border-radius: 7px; padding: 3px 7px 3px 4px; }
-.trait[data-style="inactive"] { --trait-color: #b4c3d6; --trait-edge: #364860; --trait-bg: #192637; font-weight: 500; }
-.trait[data-style="bronze"] { --trait-color: #f6d0b5; --trait-edge: #9b6a50; --trait-bg: #38291f; }
-.trait[data-style="silver"] { --trait-color: #e3edf7; --trait-edge: #8799ae; --trait-bg: #2c394b; }
-.trait[data-style="gold"] { --trait-color: #ffdd96; --trait-edge: #a78141; --trait-bg: #3b2e1b; }
-.trait[data-style="chromatic"] { --trait-color: #edf2ff; --trait-edge: #8995cf; --trait-bg: linear-gradient(125deg, #1e4949, #3f3260 63%, #5a3b53); }
-.trait[data-style="unique"] { --trait-color: #ffe0d3; --trait-edge: #ac6a58; --trait-bg: #422923; }
+:is(.trait, .detail-breakpoint) { --trait-color: #c8dae5; --trait-edge: #4b6475; --trait-bg: #24343f; --trait-mark: #395262; }
+.trait { display: inline-flex; min-width: 0; align-items: center; gap: 5px; font-size: 12px; font-weight: 650; color: var(--trait-color); border: 1px solid var(--trait-edge); background: var(--trait-bg); border-radius: 7px; padding: 3px 7px 3px 4px; }
+.trait[data-style="inactive"] { --trait-color: #b3c0c8; --trait-edge: #39444d; --trait-bg: #1b252e; --trait-mark: #303c47; font-weight: 500; }
+[data-style="bronze"] { --trait-color: #ffd7b9; --trait-edge: #a5653d; --trait-bg: #39251c; --trait-mark: #86502f; }
+[data-style="silver"] { --trait-color: #f0f5fc; --trait-edge: #99a8b8; --trait-bg: #29323d; --trait-mark: #66788b; }
+[data-style="gold"] { --trait-color: #ffe3a0; --trait-edge: #c99a43; --trait-bg: #403019; --trait-mark: #896720; }
+[data-style="chromatic"] { --trait-color: #e9faff; --trait-edge: #81aadb; --trait-bg: linear-gradient(116deg, #204147, #2c3657 62%, #413253); --trait-mark: linear-gradient(145deg, #3e8289, #636291); }
+[data-style="prismatic"] { --trait-color: #fff1ff; --trait-edge: #c99ce7; --trait-bg: linear-gradient(116deg, #285353, #38406e 38%, #613962 72%, #684540); --trait-mark: linear-gradient(145deg, #387978, #6265a9 45%, #a45f8d 78%, #a97d4a); }
+[data-style="unique"] { --trait-color: #ffddd4; --trait-edge: #c98274; --trait-bg: #442a2a; --trait-mark: #88524e; }
 .trait-label { overflow-wrap: anywhere; }
 .trait-emblems { padding-inline-start: 5px; border-inline-start: 1px solid var(--trait-edge); color: #ffe1a3; white-space: nowrap; font-size: 11px; }
 .trait-icon { --icon-size: 18px; position: relative; display: inline-grid; place-items: center; flex: 0 0 var(--icon-size); width: var(--icon-size); height: var(--icon-size); vertical-align: middle; font-size: 8px; font-weight: 800; line-height: 1; }
 .trait-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .trait-icon:has(img) .trait-fallback { visibility: hidden; }
-.trait .trait-icon { --icon-size: 22px; background: color-mix(in srgb, var(--trait-edge) 42%, transparent); clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%); }
+.trait .trait-icon { --icon-size: 22px; background: var(--trait-mark); clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%); }
 .trait .trait-icon img { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
 .trait[data-style="inactive"] .trait-icon img { filter: grayscale(1) opacity(.72); }
 .other-traits { margin-top: 7px; }
@@ -331,8 +333,8 @@ footer .quiet { font-size: 12px; }
 .detail-skill-name { color: var(--gold); font-weight: 650; margin-bottom: 4px; }
 .detail-breakpoints { display: grid; gap: 4px; margin: 5px 0 0; }
 .detail-breakpoint { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; padding: 4px 6px; align-items: start; border-radius: 6px; background: var(--surface); }
-.detail-breakpoint[data-active="true"] { background: var(--accent-bg); outline: 1px solid var(--accent-line); }
-.detail-breakpoint dt { color: var(--accent); font-weight: 700; }
+.detail-breakpoint[data-active="true"] { background: var(--trait-bg); outline: 1px solid var(--trait-edge); }
+.detail-breakpoint dt { color: var(--trait-color); font-weight: 700; }
 .detail-breakpoint dd { margin: 0; white-space: pre-line; }
 .meta-reference, .unassigned-emblems { margin-top: 7px; }
 .meta-reference { color: var(--muted); }
@@ -374,7 +376,12 @@ footer .quiet { font-size: 12px; }
 .champion-ability-stars { display: flex; gap: 5px; align-items: center; color: var(--muted); font-size: 12px; }
 .champion-ability-stars select { min-height: 30px; background: var(--raised); color: inherit; border: 1px solid var(--line); border-radius: 6px; }
 .champion-ability-text { display: grid; gap: 8px; font-size: 13px; line-height: 1.57; white-space: pre-line; }
-.champion-ability-text strong { display: block; margin-bottom: 2px; color: var(--accent); }
+.ability-section-label { color: var(--accent); }
+.champion-ability-text .ability-section-label { display: block; margin-bottom: 2px; }
+.combat-value { font-weight: 650; }
+.combat-value[data-color="physical"] { color: #ffb375; }
+.combat-value[data-color="magic"] { color: #d7a1ff; }
+.combat-value[data-color="health"] { color: #80e6a2; }
 .champion-ability-unlock { display: grid; gap: 3px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .champion-ability-unlock strong { color: var(--gold); }
 

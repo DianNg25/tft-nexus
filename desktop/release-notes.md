@@ -1,8 +1,6 @@
-## Thêm đội hình meta Mùa 19
+## Màu kỹ năng và tộc/hệ Mùa 19
 
-- Snapshot patch 19.1 gồm 46 nhóm xếp hạng, 41 nhóm Cao Thủ trở lên ở Tây Âu và 43 bài từ cộng đồng Việt. Sau khi gộp trùng, có 87 bàn khác nhau.
-- **Meta theo lõi** mở rộng lên tối đa 12 phương án. Chọn bộ lọc **Nguồn** để xem thêm, mỗi bài hiển thị mẫu thống kê hoặc tier từ nguồn.
-- **Mở trận 2-1** mở rộng lên tối đa 5 hướng có liên quan đến tướng và đồ đang có. Bấm **Xem đội hình** để xem đủ danh sách tướng.
-- Các đội hình phụ thuộc lõi tướng vẫn yêu cầu đúng lõi. Thống kê xếp hạng và Tây Âu tiếp tục cập nhật khi có kết nối.
+- Sát thương phép hiện màu tím, sát thương vật lý màu cam và Máu màu xanh lá trong nội tại và kỹ năng. Áp dụng cho cả thẻ rê chuột và cửa sổ tra kỹ năng.
+- Bảng tộc/hệ và thẻ mô tả dùng màu mốc đang kích. Bổ sung kiểu Kim Cương cho các mốc như 7 Heartsteel, 10 Ionic Spark và 21 sao K/DA.
 
-Tải `TFT-Nexus-v0.18.0-Windows-x64.exe` để mở trên Windows có WebView2. Bản `TFT-Nexus-v0.18.0-Offline.html` mở trực tiếp bằng trình duyệt.
+Tải `TFT-Nexus-v0.18.1-Windows-x64.exe` để mở trên Windows có WebView2. Bản `TFT-Nexus-v0.18.1-Offline.html` mở trực tiếp bằng trình duyệt.

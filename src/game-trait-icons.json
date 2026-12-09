@@ -265,7 +265,7 @@
         "1": "bronze",
         "3": "gold",
         "5": "gold",
-        "7": "chromatic"
+        "7": "prismatic"
       },
       "icon": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4TNkAAAAvG0AGEDUgaNs240860td1h9BFOK5tW2nuDLdC3OmDmddABdoGRJpxeSsNpIPAKDKCgdtGitLmGPbgFUlQIVYJ20KSc2MYjoGIo0MTtk9TcYnv878y+IJGgQqZ192BUOXZd6bSlaG2sYO0JmeK0LQL+pZ54ReS50a0LOiJFRXSK1BpSexWGEivOHsUBnxm95mxWGQM1Js0iZS//VmoeLM2pIURNC6mFPpkeMnaQhj0RVuTKIzX8EQq/MD+GsZCVkwYssN2QpE15tUzYxb+QsxHbvkbeA6Qv2UAAA=="
     },
@@ -304,7 +304,8 @@
       "styles": {
         "3": "bronze",
         "5": "gold",
-        "7": "chromatic"
+        "7": "chromatic",
+        "10": "prismatic"
       },
       "icon": "data:image/webp;base64,UklGRuABAABXRUJQVlA4TNQBAAAvHwAHEJVAbhtJktT+Gx16dFXP7FqQk3tXxFZHwJW2PZXyr5S7kHADHiqH0+GwUvoNUC1eaecQOoefktmKmZQ4Kxewh4qh01oTKof8E1BTPN1db/oO6GXwrYjpsYsjOt6ghLLKNKEY0eMnqCQrDW+GEiOeJCabSHUv6cT0P0WpJGG2G/6T6EM3TMKudXezD5krW0MHdDOlJ9tGKVTV3T25MRC3qsC1NYSnm/aTTU7OlVuuzZq8a0PWTjfJkU1mBn/Jeqte3lob0le3lmf6IzUSUylB1gEKcQDZriI3M7c1FEZaqVIdOWhYtS94QGXuVRranix7a/aH+L7wd68SQvPSkHFVd0Dh/x3h6dY7TgtzBcTAqqoJJfxyPNB8S8oG4lZDPz8vjH0Arpw6SSb8Eh00jmwC1nlhXK86/98JmzVSLvms8do1pOVOhDWiErJpmJRWxA6o7o/bBmtCl80j/tkZISUbjGZLjOJIc5ApXhLTShKh6g5QejMxUgyy4TPV6lA/kZZE9D8KAmtMlW2yfYZ/KGdySKW7I4S8D5iTtS28e3hAVZGWkg3msy4S4BpypIUfhNZaCr1QO4lQ7IBLn6xDmdr2LYnoAx6lijHOuPWQHFLpugw="
     },
@@ -337,7 +338,8 @@
         "7": "gold",
         "10": "gold",
         "13": "gold",
-        "15": "chromatic"
+        "15": "chromatic",
+        "21": "prismatic"
       },
       "icon": "data:image/webp;base64,UklGRooAAABXRUJQVlA4TH0AAAAvGsAFEF8w//M//4raSIGju9wI4Q1yCOCNAHEwPAyKQWHhqLYdqPm7IAMJsYQD1kQCOyxgYWrz7CUdDUT0X2HaNow79IskyfXP2QHreUL81fmN9xt5Iy+doDiUTvCEVVKtOC6thNCGSToAME+iF/IEa5m0Q9RCahzVxlHsAAA="
     },
@@ -364,7 +366,9 @@
     "beach-pop": {
       "apiName": "DA_OceanSong19",
       "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_beachpop.png",
-      "styles": {},
+      "styles": {
+        "1": "bronze"
+      },
       "icon": "data:image/webp;base64,UklGRn4BAABXRUJQVlA4THEBAAAvH8AGEDVAbNtIkrT5By1hp6qn+p4AyhFwI0mWFf3nAMzDBjCAiKdzfQPAhC/tF7/45L2eCSNiwOXAXgZwyqwLywwGbHQzcNu2kXr70igdr9ijGXb3roZ/g4KCxL3jIu5BgipTBGdZTSd9CQZkEi8TNn70g2EwUPhBM/cgqXWoZZIq6S4DYtFlQDAKcpXRvh0/QJ7NHzp64zz6hINE6mSZCk982EzwD5JYEGqZRdoEYBP8geBOP9UWn2qZ+LiAtfSAPAIzkOSnDiMH4HoKcfmcDyiQagmMbFhdrHmBAakf6z6D0LrBQFsznY2tcSa+cAeRL807z8YhxIyBvJNg+4JiQEFmQNC3C4cGR6+d9djgYDgzrCM+gNQtiIGCleBTGUvgB9L/rQmtEOSo8RCkBGg/ABtjzQGioqfA0ARuQIdbMLM1idZfCbjZWlMfApJFlxy6wedcN7ve04GHzs6CMxGi6jK6um1j6/tSx+vSMkRuBQsA"
     },
     "pentakill": {
@@ -373,7 +377,7 @@
       "styles": {
         "3": "bronze",
         "5": "gold",
-        "7": "chromatic"
+        "7": "prismatic"
       },
       "icon": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4TCcBAAAvGsAGEFUwbts2UPdfmo+2uRvB54uAYlvbsurNuLu1/48smrvDFNwjDMBGwCJCswFAJJLcNekEYDncm94JyI7lZS+SYOUsYv9nKg+ri5Xjp9vKj5CwtcDe0G3bIkdRh+2XBN22rfqCMdJ95o6cUBe2ZU0SwbZ1/29YXrCtTo56beuf8KIP27pSnUi3mp5U4a6Qq9JWuY2xR60LqeWhHAsSi1PVD1iW8GyxIDJ9XQzT7T13TAZhzXcizLQgCbMDrPZEG/ZnzlWo5UW4n9zzwf4L7sztF7HTn69lHgi1VogFCtsXhBXsP3Bp664mYAobgc8dtvY33O3hIAzPqAdReaKUKY7LzHTBnL6/0cnAqzQPoixB5r35oihmwYvcG21eloUVWfC6ejMGAA=="
     },
@@ -434,7 +438,7 @@
       "source": "https://cdn.metatft.com/file/metatft/traits/t_traiticon_19_truedamage.png",
       "styles": {
         "3": "bronze",
-        "5": "chromatic"
+        "5": "prismatic"
       },
       "icon": "data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvG8AGEG8w//M//2oCgGCj9rpEoIA8AvCCgaFYOAQPwaCBOECttm1584QZRohPGRwuUFVd+7lfl3Xtt0BggaKPqmYI39PkTd4VIvqvyG3bxpd0eiS/UPMihH3pLIQgSWN4z2zNobNABNqvQElKSRMYzExt3tti6+WoZIqp8W7YkeJSnSRDw9SZGLpkaGhL0VAnQxZlSTf5h47FBM7fgFJr+pCNwMHWDEp9KEcYZPRKRz9wqgltGfxBzcDbmCcn04e0eeIRrU7tdsTtltdJr8veBLzprJ6cP1Vn4gIA"
     },

@@ -11,6 +11,7 @@ from pathlib import Path
 LOOKUP = 'https://data.metatft.com/lookups/TFTSet19_latest_{}.json'
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = {'akali-td': 'DA_Akali_TrueDamage19', 'seraphine': 'DA_Seraphine19_Indie'}
+COMBAT_STYLES = {'colormagic': 'magic', 'colorphysical': 'physical', 'colorhealth': 'health'}
 
 
 def unit_key(name):
@@ -38,8 +39,7 @@ def description_for(unit):
         numbers.append(display)
         return '{' + str(len(numbers) - 1) + '}'
 
-    def expand(tag):
-        props = attributes(tag)
+    def expand(props):
         attribute = props.get('attributeid')
         if attribute:
             amounts = values.get(attribute)
@@ -80,7 +80,10 @@ def description_for(unit):
                 hidden.pop()
         elif re.match(r'<TFT(?:Attribute|CurveTable)\b', token, re.I):
             if not any(hidden):
-                output.append(expand(token))
+                props = attributes(token)
+                value = expand(props)
+                color = COMBAT_STYLES.get(props.get('style', '').lower())
+                output.append(f'<{color}>{value}</{color}>' if color else value)
         elif token.startswith('<'):
             if not token.endswith('/>'):
                 props = attributes(token)
@@ -94,7 +97,8 @@ def description_for(unit):
     text = re.sub(r'^.*(?:Thưởng Hiện Tại|Tổng Tăng):.*‹giá trị trong trận›.*$', '', text, flags=re.M | re.I)
     text = re.sub(r'[\t ]+', ' ', text)
     text = re.sub(r'\n(?:[ ]*\n){2,}', '\n\n', text).strip()
-    text = re.sub(r'(\{\d+\}|\d+(?:,\d+)?) cơ bản (tên lửa|thanh kiếm|sát thương phép|Năng Lượng)', r'\1 \2 cơ bản', text)
+    text = re.sub(r'(\{\d+\}|\d+(?:,\d+)?) cơ bản(</(?:magic|physical|health)>)? (tên lửa|thanh kiếm|sát thương phép|Năng Lượng)',
+                  r'\1\2 \3 cơ bản', text)
     return {'name': ability['name'], 'description': text, 'numbers': numbers,
             **({'unlock': unit['unlock']['manual_conditions']} if unit.get('unlock', {}).get('manual_conditions') else {})}
 

@@ -43,8 +43,8 @@ Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong b
 
 ### Đọc hiệu ứng ngay trên bàn
 
-- Rê chuột vào tộc/hệ bên phải để đọc mô tả và các mốc. Mốc đang kích được tô nổi. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
-- Rê chuột vào tướng trong danh sách chọn ở góc trái để xem nội tại, kỹ năng và điều kiện mở khóa. Giá trị thay đổi theo sao trong thẻ rê chuột dùng mốc 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
+- Rê chuột vào tộc/hệ bên phải để đọc mô tả và các mốc. Mốc đang kích được tô nổi theo bậc của tộc/hệ. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
+- Rê chuột vào tướng trong danh sách chọn ở góc trái để xem nội tại, kỹ năng và điều kiện mở khóa. Sát thương phép hiện màu tím, sát thương vật lý màu cam và Máu màu xanh lá. Thẻ rê chuột thường hiển thị chỉ số 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
 - Mở **Trang bị gợi ý** để xem đồ cho chủ lực và tướng chống chịu. Gợi ý ưu tiên dữ liệu của đội hình meta phù hợp, dùng thêm thống kê từng tướng và chừa ô cho Ấn đã gán.
 
 ### Mở trận 2-1

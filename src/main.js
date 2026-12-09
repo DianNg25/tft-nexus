@@ -30,6 +30,9 @@ const selectionDescriptions = {
   locked: 'Tướng được chọn sẽ có mặt trong mọi đội hình đề xuất.',
   unlocked: 'Đánh dấu tướng bạn đã mở khóa trong trận để đưa họ vào các gợi ý.',
 };
+const traitTiers = {
+  bronze: 'Đồng', silver: 'Bạc', gold: 'Vàng', chromatic: 'Đa sắc', prismatic: 'Kim Cương', unique: 'Độc nhất',
+};
 
 function make(tag, className, content) {
   const node = document.createElement(tag);
@@ -180,7 +183,8 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
     if (activeRoster !== roster) return null;
     const progress = target.closest('[data-detail-level]');
     const reached = progress ? Number(progress.dataset.detailLevel) : undefined;
-    const note = progress ? reached ? `Đang kích mốc ${reached}` : 'Chưa kích hoạt' : '';
+    const tier = traitTiers[traitStyle(traitId, reached)];
+    const note = progress ? reached ? [`Đang kích mốc ${reached}`, tier].filter(Boolean).join(' · ') : 'Chưa kích hoạt' : '';
     const profile = Object.hasOwn(sample, traitId) ? sample[traitId] : undefined;
     fragment.append(detailHeading(traitIcon(traitId), trait.name, note));
     if (profile?.description) fragment.append(detailParagraphs(profile.description));
@@ -190,7 +194,12 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
       if (!effect) continue;
       const row = make('div', 'detail-breakpoint');
       row.dataset.active = step === reached;
-      row.append(make('dt', '', `${step}${trait.countBy === 'stars' ? ' ★' : ''}`), make('dd', '', effect));
+      row.dataset.style = traitStyle(traitId, step);
+      const label = `${step}${trait.countBy === 'stars' ? ' ★' : ''}`;
+      const rank = traitTiers[row.dataset.style];
+      const threshold = make('dt', '', label);
+      if (rank) threshold.setAttribute('aria-label', `${label} · ${rank}`);
+      row.append(threshold, make('dd', '', effect));
       list.append(row);
     }
     if (list.children.length) fragment.append(list);
@@ -199,15 +208,16 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
   }
   const unit = championsById.get(target.dataset.detailChampion);
   if (!unit) return null;
-  const { championAbility, abilityText } = await loadChampionGuide();
+  const { championAbility, abilityParagraphs } = await loadChampionGuide();
   if (activeRoster !== roster) return null;
   const profile = championAbility(activeRoster, unit.id);
   const stars = Number(target.dataset.detailStars) || 2;
   const variant = ['akali', 'akali-td'].includes(unit.id) ? ` · ${traitNames.get(unit.traits[0])}` : '';
   fragment.append(detailHeading(championMark(unit), `${unit.name}${variant}`, `${unit.cost} vàng · ${roles[unit.role]}`));
   if (profile) {
-    fragment.append(make('p', 'detail-skill-name', `${profile.name}${profile.numbers.length ? ` · ${stars} ★` : ''}`),
-      detailParagraphs(abilityText(profile, stars)));
+    const text = make('div', 'detail-tooltip-copy');
+    text.append(...abilityParagraphs(profile, stars, make));
+    fragment.append(make('p', 'detail-skill-name', `${profile.name}${profile.numbers.length ? ` · ${stars} ★` : ''}`), text);
     if (profile.unlock) fragment.append(make('p', 'detail-tooltip-note', `Mở khóa · ${profile.unlock}`));
   } else {
     fragment.append(make('p', 'detail-tooltip-note', 'Bộ dữ liệu hiện tại chưa có mô tả kỹ năng.'));
@@ -260,6 +270,10 @@ function championMark(champion) {
 function traitArt(id) {
   return roster.portraitSet === 'tft-set-19' && Object.hasOwn(set19TraitArt.traits, id)
     ? set19TraitArt.traits[id] : undefined;
+}
+
+function traitStyle(id, reached) {
+  return reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
 }
 
 function traitIcon(id) {
@@ -677,9 +691,11 @@ function traitChip(trait, emblems = 0) {
   chip.dataset.detailTrait = id;
   chip.dataset.detailLevel = reached;
   chip.tabIndex = 0;
-  chip.dataset.style = reached ? traitArt(id)?.styles?.[reached] ?? 'active' : 'inactive';
+  chip.dataset.style = traitStyle(id, reached);
   chip.append(traitIcon(id), make('span', 'trait-label', label));
-  chip.setAttribute('aria-label', `${label} · ${reached ? `Đang kích mốc ${reached}` : 'Chưa kích hoạt'}${next ? ` · Mốc tiếp theo ${next}` : ''}`);
+  const tier = traitTiers[chip.dataset.style];
+  chip.setAttribute('aria-label', [label, reached ? `Đang kích mốc ${reached}` : 'Chưa kích hoạt', tier, next && `Mốc tiếp theo ${next}`]
+    .filter(Boolean).join(' · '));
   if (emblems) chip.append(make('span', 'trait-emblems', `+${emblems} Ấn`));
   return chip;
 }

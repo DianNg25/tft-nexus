@@ -14,7 +14,7 @@ from PIL import Image, UnidentifiedImageError
 LOOKUP = "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json"
 CDRAGON = "https://raw.communitydragon.org/latest"
 CDN = "https://cdn.metatft.com/file/metatft"
-NUMERIC_STYLES = {1: "bronze", 2: "silver", 3: "gold", 4: "chromatic", 6: "unique"}
+NUMERIC_STYLES = {1: "bronze", 2: "silver", 3: "gold", 4: "chromatic", 5: "prismatic", 6: "unique"}
 STYLE_NAMES = set(NUMERIC_STYLES.values())
 
 
@@ -43,15 +43,20 @@ def icon_urls(icon):
             yield f"{CDN}/traits/{alias}.{extension}"
 
 
-def trait_styles(*records):
+def trait_styles(thresholds, *records):
     result = {}
     for record in records:
         for effect in record.get("effects") or record.get("levels") or []:
             units = effect.get("minUnits", effect.get("min"))
+            maximum = effect.get("maxUnits", effect.get("max"))
+            if not isinstance(units, int) or (isinstance(maximum, int) and maximum < units):
+                continue
+            if units == 0 and len(thresholds) == 1:
+                units = thresholds[0]
             style = effect.get("style", effect.get("styleName"))
             style = str(style).lower().removeprefix("k")
             style = NUMERIC_STYLES.get(int(style)) if style.isdecimal() else style
-            if isinstance(units, int) and style in STYLE_NAMES:
+            if units in thresholds and style in STYLE_NAMES:
                 result.setdefault(units, style)
     return result
 
@@ -59,7 +64,7 @@ def trait_styles(*records):
 def collect(lookup_trait, client_trait, thresholds):
     urls = dict.fromkeys(url for record in (lookup_trait, client_trait)
                          for field in ("iconPath", "icon", "apiName") for url in icon_urls(record.get(field)))
-    styles = {units: style for units, style in trait_styles(lookup_trait, client_trait).items() if units in thresholds}
+    styles = trait_styles(thresholds, lookup_trait, client_trait)
     for url in urls:
         payload = download(url, optional=True)
         if not payload:

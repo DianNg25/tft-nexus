@@ -5,10 +5,62 @@ export function championAbility(roster, id) {
   if (roster.portraitSet === 'tft-set-19' && Object.hasOwn(abilityData.champions, id)) return abilityData.champions[id];
 }
 
-export function abilityText(profile, stars) {
+function resolveAbility(profile, stars) {
   return profile.description.replace(/\{(\d+)\}/g, (_, index) => {
     const values = profile.numbers[Number(index)];
     return values?.[stars - 1] ?? values?.at(-1) ?? '‹giá trị trong trận›';
+  });
+}
+
+export function abilityText(profile, stars) {
+  return resolveAbility(profile, stars).replace(/<\/?(?:magic|physical|health)>/g, '');
+}
+
+function labeledCombatValues(text) {
+  const values = [];
+  const terms = /(?<![\p{L}\p{M}])(?:\d+(?:[.,]\d+)*%?[ \t]+)?(sát thương (?:phép|vật lý)|(?<!hút )máu(?: tối đa)?)(?![\p{L}\p{M}])/giu;
+  let start = 0;
+  for (const match of text.matchAll(terms)) {
+    if (match.index > start) values.push({ text: text.slice(start, match.index) });
+    const label = match[1].toLowerCase();
+    const color = label.startsWith('máu') ? 'health' : label.endsWith('phép') ? 'magic' : 'physical';
+    values.push({ text: match[0], color });
+    start = match.index + match[0].length;
+  }
+  if (start < text.length) values.push({ text: text.slice(start) });
+  return values;
+}
+
+export function combatValues(text) {
+  const values = [];
+  let start = 0;
+  for (const match of text.matchAll(/<(magic|physical|health)>([^<>]+)<\/\1>/g)) {
+    values.push(...labeledCombatValues(text.slice(start, match.index)), { text: match[2], color: match[1] });
+    start = match.index + match[0].length;
+  }
+  values.push(...labeledCombatValues(text.slice(start)));
+  return values;
+}
+
+function appendCombatText(node, text, make) {
+  for (const value of combatValues(text)) {
+    if (!value.color) {
+      node.append(value.text);
+      continue;
+    }
+    const mark = make('span', 'combat-value', value.text);
+    mark.dataset.color = value.color;
+    node.append(mark);
+  }
+}
+
+export function abilityParagraphs(profile, stars, make) {
+  return resolveAbility(profile, stars).split(/\n{2,}/).filter(Boolean).map((text) => {
+    const paragraph = make('p');
+    const label = text.match(/^(Nội tại[^:\n]*|Kích hoạt|Nhiệm vụ):\s*/i);
+    if (label) paragraph.append(make('strong', 'ability-section-label', `${label[1]}:`), ' ');
+    appendCombatText(paragraph, label ? text.slice(label[0].length) : text, make);
+    return paragraph;
   });
 }
 
@@ -44,13 +96,7 @@ export function createChampionGuide({ dialog, getRoster, artwork, traitIcon, nor
   }
 
   function paintText(container, profile) {
-    container.replaceChildren(...abilityText(profile, stars).split(/\n{2,}/).map((text) => {
-      const paragraph = make('p');
-      const label = text.match(/^(Nội tại[^:\n]*|Kích hoạt|Nhiệm vụ):\s*/i);
-      if (label) paragraph.append(make('strong', '', label[1]), text.slice(label[0].length));
-      else paragraph.textContent = text;
-      return paragraph;
-    }));
+    container.replaceChildren(...abilityParagraphs(profile, stars, make));
   }
 
   function select(champion) {
@@ -100,7 +146,9 @@ export function createChampionGuide({ dialog, getRoster, artwork, traitIcon, nor
     info.append(ability);
     if (changedAbility) {
       const effect = make('div', 'champion-ability-unlock');
-      effect.append(make('strong', '', activeAugment.name), make('p', '', activeAugment.description));
+      const description = make('p');
+      appendCombatText(description, activeAugment.description ?? '', make);
+      effect.append(make('strong', '', activeAugment.name), description);
       info.append(effect);
     }
     if (profile.unlock) {
