@@ -168,7 +168,7 @@ export function suggestTeams(roster, {
   function metaScore(index, shared) {
     const reference = references[index];
     if (shared < 2) return 0;
-    return ((shared - 1) ** 2 / (reference.total ?? reference.champions.length)) * (1.8 - reference.avg * 0.08);
+    return ((shared - 1) ** 2 / (reference.total ?? reference.champions.length)) * (1.8 - (reference.avg ?? 4.5) * 0.08);
   }
 
   function addChampion(team, champion) {

@@ -489,3 +489,10 @@ footer .quiet { font-size: 12px; }
   .opening-workspace { grid-template-columns: minmax(0, 1fr); }
   .opening-augments { grid-template-columns: minmax(0, 1fr); }
 }
+
+.meta-origin-link { color: var(--accent); text-underline-offset: 2px; }
+.opening-meta-team { margin-top: 7px; font-size: 11px; }
+.opening-meta-team summary { color: var(--accent); cursor: pointer; }
+.opening-meta-champions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.opening-meta-champion { display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 5px; }
+.opening-meta-champion .champion-mark { width: 21px; height: 21px; flex-basis: 21px; }

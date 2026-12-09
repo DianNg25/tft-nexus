@@ -2,6 +2,7 @@ import { augmentTiers } from './augments.js';
 import { openingComponents } from './opening-data.js';
 import { adviseOpening, openingLimits, restoreOpening, roundTwoAugments, starsFor } from './opening.js';
 import { boardColumns, boardRows } from './positioning.js';
+import { metaOrigins } from './meta.js';
 
 export function createOpeningView({ byId, make, normalized, championMark, augmentIcon, traitChip, traitIcon,
   hideDetailsIn, active, getContext, saveOpening }) {
@@ -258,6 +259,15 @@ export function createOpeningView({ byId, make, normalized, championMark, augmen
       mark.dataset.detailChampion = lead;
       head.append(mark, make('strong', '', build.name));
       card.append(head);
+      const source = metaOrigins[build.origin];
+      const provenance = make('p', 'opening-note');
+      const link = make('a', 'meta-origin-link', source.name);
+      link.href = source.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      provenance.append(link);
+      if (build.tier) provenance.append(` · Tier ${build.tier}`);
+      card.append(provenance);
       if (gear.length) card.append(make('p', 'opening-note',
         `Chuyển đồ được ${[...new Set(gear.map((item) => item.gear.name))].join(', ')}.`));
       if (nextItem) card.append(make('p', 'opening-note', `Còn thiếu ${nextItem.component} để ghép ${nextItem.item}.`));
@@ -265,6 +275,17 @@ export function createOpeningView({ byId, make, normalized, championMark, augmen
       const next = build.champions.filter((id) => !shared.includes(id)).slice(0, 3)
         .map((id) => roster.champions.find((unit) => unit.id === id)?.name);
       if (next.length) card.append(make('p', 'opening-note', `Tìm thêm ${next.join(', ')}.`));
+      const details = make('details', 'opening-meta-team');
+      const lineup = make('div', 'opening-meta-champions');
+      for (const id of build.champions) {
+        const champion = roster.champions.find((entry) => entry.id === id);
+        const entry = make('span', 'opening-meta-champion');
+        entry.dataset.detailChampion = id;
+        entry.append(championMark(champion), make('span', '', champion.name));
+        lineup.append(entry);
+      }
+      details.append(make('summary', '', `Xem đội hình · ${build.slots ?? build.champions.length} ô`), lineup);
+      card.append(details);
       grid.append(card);
     }
     block.append(grid);

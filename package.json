@@ -1,6 +1,6 @@
 {
   "name": "tft-nexus",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "refresh:meta": "node scripts/refresh-meta.mjs",
     "build:offline": "vite build --config vite.offline.config.js",
     "package:windows": "npm run build && powershell -NoProfile -File desktop/package-windows.ps1",
     "prepare-assets": "node scripts/materialize-augment-icons.mjs",

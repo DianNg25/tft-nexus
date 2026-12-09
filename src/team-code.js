@@ -9,3 +9,11 @@ export function teamCode(roster, championIds) {
       new Set(codes).size !== codes.length) return null;
   return `02${codes.join('').padEnd(plannerSlots * 3, '0')}TFTSet19`;
 }
+
+export function teamIdsFromCode(roster, code) {
+  if (roster.portraitSet !== 'tft-set-19' || typeof code !== 'string' || !/^02[0-9a-f]{30}TFTSet19$/i.test(code)) return null;
+  const codes = code.slice(2, 32).toLowerCase().match(/.{3}/g).filter((entry) => entry !== '000');
+  const available = new Map(roster.champions.map(({ id }) => [gameData.champions[id]?.code, id]));
+  const ids = codes.map((entry) => available.get(entry));
+  return ids.every(Boolean) && new Set(ids).size === ids.length ? ids : null;
+}

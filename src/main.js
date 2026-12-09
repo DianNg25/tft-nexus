@@ -4,7 +4,7 @@ import { augmentEmblemChoices, augmentEmblemOptions, augmentIcons, augmentTiers,
 import { set19Roster, set19Snapshot } from './set19-roster.js';
 import { championSlot, maxManualEmblems, modes } from './planner.js';
 import { portraitFor } from './portraits.js';
-import { buildsForAugment, closestBuild, emblemReferences, emblemUnitGear, lineupReferences, metaInterval, metaProject, metaSource, parseMeta } from './meta.js';
+import { buildsForAugment, closestBuild, emblemReferences, emblemUnitGear, lineupReferences, metaInterval, metaOrigins, metaProject, metaSource, parseMeta } from './meta.js';
 import { heroAugmentForm, heroAugmentUnlocks } from './meta-assessment.js';
 import bundledMeta from './meta-snapshot.json';
 import { gameAugmentIcon } from './augment-art.js';
@@ -93,6 +93,8 @@ let viewedAugment = null;
 let metaMatchFilter = false;
 let meta = null;
 let metaData = bundledMeta;
+let metaSupplement;
+let supplementRequest;
 let liveMeta = false;
 let pendingMeta;
 let lastMetaRequest = 0;
@@ -633,7 +635,7 @@ function renderDataset() {
   hideDetailsIn(document.body);
   roster = imported ?? set19Roster;
   rosterList.replaceChildren();
-  meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster) : null;
+  meta = roster.portraitSet === 'tft-set-19' ? parseMeta(metaData, roster, metaSupplement) : null;
   championsById = new Map(roster.champions.map((champion) => [champion.id, champion]));
   traitNames = new Map(roster.traits.map(({ id, name }) => [id, name]));
   traitSearchNames = new Map(roster.traits.map(({ id, name, englishName }) => [id, [name, englishName ?? '']]));
@@ -1171,11 +1173,14 @@ function revealResults() {
 
 function renderMetaBuild(build) {
   const card = make('article', 'lineup');
-  const average = build.avg.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+  const source = metaOrigins[build.origin];
+  card.dataset.metaOrigin = build.origin;
+  const average = build.avg?.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
   const top4 = build.top4?.toLocaleString('vi-VN', { style: 'percent', maximumFractionDigits: 1 });
-  const info = `${build.champions.length} ô · Hạng TB ${average}${top4 ? ` · Top 4 ${top4}` : ''}`;
+  const info = [`${build.slots ?? build.champions.length} ô`, build.tier && `Tier ${build.tier}`,
+    average && `Hạng TB ${average}`, top4 && `Top 4 ${top4}`].filter(Boolean).join(' · ');
   const { assessment, emblemHolders } = build;
-  const games = `${build.games.toLocaleString('vi-VN')} trận ${build.level ? `của phương án cấp ${build.level}` : 'trong nhóm đội hình'}`;
+  const games = build.games?.toLocaleString('vi-VN');
   const traits = lineupTraits(build.traits, { emblemHolders, showInactive: false });
   const planned = { ...build, carries: assessment.carries, tanks: assessment.tanks };
   card.append(make('h3', 'board-build-name', build.name),
@@ -1187,8 +1192,15 @@ function renderMetaBuild(build) {
   if (build.ladder) card.append(ladderProgress(build.traits, build.ladder));
   const equipment = renderEquipment(planned, planned);
   if (equipment) card.append(equipment);
-  const sampled = build.augmentGames ? ` · ${build.augmentGames.toLocaleString('vi-VN')} trận ghi nhận lõi đang xem` : '';
-  card.append(make('p', 'lineup-meta meta-reference', `${games}${sampled}`));
+  const provenance = make('p', 'lineup-meta meta-reference');
+  if (games) provenance.append(`${games} trận ${build.level ? `của phương án cấp ${build.level}` : 'trong nhóm đội hình'} · `);
+  if (build.augmentGames) provenance.append(`${build.augmentGames.toLocaleString('vi-VN')} trận ghi nhận lõi đang xem · `);
+  const link = make('a', 'meta-origin-link', source.name);
+  link.href = source.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  provenance.append(link);
+  card.append(provenance);
   return { card, traits, info };
 }
 
@@ -1224,11 +1236,20 @@ function renderMetaAssessment(build) {
 }
 
 function renderMetaSizes(value = 0) {
-  const sizes = [...new Set(meta?.comps.map(({ champions }) => champions.length) ?? [])].sort((a, b) => a - b);
+  const sizes = [...new Set(meta?.comps.flatMap(({ slots, variants }) => [slots, ...variants.map((variant) => variant.slots)]) ?? [])]
+    .sort((a, b) => a - b);
   const select = byId('meta-size');
   select.replaceChildren(new Option('Tất cả', '0'),
     ...sizes.map((slots) => new Option(`${slots} ô`, String(slots))));
   select.value = sizes.includes(value) ? String(value) : '0';
+}
+
+function renderMetaOrigins() {
+  const select = byId('meta-origin');
+  const current = select.value;
+  const sources = Object.keys(metaOrigins).filter((id) => meta?.counts[id]);
+  select.replaceChildren(new Option('Tất cả', 'all'), ...sources.map((id) => new Option(metaOrigins[id].name, id)));
+  select.value = sources.includes(current) ? current : 'all';
 }
 
 function renderAugmentEmblemFields(augments) {
@@ -1277,6 +1298,7 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   cancelGeneration();
   renderValidation();
   const size = Number(byId('meta-size').value);
+  const origin = byId('meta-origin').value;
   const apply = byId('apply-meta-augment');
   const selected = match.augmentIds.includes(viewedAugment.id);
   apply.disabled = !selected && match.augmentIds.length >= maxAugments;
@@ -1294,7 +1316,7 @@ function renderAugmentBuilds({ showResults = false } = {}) {
       dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh',
     }).format(new Date(meta.updated));
     const stale = Date.now() - Date.parse(meta.updated) > 24 * 60 * 60 * 1000;
-    status.textContent = `Patch ${meta.patch} · ${liveMeta ? 'Nguồn trực tuyến' : 'Bản đã lưu'} · ${date} (giờ VN)${stale ? ' · Có thể đã cũ' : ''}`;
+    status.textContent = `Patch ${meta.patch} · ${Object.values(meta.counts).filter(Boolean).length} bộ dữ liệu · ${liveMeta ? 'Trực tuyến' : 'Đã lưu'} · ${date} (giờ VN)${stale ? ' · Có thể đã cũ' : ''}`;
   } else {
     status.textContent = 'Chưa có dữ liệu meta cho bộ tướng đang dùng.';
   }
@@ -1306,7 +1328,7 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     return;
   }
 
-  const builds = buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined, settings.augmentEmblems);
+  const builds = buildsForAugment(meta, roster, viewedAugment, size, metaMatchFilter ? settings : undefined, settings.augmentEmblems, origin);
 
   if (builds.length) {
     renderLineupChoices(builds, renderMetaBuild, { reset: showResults });
@@ -1318,6 +1340,11 @@ function renderAugmentBuilds({ showResults = false } = {}) {
     resultsCaption.textContent = `${builds.length} đội hình · ${metaMatchFilter ? `Cấp ${settings.level} · ` : ''}${method}`;
     resultsCaption.hidden = false;
     if (showResults) revealResults();
+    return;
+  }
+
+  if (origin !== 'all') {
+    setResultState('Nguồn này chưa có bài hợp lõi và bộ lọc', 'Chọn “Tất cả” ở mục Nguồn để xem thêm.');
     return;
   }
 
@@ -1351,8 +1378,29 @@ function renderAugmentBuilds({ showResults = false } = {}) {
   generate({ showResults, settings, preview: true });
 }
 
+function updateMetaResults() {
+  if (workflow === 'opening') {
+    renderOpening();
+  } else if (viewedAugment) {
+    renderMetaSizes(Number(byId('meta-size').value));
+    renderMetaOrigins();
+    renderAugmentBuilds();
+  } else if ((workflow === 'collad' && submittedCollab) || (workflow === 'emblem' && match.emblemIds.length)) {
+    cancelGeneration();
+    renderValidation();
+    generate();
+  }
+}
+
 function refreshMeta() {
-  if (pendingMeta || Date.now() - lastMetaRequest < metaInterval || roster.portraitSet !== 'tft-set-19') return;
+  if (roster.portraitSet !== 'tft-set-19') return;
+  supplementRequest ??= import('./meta-supplement.json').then(({ default: data }) => {
+    metaSupplement = data;
+    if (roster.portraitSet !== 'tft-set-19') return;
+    meta = parseMeta(metaData, roster, metaSupplement);
+    updateMetaResults();
+  }).catch(() => { supplementRequest = null; });
+  if (pendingMeta || Date.now() - lastMetaRequest < metaInterval) return;
   lastMetaRequest = Date.now();
   pendingMeta = fetch(metaSource, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
     .then((response) => {
@@ -1361,21 +1409,12 @@ function refreshMeta() {
     })
     .then((data) => {
       if (roster.portraitSet !== 'tft-set-19') return;
-      const updated = parseMeta(data, roster);
+      const updated = parseMeta(data, roster, metaSupplement);
       if (updated && (!meta || Date.parse(updated.updated) >= Date.parse(meta.updated))) {
         meta = updated;
         metaData = data;
         liveMeta = true;
-        if (workflow === 'opening') {
-          renderOpening();
-        } else if (viewedAugment) {
-          renderMetaSizes(Number(byId('meta-size').value));
-          renderAugmentBuilds();
-        } else if ((workflow === 'collad' && submittedCollab) || (workflow === 'emblem' && match.emblemIds.length)) {
-          cancelGeneration();
-          renderValidation();
-          generate();
-        }
+        updateMetaResults();
       }
     })
     .catch(() => {
@@ -1408,12 +1447,14 @@ function openAugment(id, { useMatch = false } = {}) {
   byId('meta-source').href = metaProject;
   byId('meta-source').hidden = roster.portraitSet !== 'tft-set-19';
   renderMetaSizes();
+  renderMetaOrigins();
   for (const option of augmentOptions.querySelectorAll('button')) option.setAttribute('aria-pressed', id === option.dataset.augment);
   renderAugmentBuilds({ showResults: true });
   refreshMeta();
 }
 
 byId('meta-size').addEventListener('change', () => renderAugmentBuilds());
+byId('meta-origin').addEventListener('change', () => renderAugmentBuilds({ showResults: true }));
 byId('change-meta-augment').addEventListener('click', () => {
   augmentSearch.scrollIntoView({ block: 'center' });
   augmentSearch.focus({ preventScroll: true });

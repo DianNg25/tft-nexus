@@ -3,6 +3,7 @@ import { heroAugmentForm } from './meta-assessment.js';
 import { suggestPositions } from './positioning.js';
 import { isNonUniqueTrait, traitProgress } from './roster.js';
 import { damageItemCount, defensiveGear } from './item-roles.js';
+import { metaQuality } from './meta.js';
 import {
   openingAugmentRewards, openingComponents, openingDeferred, openingFrontAugments,
   openingGear, openingRandomLoot, openingRandomUnits, openingRecipes,
@@ -182,15 +183,17 @@ function boardsFor(roster, units, size, emblemId, focus) {
   return finalists.length ? finalists : [empty];
 }
 
-function metaDirections(meta, board, selectedId) {
-  const ids = new Set(board.units.map(({ id }) => id));
+function metaDirections(meta, board, available, selectedId) {
+  const ready = new Set(board.units.map(({ id }) => id));
+  const owned = new Set(available.map(({ id }) => id));
+  const gearFor = (build, id) => build.gear.get(id) ?? meta.bestGear.get(id) ?? [];
   const ranked = (meta?.comps ?? []).flatMap((build) => {
     if (build.requiredAugments.some(({ id }) => id !== selectedId)) return [];
-    const shared = build.champions.filter((id) => ids.has(id));
+    const shared = build.champions.filter((id) => owned.has(id));
     const gear = board.items.filter(({ gear }) => gear.en && build.carries.concat(build.tanks)
-      .some((id) => build.gear.get(id)?.includes(gear.en)));
+      .some((id) => gearFor(build, id).includes(gear.en)));
     const lead = build.carries[0] ?? build.champions[0];
-    const bestGear = build.gear.get(lead) ?? [];
+    const bestGear = gearFor(build, lead);
     const recipe = openingRecipes.find(({ pair, gear: item }) => {
       if (!item?.en || !bestGear.includes(item.en) || gear.some(({ gear }) => gear.en === item.en)) return false;
       const held = pair.filter((id) => board.drops.includes(id));
@@ -199,14 +202,22 @@ function metaDirections(meta, board, selectedId) {
     const missing = recipe && (recipe.pair.find((id) => !board.drops.includes(id)) ?? recipe.pair[0]);
     const nextItem = recipe && { item: recipe.gear.name, component: openingComponents[missing].name };
     if (!shared.length && !gear.length && !nextItem) return [];
-    const rating = shared.length * 1.1 + gear.length * 0.92 + Number(build.requiredAugments.length > 0) * 1.6 +
-      Number(Boolean(nextItem)) * 0.36 + (5 - build.avg) * Math.min(1, Math.log10(build.games) / 4) * 0.5;
+    const rating = shared.length * 0.76 + shared.filter((id) => ready.has(id)).length * 0.34 +
+      gear.length * 0.92 + Number(build.requiredAugments.length > 0) * 1.6 +
+      Number(Boolean(nextItem)) * 0.36 + metaQuality(build) * 0.65;
     return [{ build, lead, shared, gear, nextItem, rating }];
   }).sort((a, b) => b.rating - a.rating);
-  const first = ranked[0];
-  const second = first && ranked.find(({ lead, build }) => lead !== first.lead &&
-    build.champions.filter((id) => !first.build.champions.includes(id)).length >= 2);
-  return [first, second].filter(Boolean);
+  const directions = [];
+  const differentBoard = (a, b) => a.filter((id) => !b.includes(id)).length + b.filter((id) => !a.includes(id)).length >= 3;
+  for (const requireNewLead of [true, false]) {
+    for (const candidate of ranked) {
+      if (!directions.every((saved) => (!requireNewLead || candidate.lead !== saved.lead) &&
+          differentBoard(candidate.build.champions, saved.build.champions))) continue;
+      directions.push(candidate);
+      if (directions.length >= 5) return directions;
+    }
+  }
+  return directions;
 }
 
 function scenario(roster, match, meta, augment) {
@@ -242,7 +253,7 @@ function scenario(roster, match, meta, augment) {
     board.traits = teamTraits(roster, board.units, null);
   }
   board.cells = suggestPositions(board.units, { melee: new Set(board.units.filter(({ melee }) => melee).map(({ id }) => id)) });
-  return { augment, ...board, bonusUnits: [...new Set(bonusUnits)], loot, directions: metaDirections(meta, board, augment?.id) };
+  return { augment, ...board, bonusUnits: [...new Set(bonusUnits)], loot, directions: metaDirections(meta, board, units, augment?.id) };
 }
 
 function rankAugment(roster, match, meta, augment, base) {

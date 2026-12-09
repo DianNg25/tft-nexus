@@ -81,3 +81,16 @@ test('exclude later offers, keep unknown timing visible, and ignore stale or mal
     offered: [later.id, 'axe-crescendo', 'axe-crescendo', 'electrocharge'],
   }), { level: 4, components: ['sword'], owned: owned(['kayn', 9]), offered: ['axe-crescendo', 'electrocharge'] });
 });
+
+test('offer several distinct, compatible meta directions from the expanded pool', async () => {
+  const { default: supplements } = await import('../src/meta-supplement.json', { with: { type: 'json' } });
+  const combined = parseMeta(bundledMeta, roster, supplements);
+  const { base } = adviseOpening(roster, match({
+    components: ['sword', 'gloves', 'belt'], owned: owned(['kayn', 3], ['sett'], ['kennen'], ['lillia']),
+  }), combined);
+  assert.equal(base.directions.length, 5);
+  assert.ok(base.directions.some(({ build }) => build.origin === 'community'));
+  assert.ok(base.directions.some(({ build }) => build.origin === 'euw'));
+  assert.ok(base.directions.every(({ build, shared }) => !build.requiredAugments.length && shared.length));
+  assert.equal(new Set(base.directions.map(({ build }) => [...build.champions].sort().join(','))).size, 5);
+});

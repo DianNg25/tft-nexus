@@ -8,6 +8,11 @@ import { damageItemCount, defensiveGear } from './item-roles.js';
 export const metaSource = 'https://raw.githubusercontent.com/clutch-ai1/claudeTFTmeloo/HEAD/docs/data.json';
 export const metaProject = 'https://github.com/clutch-ai1/claudeTFTmeloo';
 export const metaInterval = 15 * 60 * 1000;
+export const metaOrigins = {
+  ranked: { name: 'Xếp hạng', href: metaProject },
+  euw: { name: 'Cao Thủ+ EU Tây', href: metaProject },
+  community: { name: 'Bài cộng đồng Việt', href: 'https://github.com/dinhquangminh628/doi-hinh-tft-set-19' },
+};
 
 function shortName(name) {
   return typeof name === 'string' && name.length > 0 && name.length <= 96;
@@ -19,11 +24,19 @@ function itemNames(items) {
 
 const validAverage = (avg) => Number.isFinite(avg) && avg >= 1 && avg <= 8;
 const validSample = (games) => Number.isInteger(games) && games >= 100;
+const nonnegativeMetric = (value) => value ?? 0;
+const communityTiers = ['S', 'A', 'B', 'C', 'D'];
 
-export function parseMeta(data, roster) {
+export function metaQuality(build) {
+  if (build.origin === 'community') return (2 - communityTiers.indexOf(build.tier)) * 0.18;
+  if (build.origin === 'euw') return (4.5 - build.avg) * (build.games / (build.games + 120));
+  return 4.5 - build.avg;
+}
+
+export function parseMeta(data, roster, supplemental) {
   const patch = data?.euw?.patch;
   if (data?.euw?.season !== 'set19' || typeof patch !== 'string' ||
-      !/^19\.\d+(?:\.\d+)?$/.test(patch) ||
+      !/^19\.\d+(?:\.\d+)?[a-z]?$/.test(patch) ||
       !Number.isFinite(Date.parse(data.updated)) || !Array.isArray(data.comps)) return null;
 
   const known = new Map(roster.champions.map((champion) => [champion.name, champion.id]));
@@ -47,15 +60,22 @@ export function parseMeta(data, roster) {
   function lineup(names) {
     if (!Array.isArray(names) || names.length < 1 || names.length > roster.maxLevel || !names.every((name) => known.has(name))) return null;
     const ids = names.map((name) => known.get(name));
+    return legalLineup(ids) ? ids : null;
+  }
+  function slotsFor(ids) {
+    return ids.length + Number(ids.includes('baron-nashor'));
+  }
+  function legalLineup(ids) {
+    if (!ids.length || slotsFor(ids) > roster.maxLevel || !ids.every((id) => byId.has(id))) return false;
     const slots = new Set(ids.map((id) => byId.get(id).exclusiveGroup ?? id));
-    return slots.size === names.length ? ids : null;
+    return slots.size === ids.length;
   }
 
-  const comps = [];
-  for (const entry of data.comps.slice(0, 100)) {
-    if (!shortName(entry?.name) || !validAverage(entry.avg) || !validSample(entry.n)) continue;
-    const champions = lineup(entry.core);
-    if (!champions) continue;
+  function observed(entry, origin) {
+    const enoughGames = origin === 'ranked' ? validSample(entry?.n) : Number.isInteger(entry?.n) && entry.n >= 25;
+    if (!shortName(entry?.name) || !validAverage(entry.avg) || !enoughGames) return null;
+    const champions = lineup(origin === 'ranked' ? entry.core : entry.final);
+    if (!champions) return null;
 
     const teamIds = (names) => Array.isArray(names) ? [...new Set(names.filter((name) => known.has(name)).map((name) => known.get(name)))] : [];
     const gear = new Map();
@@ -77,22 +97,46 @@ export function parseMeta(data, roster) {
       .slice(0, 30).map(({ a, n, avg }) => ({ name: a, games: n, avg: validAverage(avg) ? avg : undefined })) : [];
     const variants = [];
     for (let level = 1; level <= roster.maxLevel; level++) {
-      const options = entry.opts?.[level];
+      const options = origin === 'ranked' ? entry.opts?.[level] : undefined;
       if (!Array.isArray(options)) continue;
       for (const option of options.slice(0, 3)) {
         const members = lineup(option?.u);
         if (members && validAverage(option.avg) && validSample(option.n)) {
-          variants.push({ champions: members, avg: option.avg, games: option.n, level });
+          variants.push({ champions: members, slots: slotsFor(members), avg: option.avg, games: option.n, level });
         }
       }
     }
     const top4 = Number.isFinite(entry.top4) && entry.top4 >= 0 && entry.top4 <= 1 ? entry.top4 : undefined;
-    const build = { name: entry.name, champions, avg: entry.avg, top4, games: entry.n,
+    const build = { name: entry.name, origin, champions, slots: slotsFor(champions), avg: entry.avg, top4, games: entry.n,
       carries: teamIds(entry.carry), tanks: teamIds(entry.tank), gear, positions, stars, augments, variants };
     build.requiredAugments = heroDependencies(build, roster, byId);
-    comps.push(build);
+    return build;
   }
-  return comps.length ? { patch, updated: data.updated, comps, bestGear, melee, magic, roles } : null;
+  const ranked = data.comps.slice(0, 100).map((entry) => observed(entry, 'ranked')).filter(Boolean);
+  const euwSource = [data.euw, supplemental?.euw]
+    .filter((entry) => entry?.season === 'set19' && entry.patch === patch && Array.isArray(entry.comps) && Number.isFinite(Date.parse(entry.updated)))
+    .sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated))[0];
+  const euw = (euwSource?.comps ?? []).slice(0, 100).map((entry) => observed(entry, 'euw')).filter(Boolean);
+  const guide = supplemental?.community;
+  const community = (guide?.patch === patch && Number.isFinite(Date.parse(guide.updated)) && Array.isArray(guide.comps) ? guide.comps : [])
+    .slice(0, 100).flatMap((entry) => {
+      if (!shortName(entry?.name) || !communityTiers.includes(entry.tier) ||
+          !Array.isArray(entry.champions) || !legalLineup(entry.champions)) return [];
+      const champions = entry.champions;
+      const required = entry.required && roster.augments.find(({ id, focusChampion }) => id === entry.required &&
+        champions.includes(focusChampion));
+      const partner = required && heroAugmentForm(roster, required.id)?.partner;
+      if ((entry.required && !required) || (partner && !champions.includes(partner))) return [];
+      const members = champions.map((id) => byId.get(id)).sort((a, b) => b.cost - a.cost);
+      const carries = champions.includes(entry.lead) ? [entry.lead] :
+        members.filter(({ role }) => role === 'carry').slice(0, 1).map(({ id }) => id);
+      const tanks = members.filter(({ role, id }) => role === 'tank' && !carries.includes(id)).slice(0, 2).map(({ id }) => id);
+      return [{ name: entry.name, origin: 'community', tier: entry.tier, champions, slots: slotsFor(champions), carries, tanks,
+        requiredAugments: required ? [required] : [], gear: new Map(), positions: new Map(), stars: new Map(), augments: [], variants: [] }];
+    });
+  const comps = [...ranked, ...euw, ...community];
+  const counts = { ranked: ranked.length, euw: euw.length, community: community.length };
+  return comps.length ? { patch, updated: data.updated, comps, counts, bestGear, melee, magic, roles } : null;
 }
 
 export function closestBuild(meta, championIds) {
@@ -101,17 +145,17 @@ export function closestBuild(meta, championIds) {
   const minimum = Math.max(3, Math.ceil(ids.size / 2));
   return meta.comps.map((comp) => ({ comp, shared: comp.champions.filter((id) => ids.has(id)).length }))
     .filter(({ shared }) => shared >= minimum)
-    .sort((a, b) => b.shared - a.shared || a.comp.avg - b.comp.avg)[0]?.comp;
+    .sort((a, b) => b.shared - a.shared || metaQuality(b.comp) - metaQuality(a.comp))[0]?.comp;
 }
 
-export function buildsForAugment(meta, roster, augment, boardSize = 0, match, choices = match?.augmentEmblems) {
+export function buildsForAugment(meta, roster, augment, boardSize = 0, match, choices = match?.augmentEmblems, origin = 'all') {
   if (!meta) return [];
   const champions = new Map(roster.champions.map((champion) => [champion.id, champion]));
   const active = resolveAugments(roster, [...new Set([...(match?.augmentIds ?? []), augment.id])]);
   const revealed = resolveAugmentEmblems(roster, active, choices);
   if (revealed.missing.length) return [];
   const emblems = [...revealed.emblems, ...active.flatMap(({ emblem }) => emblem ? [emblem] : [])];
-  const selectedTraits = new Set(revealed.emblems);
+  const selectedTraits = new Set(emblems);
   const ladder = traitLadderTarget(roster, active);
   const activeIds = new Set(active.map(({ id }) => id));
   const unlocked = new Set([...(match?.unlockedIds ?? []), ...(match?.lockedIds ?? []), ...heroAugmentUnlocks(roster, active)]);
@@ -123,10 +167,11 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0, match, ch
   const sameNameVariants = roster.augments.filter((entry) => (entry.englishName ?? entry.name) === sourceName).length > 1;
 
   const ranked = meta.comps
-    .filter(({ requiredAugments }) => requiredAugments.every(({ id }) => activeIds.has(id)))
+    .filter((entry) => (origin === 'all' || entry.origin === origin) &&
+      entry.requiredAugments.every(({ id }) => activeIds.has(id)))
     .flatMap((build) => [build, ...(size ? build.variants.filter(({ level }) => !match || level === match.level)
       .map((option) => ({ ...build, ...option, top4: undefined })) : [])])
-    .filter((build) => (!size || build.champions.length === size) &&
+    .filter((build) => (!size || (build.slots ?? build.champions.length) === size) &&
       (!augment.focusChampion || build.champions.includes(augment.focusChampion)) &&
       build.requiredAugments.every((required) => {
         const partner = heroAugmentForm(roster, required.id)?.partner;
@@ -179,38 +224,41 @@ export function buildsForAugment(meta, roster, augment, boardSize = 0, match, ch
         if (ladder && reached && isNonUniqueTrait(entry)) normalTraits++;
         return traitProgress(entry, count);
       });
-      const games = Math.min(measured?.games ?? 0, build.games);
+      const games = Math.min(measured?.games ?? 0, nonnegativeMetric(build.games));
       const evidence = Math.min(0.7, games / 500);
       const avg = measured?.avg !== undefined ? build.avg + (measured.avg - build.avg) * games / (games + 240) : build.avg;
-      const sample = Math.min(1, Math.log10(build.games) / 5);
+      const sample = Math.min(1, Math.log10(build.games ?? 1) / 5);
+      const strength = build.origin === 'ranked' ? (4.5 - avg) * (1.2 + sample) : metaQuality(build);
+      const top4Weight = build.origin === 'ranked' ? 1.6 : (build.games ?? 0) / ((build.games ?? 0) + 120);
       const missingUnlocks = members.filter(({ id, unlockRequired }) => unlockRequired && !unlocked.has(id)).map(({ id }) => id);
       const cost = members.reduce((sum, { cost }) => sum + cost, 0);
       const ladderScore = ladder ? 0.55 * normalTraits - 1.5 * Math.max(0, ladder - normalTraits) : 0;
-      const score = fit + assessment.score + evidence + (4.5 - avg) * (1.2 + sample) + emblemGains * 1.6 + ladderScore +
-        (build.top4 === undefined ? 0 : (build.top4 - 0.5) * 1.6) + Math.min(7, synergies) * 0.10 -
+      const score = fit + assessment.score + evidence + strength + emblemGains * 1.6 + ladderScore +
+        (build.top4 === undefined ? 0 : (build.top4 - 0.5) * top4Weight) + Math.min(7, synergies) * 0.10 -
         missingUnlocks.length * 0.24 - (match ? Math.max(0, cost - size * 3) * 0.06 : 0);
       return { ...build, fit, assessment, traits, emblemHolders, emblemGains, ladder, normalTraits, missingUnlocks, cost, score, augmentGames: measured?.games };
     })
     .filter(Boolean)
-    .sort((a, b) => b.score - a.score || b.games - a.games);
+    .sort((a, b) => b.score - a.score || nonnegativeMetric(b.games) - nonnegativeMetric(a.games));
   const seen = new Set();
   return ranked.filter(({ champions }) => {
     const key = [...champions].sort().join(',');
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
-  }).slice(0, 6);
+  }).slice(0, 12);
 }
 
 export function lineupReferences(meta, collabIds) {
   if (!meta) return [];
   const collab = new Set(collabIds);
-  return meta.comps
-    .map(({ name, champions, avg, games }) => ({
-      name, champions, avg, games,
+  return meta.comps.filter(({ requiredAugments }) => !requiredAugments.length)
+    .map(({ name, champions, avg, games, origin, tier }) => ({
+      name, champions, avg, games, origin, tier,
       overlap: champions.filter((id) => collab.has(id)).length,
     }))
-    .sort((a, b) => b.overlap - a.overlap || a.avg - b.avg || b.games - a.games)
+    .sort((a, b) => b.overlap - a.overlap || metaQuality(b) - metaQuality(a) ||
+      nonnegativeMetric(b.games) - nonnegativeMetric(a.games))
     .slice(0, 24);
 }
 
@@ -224,7 +272,7 @@ export function emblemReferences(meta, roster, emblemIds, level, unlockedIds) {
   for (const id of emblemIds) emblems.set(id, (emblems.get(id) ?? 0) + 1);
   return meta.comps.filter(({ requiredAugments }) => !requiredAugments.length)
     .flatMap((entry) => [entry, ...entry.variants.filter((option) => option.level === level).map((option) => ({ ...entry, ...option }))])
-    .map(({ name, champions, avg, games }) => {
+    .map(({ name, champions, avg, games, origin, tier }) => {
       const members = champions.filter((id) => available.has(id));
       let fit = 0;
       const seats = Math.min(members.length, level);
@@ -238,10 +286,10 @@ export function emblemReferences(meta, roster, emblemIds, level, unlockedIds) {
         }
         fit += best;
       }
-      return { name, champions: members, total: champions.length, avg, games, fit };
+      return { name, champions: members, total: champions.length, avg, games, origin, tier, fit };
     }).filter(({ champions, fit }) => champions.length >= 2 && fit)
     .sort((a, b) => b.fit - a.fit || Math.abs(a.champions.length - level) - Math.abs(b.champions.length - level) ||
-      a.avg - b.avg || b.games - a.games)
+      metaQuality(b) - metaQuality(a) || nonnegativeMetric(b.games) - nonnegativeMetric(a.games))
     .slice(0, 12);
 }
 

@@ -63,7 +63,9 @@ Danh mục patch 19.1 có **94 Bạc**, **149 Vàng** và **122 Kim Cương**. B
 
 ### Meta, tuyến trước và chủ lực
 
-App kiểm tra nguồn meta khi mở phần xem lõi và mỗi 15 phút khi phần này còn mở. Patch và giờ dữ liệu hiện trong app. Bản offline dùng snapshot đi kèm. [Nguồn thống kê đội hình cộng đồng](https://github.com/clutch-ai1/claudeTFTmeloo)
+App kiểm tra thống kê khi mở phần xem lõi và mỗi 15 phút khi đang xem đội hình. Snapshot patch 19.1 gồm 46 nhóm xếp hạng và 41 nhóm từ mẫu Cao Thủ trở lên ở Tây Âu. Bảng **Nguồn** cho phép xem từng bộ dữ liệu, còn mỗi bài hiển thị dòng thống kê theo mẫu đã dùng. [Nguồn thống kê xếp hạng và Tây Âu](https://github.com/clutch-ai1/claudeTFTmeloo)
+
+Snapshot còn có 43 bài cộng đồng Việt được đọc từ mã Mùa 19 trong bảng ngày 09/12/2026. Các bài này hiển thị tier của bảng nguồn. **Meta theo lõi** hiện tối đa 12 phương án cho mỗi bộ lọc. **Mở trận 2-1** hiện tối đa 5 hướng, có thể mở danh sách tướng đầy đủ từ mỗi thẻ. [Thư viện đội hình Việt](https://github.com/dinhquangminh628/doi-hinh-tft-set-19)
 
 App kiểm tra điều kiện lõi tướng, vị trí, trang bị, vai trò tầm xa hoặc cận chiến và chất lượng tuyến trước. Chẳng hạn, mẫu Annie chủ lực với Tibbers yêu cầu lõi **Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu**. Khi có thông tin, app dùng hạng trung bình, tỉ lệ top 4 và số trận ở cấp tương ứng. Các mức **Mạnh**, **Khá** và **Mỏng** là ước tính từ dữ liệu đội hình.
 
@@ -115,4 +117,5 @@ npm run dev
 | `npm test` | Kiểm thử thuật toán và dữ liệu. |
 | `npm run build` | Tạo bản web tĩnh trong `dist/`. Dùng `npm run preview` để mở bản build. |
 | `npm run build:offline` | Tạo bản HTML chạy độc lập. |
+| `npm run refresh:meta` | Dùng curl để tạo lại snapshot xếp hạng, Tây Âu và bài cộng đồng từ nguồn công khai. |
 | `npm run package:windows` | Tạo `dist-desktop/TFT-Nexus-Windows-x64.exe` trên Windows. Cần NuGet và Visual Studio C++ x64. |

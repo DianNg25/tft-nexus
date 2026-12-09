@@ -128,3 +128,34 @@ test('three-Emblem augments use all actual items, and We Stick Together respects
   const together = getAugment('we-stick-together');
   assert.deepEqual(buildsForAugment(meta, roster, together, 0, undefined, { [together.id]: ['bodyguard'] }), []);
 });
+
+test('merge live-ranked, EUW and community boards without inventing community statistics', async () => {
+  const { default: supplements } = await import('../src/meta-supplement.json', { with: { type: 'json' } });
+  const combined = parseMeta(snapshot, roster, supplements);
+  assert.ok(combined.counts.ranked >= 40 && combined.counts.euw >= 25 && combined.counts.community >= 35);
+  const open = getAugment('cursed-crown');
+  const euw = buildsForAugment(combined, roster, open, 0, undefined, undefined, 'euw');
+  assert.ok(euw.some(({ name, games }) => name === 'Jazz Smeech' && games >= 25));
+  assert.ok(euw.every(({ origin, augmentGames }) => origin === 'euw' && augmentGames === undefined));
+  const community = buildsForAugment(combined, roster, open, 0, undefined, undefined, 'community');
+  assert.ok(community.length > 6);
+  assert.ok(community.every(({ origin, tier, avg, top4, games, requiredAugments }) =>
+    origin === 'community' && tier && avg === undefined && top4 === undefined && games === undefined && !requiredAugments.length));
+  const hero = buildsForAugment(combined, roster, getAugment('tibbers-i-can-t-see-the-stage'), 0, undefined, undefined, 'community');
+  assert.ok(hero.some(({ name, champions, requiredAugments }) =>
+    name === 'Annie Anh Hùng' && champions.includes('tibbers') && requiredAugments[0].focusChampion === 'annie'));
+  const baron = combined.comps.find(({ name }) => name === 'Malzahar Phi Thường');
+  assert.equal(baron.slots, baron.champions.length + 1);
+});
+
+test('use the newest matching EUW data and ignore supplements from other patches', async () => {
+  const { default: supplements } = await import('../src/meta-supplement.json', { with: { type: 'json' } });
+  const live = { ...snapshot, euw: { ...supplements.euw, updated: '2026-12-10T10:00Z',
+    comps: [{ ...supplements.euw.comps[0], name: 'Updated EUW roster' }] } };
+  const combined = parseMeta(live, roster, supplements);
+  assert.equal(combined.counts.euw, 1);
+  assert.ok(combined.comps.some(({ name }) => name === 'Updated EUW roster'));
+  const different = parseMeta({ ...snapshot, euw: { season: 'set19', patch: '19.2' } }, roster, supplements);
+  assert.equal(different.counts.euw, 0);
+  assert.equal(different.counts.community, 0);
+});
