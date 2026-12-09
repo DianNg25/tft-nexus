@@ -20,6 +20,7 @@ import { createEmblemPicker } from './emblem-picker.js';
 const storageKey = 'tft-nexus-v1';
 const byId = (id) => document.getElementById(id);
 const workflows = {
+  opening: { heading: 'Mở trận 2-1', hint: 'Nhập đồ rơi, tướng đang có và lõi xuất hiện để chọn hướng mở trận.' },
   augment: { heading: 'Meta theo lõi', hint: 'Chọn lõi để đọc hiệu ứng và xem đội hình.' },
   emblem: { heading: 'Đội hình theo Ấn', hint: 'Thêm Ấn bạn đang có để xem tướng cầm Ấn và mốc kích hoạt.' },
   collad: { heading: 'Đội hình Collab', hint: 'Chọn tướng Collab của trận để ghép đội hình theo meta và mốc tộc/hệ.' },
@@ -69,6 +70,7 @@ function restore() {
       }
       const emblemIds = Array.isArray(saved.emblemIds) ? saved.emblemIds : [];
       match.emblemIds = emblemIds.filter((id) => roster.emblemTraits.includes(id)).slice(0, maxManualEmblems);
+      if (saved.opening && typeof saved.opening === 'object') match.opening = saved.opening;
       const workflow = typeof stored.workflow === 'string' && Object.hasOwn(workflows, stored.workflow)
         ? stored.workflow : 'augment';
       return { imported, match, workflow };
@@ -125,6 +127,7 @@ const chooseEmblem = createEmblemPicker({
 });
 let championGuideModule;
 let championGuide;
+let openingView;
 
 function loadChampionGuide() {
   championGuideModule ??= import('./champion-guide.js').catch((error) => {
@@ -197,10 +200,12 @@ const hideDetailsIn = attachDetailTooltip(async (target) => {
   const { championAbility, abilityText } = await loadChampionGuide();
   if (activeRoster !== roster) return null;
   const profile = championAbility(activeRoster, unit.id);
+  const stars = Number(target.dataset.detailStars) || 2;
   const variant = ['akali', 'akali-td'].includes(unit.id) ? ` · ${traitNames.get(unit.traits[0])}` : '';
   fragment.append(detailHeading(championMark(unit), `${unit.name}${variant}`, `${unit.cost} vàng · ${roles[unit.role]}`));
   if (profile) {
-    fragment.append(make('p', 'detail-skill-name', `${profile.name}${profile.numbers.length ? ' · 2 ★' : ''}`), detailParagraphs(abilityText(profile, 2)));
+    fragment.append(make('p', 'detail-skill-name', `${profile.name}${profile.numbers.length ? ` · ${stars} ★` : ''}`),
+      detailParagraphs(abilityText(profile, stars)));
     if (profile.unlock) fragment.append(make('p', 'detail-tooltip-note', `Mở khóa · ${profile.unlock}`));
   } else {
     fragment.append(make('p', 'detail-tooltip-note', 'Bộ dữ liệu hiện tại chưa có mô tả kỹ năng.'));
@@ -498,7 +503,10 @@ function renderEmblems() {
 
 function renderWorkflow() {
   const active = workflows[workflow];
+  const opening = workflow === 'opening';
   byId('app-page').dataset.workflow = workflow;
+  byId('team-workspace').hidden = opening;
+  byId('opening-workspace').hidden = !opening;
   for (const input of byId('workflows').querySelectorAll('input')) {
     input.checked = input.value === workflow;
   }
@@ -512,10 +520,27 @@ function renderWorkflow() {
   byId('collad-mode-field').hidden = workflow !== 'collad';
   picker = workflow === 'collad' ? 'collad' : 'locked';
   document.querySelector(`.switcher input[value="${picker}"]`).checked = true;
-  matchFilters.open = workflow !== 'augment' || !roster.augments.length;
+  matchFilters.open = !opening && (workflow !== 'augment' || !roster.augments.length);
   renderRoster();
   renderSelection();
   renderEmblems();
+  if (opening) renderOpening();
+}
+
+async function renderOpening() {
+  try {
+    openingView ??= import('./opening-view.js').then(({ createOpeningView }) => createOpeningView({
+      byId, make, normalized, championMark, augmentIcon, traitChip, traitIcon, hideDetailsIn,
+      active: () => workflow === 'opening', getContext: () => ({ roster, state: match.opening, meta, liveMeta }),
+      saveOpening: (opening) => { match.opening = opening; save(); },
+    }));
+    (await openingView)();
+  } catch {
+    openingView = null;
+    const results = byId('opening-results');
+    results.removeAttribute('aria-busy');
+    results.replaceChildren(make('p', 'panel opening-loading', 'Chưa tải được dữ liệu mở trận. Hãy mở lại tab để thử lại.'));
+  }
 }
 
 function renderValidation() {
@@ -1341,7 +1366,9 @@ function refreshMeta() {
         meta = updated;
         metaData = data;
         liveMeta = true;
-        if (viewedAugment) {
+        if (workflow === 'opening') {
+          renderOpening();
+        } else if (viewedAugment) {
           renderMetaSizes(Number(byId('meta-size').value));
           renderAugmentBuilds();
         } else if ((workflow === 'collad' && submittedCollab) || (workflow === 'emblem' && match.emblemIds.length)) {
@@ -1354,6 +1381,7 @@ function refreshMeta() {
     .catch(() => {
       liveMeta = false;
       if (viewedAugment) renderAugmentBuilds();
+      if (workflow === 'opening') renderOpening();
     })
     .finally(() => { pendingMeta = null; });
 }

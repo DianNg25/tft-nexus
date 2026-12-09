@@ -166,6 +166,14 @@ HRESULT configureBrowser() {
                             const champion = document.querySelector('#roster .champion-mark img');
                             champion.loading = 'eager';
                             await Promise.all([trait.decode(), champion.decode()]);
+                            document.querySelector('#workflows input[value="opening"]').click();
+                            for (let attempt = 0; attempt < 40 && !document.querySelector('#opening-add-sword'); attempt++) {
+                                await new Promise((resolve) => setTimeout(resolve, 100));
+                            }
+                            document.querySelector('#opening-add-sword').click();
+                            if (document.querySelector('#opening-drop-count').textContent !== '1 mảnh') {
+                                throw new Error('Opening planner did not add an item component');
+                            }
                             chrome.webview.postMessage('assets-loaded');
                         } catch {
                             chrome.webview.postMessage('assets-missing');

@@ -17,6 +17,7 @@
         </a>
         <fieldset id="workflows" class="workflows">
           <legend class="sr-only">Cách xếp đội hình</legend>
+          <label><input type="radio" name="workflow" value="opening"><span>Mở trận 2-1</span></label>
           <label><input type="radio" name="workflow" value="collad"><span>Đội hình Collab</span></label>
           <label><input type="radio" name="workflow" value="emblem"><span>Đội hình theo Ấn</span></label>
           <label><input type="radio" name="workflow" value="augment" checked><span>Meta theo lõi</span></label>
@@ -40,7 +41,7 @@
       </section>
       <p id="notice" class="notice" role="status" hidden></p>
 
-      <div class="workspace">
+      <div class="workspace" id="team-workspace">
         <section class="panel setup" aria-labelledby="setup-title">
           <div class="section-heading">
             <div>
@@ -164,6 +165,33 @@
         </section>
       </div>
 
+      <div class="workspace opening-workspace" id="opening-workspace" hidden>
+        <section class="panel setup" aria-labelledby="opening-setup-title">
+          <div class="section-heading">
+            <h2 id="opening-setup-title">Thiết lập mở trận</h2>
+            <button class="button quiet" id="opening-reset" type="button">Đặt lại</button>
+          </div>
+          <div class="opening-field">
+            <div class="opening-heading"><h3>Mảnh đồ rơi</h3><span id="opening-drop-count"></span></div>
+            <div class="opening-components" id="opening-components" aria-label="Thêm mảnh đồ rơi"></div>
+            <div class="opening-drops" id="opening-drops" aria-label="Các mảnh đồ đã nhập"></div>
+          </div>
+          <div class="opening-field">
+            <div class="opening-heading"><h3>Tướng đang có</h3><label for="opening-level">Cấp ở 2-1 <select id="opening-level"><option>3</option><option selected>4</option><option>5</option></select></label></div>
+            <div id="opening-owned" class="opening-owned"></div>
+            <button class="button emblem-add" id="opening-add-unit" type="button" aria-haspopup="dialog">+ Thêm tướng</button>
+          </div>
+          <div class="opening-field">
+            <div class="opening-heading"><h3>Lõi xuất hiện ở 2-1</h3><span id="opening-offer-count"></span></div>
+            <div id="opening-offered" class="opening-offered"></div>
+            <button class="button emblem-add" id="opening-add-augment" type="button" aria-haspopup="dialog">+ Thêm lõi</button>
+          </div>
+        </section>
+        <section class="results opening-results" id="opening-results" aria-label="Gợi ý mở trận" aria-busy="true">
+          <p class="panel opening-loading" role="status">Đang tải dữ liệu mở trận…</p>
+        </section>
+      </div>
+
       <footer>
         <span>TFT Nexus <span id="app-version"></span> · Công cụ cộng đồng</span>
         <div>
@@ -201,6 +229,14 @@
       </label>
       <div class="emblem-picker-grid" aria-label="Danh sách Ấn"></div>
       <button id="clear-emblem-choice" class="button quiet" type="button" hidden>Bỏ Ấn khỏi ô</button>
+    </dialog>
+    <dialog class="emblem-picker opening-picker" id="opening-picker" aria-labelledby="opening-picker-title">
+      <div class="emblem-picker-heading">
+        <h2 id="opening-picker-title">Thêm lựa chọn</h2>
+        <form method="dialog"><button class="button outline" type="submit">Đóng</button></form>
+      </div>
+      <label class="search-label"><span class="sr-only">Tìm trong danh sách</span><span class="search-icon" aria-hidden="true"></span><input id="opening-search" type="search" autocomplete="off"></label>
+      <div class="opening-picker-list" id="opening-picker-list"></div>
     </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -32,6 +32,7 @@ Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong b
 
 | Tab | Thao tác | Gợi ý của app |
 | --- | --- | --- |
+| **Mở trận 2-1** | Thêm mảnh đồ từ vòng quái, tướng đang có và tối đa 3 lõi bạn thấy ở 2-1. | Bàn đánh ngay, đồ ghép hoặc giữ, lõi ưu tiên và hướng chuyển theo meta. |
 | **Meta theo lõi** | Bấm một lõi để xem đội hình. Với lõi trao Ấn ngẫu nhiên, bấm từng ô Ấn và chọn loại đã nhận. | Đội hình theo lõi và meta, có bộ lọc số ô hoặc **Lọc theo trận hiện tại**. |
 | **Đội hình theo Ấn** | Bấm **Thêm Ấn**, tìm theo tên tiếng Việt hoặc tiếng Anh. Thêm được tối đa 3 Ấn, kể cả Ấn trùng. | Mốc thật sự mở thêm, người cầm Ấn, tuyến trước, chủ lực và trang bị. |
 | **Đội hình Collab** | Đánh dấu tướng Collab của trận, kể cả tướng chưa mua. | **Cân bằng** tìm đội hình đạt mốc đầu khi khả thi. **Ưu tiên Collab** tìm mốc cao nhất có thể. |
@@ -45,6 +46,12 @@ Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong b
 - Rê chuột vào tộc/hệ bên phải để đọc mô tả và các mốc. Mốc đang kích được tô nổi. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
 - Rê chuột vào tướng trong danh sách chọn ở góc trái để xem nội tại, kỹ năng và điều kiện mở khóa. Giá trị thay đổi theo sao trong thẻ rê chuột dùng mốc 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
 - Mở **Trang bị gợi ý** để xem đồ cho chủ lực và tướng chống chịu. Gợi ý ưu tiên dữ liệu của đội hình meta phù hợp, dùng thêm thống kê từng tướng và chừa ô cho Ấn đã gán.
+
+### Mở trận 2-1
+
+Thêm từng mảnh đồ rơi và tướng bạn có, kể cả tướng trên hàng chờ. Nhập **số bản sao** nếu đã có cặp hoặc tướng 2★ để app tính chính xác khi một lõi tặng thêm bản sao. Bạn có thể xem bàn và đồ nên ghép trước khi nhập lõi.
+
+Ở 2-1, nhập các lõi hiện trên màn hình. Bấm mỗi thẻ lõi để xem bàn và hướng chuyển tương ứng. Xếp hạng ước tính theo sức mạnh bàn hiện tại, trang bị, mốc tộc/hệ và điều kiện của lõi. Với phần thưởng ngẫu nhiên hoặc nhận sau, hãy đọc mô tả lõi để cân nhắc phần giá trị đó. [Nguồn công thức và dữ liệu meta Mùa 19](https://github.com/clutch-ai1/claudeTFTmeloo/blob/HEAD/docs/data.json)
 
 ## App xếp đội hình như thế nào?
 
