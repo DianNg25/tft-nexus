@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img width="1080" src="docs/giao-dien.webp" alt="Bàn đấu TFT Nexus với Ấn Heartsteel. Bảng bên phải làm nổi bật hiệu ứng ở mốc 5 Heartsteel.">
+  <img width="1080" src="docs/giao-dien.webp" alt="Bàn đấu TFT Nexus với Ấn Heartsteel. Tộc hệ ở bên trái, trang bị và người cầm Ấn ở bên phải.">
 </p>
 
 ## Tải và mở app
@@ -37,14 +37,14 @@ Các bản EXE và HTML chạy được offline. Tệp `-SHA256SUMS.txt` trong b
 | **Đội hình theo Ấn** | Bấm **Thêm Ấn**, tìm theo tên tiếng Việt hoặc tiếng Anh. Thêm được tối đa 3 Ấn, kể cả Ấn trùng. | Mốc thật sự mở thêm, người cầm Ấn, tuyến trước, chủ lực và trang bị. |
 | **Đội hình Collab** | Đánh dấu tướng Collab của trận, kể cả tướng chưa mua. | **Cân bằng** tìm đội hình đạt mốc đầu khi khả thi. **Ưu tiên Collab** tìm mốc cao nhất có thể. |
 
-1. Chọn cấp, tướng muốn giữ và tướng đã mở khóa trong **Bộ lọc trận**. Ba tab dùng chung các thông tin này. Bấm **Trận mới** để đặt lại.
+1. Dùng **Chọn lõi** hoặc **Thiết lập trận** trên bàn để đến khu nhập lựa chọn bên dưới. Chọn cấp, tướng muốn giữ và tướng đã mở khóa trong **Bộ lọc trận**. Ba tab dùng chung các thông tin này. Bấm **Trận mới** để đặt lại.
 2. Chọn **Phương án** và xem bàn 4 hàng, 7 cột. Bấm tướng rồi chọn ô, hoặc kéo tướng để chỉnh vị trí. Bấm **Về vị trí gợi ý** để đặt lại bàn.
 3. Bấm **Sao chép mã** rồi dán vào **Công Cụ Lập Đội** của ĐTCL. Mã Mùa 19 chứa tối đa 10 tướng. App có **Sao chép danh sách** cho đội hình lớn hơn hoặc mùa tùy chỉnh.
 
 ### Đọc hiệu ứng ngay trên bàn
 
-- Rê chuột vào tộc/hệ bên phải để đọc mô tả và các mốc. Mốc đang kích được tô nổi theo bậc của tộc/hệ. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
-- Rê chuột vào tướng trong danh sách chọn ở góc trái để xem nội tại, kỹ năng và điều kiện mở khóa. Sát thương phép hiện màu tím, sát thương vật lý màu cam và Máu màu xanh lá. Thẻ rê chuột thường hiển thị chỉ số 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
+- Rê chuột vào tộc/hệ bên trái để đọc mô tả và các mốc. Mốc đang kích được tô nổi theo bậc của tộc/hệ. Mở mục **tộc hệ chưa kích hoạt** để xem các mốc còn thiếu. Bạn cũng xem được hiệu ứng khi rê chuột lên thẻ trong bộ chọn Ấn.
+- Rê chuột vào tướng trong danh sách chọn bên dưới bàn để xem nội tại, kỹ năng và điều kiện mở khóa. Sát thương phép hiện màu tím, sát thương vật lý màu cam và Máu màu xanh lá. Thẻ rê chuột thường hiển thị chỉ số 2★. Mở **Kỹ năng tướng** để chọn sao, hoặc bấm chuột phải vào tướng trên bàn để tra nhanh. Trên bàn, mục **Xem kỹ năng** cũng hiển thị hiệu ứng của lõi đổi kỹ năng nếu có.
 - Mở **Trang bị gợi ý** để xem đồ cho chủ lực và tướng chống chịu. Gợi ý ưu tiên dữ liệu của đội hình meta phù hợp, dùng thêm thống kê từng tướng và chừa ô cho Ấn đã gán.
 
 ### Mở trận 2-1

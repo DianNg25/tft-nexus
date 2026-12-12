@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d191d">
+    <meta name="theme-color" content="#10141e">
     <meta name="description" content="Lên đội hình TFT theo danh sách Collab của từng trận.">
     <link rel="icon" type="image/png" href="/src/nexus-icon.png?inline">
     <title>TFT Nexus — Công cụ lên đội hình</title>
@@ -42,7 +42,64 @@
       <p id="notice" class="notice" role="status" hidden></p>
 
       <div class="workspace" id="team-workspace">
-        <section class="panel setup" aria-labelledby="setup-title">
+        <section class="results" aria-labelledby="results-title">
+          <p id="result-status" class="sr-only" role="status"></p>
+          <div class="result-grid">
+            <div class="panel board-panel">
+              <div class="board-heading">
+                <h2 id="results-title" tabindex="-1">Bàn đấu đề xuất</h2>
+                <div class="board-actions">
+                  <button id="board-settings" class="button quiet" type="button" aria-controls="match-setup">Thiết lập trận</button>
+                  <button id="copy-lineup" class="button outline" type="button" hidden>Sao chép mã</button>
+                </div>
+              </div>
+              <p id="copy-status" class="copy-status" role="status"></p>
+              <input id="lineup-code" class="lineup-code" type="text" readonly aria-label="Nội dung đội hình để sao chép" hidden>
+              <fieldset id="lineup-choices" class="lineup-choices" hidden>
+                <legend class="sr-only">Chọn phương án đội hình</legend>
+                <div id="lineup-options" class="lineup-options"></div>
+              </fieldset>
+              <div id="suggestions"></div>
+            </div>
+            <aside class="panel synergy" aria-labelledby="trait-panel-title" hidden>
+              <h3 id="trait-panel-title">Tộc/hệ</h3>
+              <div id="result-traits"></div>
+            </aside>
+            <aside class="result-sidebar" id="result-sidebar" aria-label="Đội hình và bộ lọc" tabindex="0">
+              <section id="meta-tools" class="meta-tools panel" aria-label="Bộ lọc đội hình meta" hidden>
+                <div class="meta-heading">
+                  <div id="meta-augment-icon" class="meta-augment-icon" aria-hidden="true"></div>
+                  <div class="meta-augment-title">
+                    <div class="meta-augment-tags"><span id="meta-tier" class="augment-tier"></span><span id="meta-rounds" class="augment-rounds" hidden></span></div>
+                    <h3 id="meta-augment" tabindex="-1"></h3>
+                    <p id="meta-augment-english" hidden></p>
+                  </div>
+                </div>
+                <p class="augment-description" id="meta-description" hidden></p>
+                <div class="meta-emblem-choices" id="meta-emblem-choices" hidden></div>
+                <div class="meta-toolbar">
+                  <div class="meta-filters">
+                    <label>Số ô <select id="meta-size"><option value="0">Tất cả</option></select></label>
+                    <label>Nguồn <select id="meta-origin"><option value="all">Tất cả</option></select></label>
+                    <button id="apply-meta-augment" class="button outline" type="button">Lọc theo trận hiện tại</button>
+                    <button id="change-meta-augment" class="button quiet" type="button">Đổi lõi</button>
+                  </div>
+                  <div class="meta-provenance">
+                    <p id="meta-status"></p>
+                    <a class="button quiet" id="meta-source" target="_blank" rel="noopener noreferrer">Nguồn meta</a>
+                  </div>
+                </div>
+              </section>
+              <section class="panel result-summary" id="result-summary" aria-labelledby="summary-title" hidden>
+                <h3 id="summary-title">Thông tin đội hình</h3>
+                <p id="board-info" class="lineup-meta"></p>
+                <div id="result-details"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel setup" id="match-setup" aria-labelledby="setup-title">
           <div class="section-heading">
             <div>
               <h2 id="setup-title">Lõi và trận đấu</h2>
@@ -112,56 +169,6 @@
           <div class="generate">
             <p id="match-validation" class="error" role="status" hidden></p>
             <button id="generate" class="button primary" type="button">Gợi ý đội hình <span class="button-arrow" aria-hidden="true"></span></button>
-          </div>
-        </section>
-
-        <section class="results" aria-labelledby="results-title">
-          <section id="meta-tools" class="meta-tools panel" aria-label="Bộ lọc đội hình meta" hidden>
-            <div class="meta-heading">
-              <div id="meta-augment-icon" class="meta-augment-icon" aria-hidden="true"></div>
-              <div class="meta-augment-title">
-                <div class="meta-augment-tags"><span id="meta-tier" class="augment-tier"></span><span id="meta-rounds" class="augment-rounds" hidden></span></div>
-                <h3 id="meta-augment" tabindex="-1"></h3>
-                <p id="meta-augment-english" hidden></p>
-              </div>
-            </div>
-            <p class="augment-description" id="meta-description" hidden></p>
-            <div class="meta-emblem-choices" id="meta-emblem-choices" hidden></div>
-            <div class="meta-toolbar">
-              <div class="meta-filters">
-                <label>Số ô <select id="meta-size"><option value="0">Tất cả</option></select></label>
-                <label>Nguồn <select id="meta-origin"><option value="all">Tất cả</option></select></label>
-                <button id="apply-meta-augment" class="button outline" type="button">Lọc theo trận hiện tại</button>
-                <button id="change-meta-augment" class="button quiet" type="button">Đổi lõi</button>
-              </div>
-              <div class="meta-provenance">
-                <p id="meta-status"></p>
-                <a class="button quiet" id="meta-source" target="_blank" rel="noopener noreferrer">Nguồn meta</a>
-              </div>
-            </div>
-          </section>
-          <p id="result-status" class="sr-only" role="status"></p>
-          <div class="result-grid">
-            <div class="panel board-panel">
-              <div class="board-heading">
-                <h2 id="results-title" tabindex="-1">Bàn đấu đề xuất</h2>
-                <div class="board-actions">
-                  <span id="board-info" class="lineup-meta" hidden></span>
-                  <button id="copy-lineup" class="button outline" type="button" hidden>Sao chép mã</button>
-                </div>
-              </div>
-              <p id="copy-status" class="copy-status" role="status"></p>
-              <input id="lineup-code" class="lineup-code" type="text" readonly aria-label="Nội dung đội hình để sao chép" hidden>
-              <fieldset id="lineup-choices" class="lineup-choices" hidden>
-                <legend class="sr-only">Chọn phương án đội hình</legend>
-                <div id="lineup-options" class="lineup-options"></div>
-              </fieldset>
-              <div id="suggestions"></div>
-            </div>
-            <aside class="panel synergy" aria-labelledby="trait-panel-title">
-              <h3 id="trait-panel-title">Tộc hệ</h3>
-              <div id="result-traits"></div>
-            </aside>
           </div>
         </section>
       </div>

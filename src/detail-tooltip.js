@@ -87,7 +87,17 @@ export function attachDetailTooltip(render) {
     if (targetOf(event.target) === anchor && targetOf(event.relatedTarget) !== anchor) leave();
   });
   document.addEventListener('pointerdown', (event) => { if (!inside(event.target)) hide(); });
-  document.addEventListener('scroll', (event) => { if (!inside(event.target)) hide(); }, true);
+  document.addEventListener('scroll', (event) => {
+    if (!anchor || inside(event.target)) return;
+    if (anchor.matches(':focus-visible, :hover')) {
+      const { top, bottom, left, right } = anchor.getBoundingClientRect();
+      if (bottom > 0 && top < innerHeight && right > 0 && left < innerWidth) {
+        if (!tip.hidden) place(anchor);
+        return;
+      }
+    }
+    hide();
+  }, true);
   window.addEventListener('resize', hide);
   document.addEventListener('close', hide, true);
   document.addEventListener('keydown', (event) => {

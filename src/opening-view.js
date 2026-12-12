@@ -323,26 +323,31 @@ export function createOpeningView({ byId, make, normalized, championMark, augmen
       const boardHeading = make('div', 'opening-heading');
       boardHeading.append(make('h3', '', 'Bàn đánh ở 2-1'), make('span', '', `${plan.slots}/${plan.size} ô`));
       board.replaceChildren(boardHeading);
+      const layout = make('div', 'opening-board-layout');
+      const formation = make('div', 'opening-formation');
+      const assessment = make('div', 'opening-team-details');
+      layout.append(formation, assessment);
+      board.append(layout);
       if (plan.units.length) {
-        board.append(paintBoard(plan));
+        formation.append(paintBoard(plan));
         const traits = make('div', 'trait-list opening-traits');
         for (const trait of plan.traits.filter(({ reached }) => reached)) {
           traits.append(traitChip(trait, Number(plan.emblem?.trait === trait.id && Boolean(plan.emblem.impact.gain))));
         }
-        if (traits.children.length) board.append(traits);
+        if (traits.children.length) formation.append(traits);
         if (!plan.protection || !plan.offense) {
           const needs = [!plan.protection && 'tướng chống chịu', !plan.offense && 'tướng gây sát thương'].filter(Boolean);
-          board.append(make('p', 'opening-note', `Cần thêm ${needs.join(' và ')}.`));
+          assessment.append(make('p', 'opening-note', `Cần thêm ${needs.join(' và ')}.`));
         } else if (plan.protection < plan.offense * 0.65) {
-          board.append(make('p', 'opening-note', 'Tuyến trước đang mỏng so với sát thương hiện có.'));
+          assessment.append(make('p', 'opening-note', 'Tuyến trước đang mỏng so với sát thương hiện có.'));
         } else if (plan.offense < plan.protection * 0.57) {
-          board.append(make('p', 'opening-note', 'Tuyến trước ổn hơn tuyến sát thương. Ưu tiên thêm chủ lực hoặc đồ sát thương.'));
+          assessment.append(make('p', 'opening-note', 'Tuyến trước ổn hơn tuyến sát thương. Ưu tiên thêm chủ lực hoặc đồ sát thương.'));
         }
+        assessment.append(renderCombatReview(plan.combat, 'Với đồ xếp ở 2-1'));
       } else {
-        board.append(make('p', 'opening-note', 'Thêm tướng đã mua hoặc đang trên hàng chờ để xem cách xếp bàn.'));
+        formation.append(make('p', 'opening-note', 'Thêm tướng đã mua hoặc đang trên hàng chờ để xem cách xếp bàn.'));
       }
-      if (plan.units.length) board.append(renderCombatReview(plan.combat, 'Với đồ xếp ở 2-1'));
-      board.append(stackedItems(plan));
+      assessment.append(stackedItems(plan));
       pivot.replaceChildren(directions(plan, meta?.patch, liveMeta));
     }
 
